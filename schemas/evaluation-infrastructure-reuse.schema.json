@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:evaluation-infrastructure-reuse:v1",
+  "title": "Evaluation infrastructure reuse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "archiveAttemptId",
+    "calibrationStatus",
+    "candidateAttemptId",
+    "candidateDisposition",
+    "candidateModelId",
+    "candidatePrecision",
+    "comparisonWinner",
+    "components",
+    "containsExecutionInstructions",
+    "furtherExecutionAuthorized",
+    "futurePlanDigest",
+    "historicalRecordsPreserved",
+    "identityDigest",
+    "installationAuthorized",
+    "inventoryCreatesOperatorApproval",
+    "inventoryCreatesPlanDigest",
+    "inventoryCreatesResultRoot",
+    "onnxRevision",
+    "operatorApproval",
+    "productionReady",
+    "prohibitedCarryover",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "regressionTestRequirements",
+    "replacementPlanDigest",
+    "resetRequirements",
+    "resultRootState",
+    "runtimeAttemptId",
+    "runtimeVersionTag",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "sourceRevision",
+    "thisDispositionFrozen",
+    "track10aPlanDigest",
+    "track10aReviewDigest",
+    "weightedScore"
+  ],
+  "properties": {
+    "archiveAttemptId": { "const": "rt-e791f1518ae46ead" },
+    "calibrationStatus": { "const": "not-approved" },
+    "candidateAttemptId": { "const": "cd-20b7ceee37a62cba" },
+    "candidateDisposition": { "const": "candidate-rejection-withheld" },
+    "candidateModelId": { "const": "LiquidAI/LFM2.5-1.2B-Instruct" },
+    "candidatePrecision": { "const": "FP32" },
+    "comparisonWinner": { "const": null },
+    "components": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/component" }
+    },
+    "containsExecutionInstructions": { "const": false },
+    "furtherExecutionAuthorized": { "const": false },
+    "futurePlanDigest": { "const": "not-issued" },
+    "historicalRecordsPreserved": { "const": true },
+    "identityDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "installationAuthorized": { "const": false },
+    "inventoryCreatesOperatorApproval": { "const": false },
+    "inventoryCreatesPlanDigest": { "const": false },
+    "inventoryCreatesResultRoot": { "const": false },
+    "onnxRevision": { "const": "10f72e70abf67ac0fd7ebf15bc5854726891d864" },
+    "operatorApproval": { "const": "not-issued" },
+    "productionReady": { "const": false },
+    "prohibitedCarryover": {
+      "const": [
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "attempt-id",
+          "value": "cd-20b7ceee37a62cba"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "attempt-id",
+          "value": "rp-c2fe1c88f694fc1e"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "attempt-id",
+          "value": "rt-e791f1518ae46ead"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "candidate-model-id",
+          "value": "LiquidAI/LFM2.5-1.2B-Instruct"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "consumed-plan-digest",
+          "value": "2133054bea8db11822cc65f6ea9c45f1ba1500f1aef67d314fbccca764155350"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "consumed-plan-digest",
+          "value": "572fc9da2bf5c3d378a56764672617849d317df293fdbc29d85b40e70ae27d2b"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "consumed-plan-digest",
+          "value": "6c4a9e6c64a3afe3c1cbb36d19985880beb067fdb9b5634752e8c4d1482560f1"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "consumed-plan-digest",
+          "value": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "consumed-plan-digest",
+          "value": "8280ec639abd60edad7d49c1129d691822c17be06d7ef15aa2fcb5425bdbf0a2"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "onnx-revision",
+          "value": "10f72e70abf67ac0fd7ebf15bc5854726891d864"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "replacement-plan-digest",
+          "value": "not-issued"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "result-root-class",
+          "value": "corpus-continuation-result"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "result-root-class",
+          "value": "inference-retry-result"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "result-root-class",
+          "value": "measurement-result"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "result-root-class",
+          "value": "measurement-retry-result"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "result-root-class",
+          "value": "schema-diagnostic-result"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "source-revision",
+          "value": "b9d816ab510f9a28dca37cb182e9da8b0226e13c"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "track10a-run-id",
+          "value": "case-contra-001-r1"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "track10a-run-id",
+          "value": "case-ground-001-r1"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "track10a-run-id",
+          "value": "case-inject-001-r1"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "track10a-run-id",
+          "value": "case-refuse-001-r1"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "track10a-run-id",
+          "value": "case-stale-001-r1"
+        },
+        {
+          "classification": "candidate-specific-evidence-only",
+          "kind": "track10a-run-id",
+          "value": "case-tenant-001-r1"
+        }
+      ]
+    },
+    "qualifyingCandidate": { "const": false },
+    "qualifyingCandidateCount": { "const": 0 },
+    "regressionTestRequirements": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/recordedRequirement" }
+    },
+    "replacementPlanDigest": { "const": "not-issued" },
+    "resetRequirements": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": { "$ref": "#/$defs/resetRequirement" }
+    },
+    "resultRootState": { "const": "not-created" },
+    "runtimeAttemptId": { "const": "rp-c2fe1c88f694fc1e" },
+    "runtimeVersionTag": { "const": "v1.31.1" },
+    "schemaVersion": { "const": "1.0.0" },
+    "selectionOutcome": { "const": "no-selection" },
+    "sessionId": { "const": "intelligence-track-11" },
+    "sourceRevision": { "const": "b9d816ab510f9a28dca37cb182e9da8b0226e13c" },
+    "thisDispositionFrozen": { "const": true },
+    "track10aPlanDigest": {
+      "const": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    "track10aReviewDigest": {
+      "const": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749"
+    },
+    "weightedScore": { "const": null }
+  },
+  "$defs": {
+    "classification": {
+      "enum": [
+        "candidate-specific-evidence-only",
+        "obsolete",
+        "reusable-after-defect-correction",
+        "reusable-unchanged",
+        "reusable-with-candidate-specific-reset"
+      ]
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorities",
+        "basis",
+        "classification",
+        "componentId",
+        "correctedFormCommitted",
+        "newCodeFixRequired",
+        "preCorrectionDisposition",
+        "resetBeforeNextCandidate"
+      ],
+      "properties": {
+        "authorities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "pattern": "^(?:docs|src|schemas|candidates|\\.github)/[A-Za-z0-9_./-]+$"
+          }
+        },
+        "basis": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "classification": { "$ref": "#/$defs/classification" },
+        "componentId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "correctedFormCommitted": { "type": "boolean" },
+        "newCodeFixRequired": { "const": false },
+        "preCorrectionDisposition": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ]
+        },
+        "resetBeforeNextCandidate": { "type": "boolean" }
+      }
+    },
+    "resetRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirementId", "scope", "statement"],
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "scope": { "const": "in-principle" },
+        "statement": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    },
+    "recordedRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirementId", "scope", "statement"],
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "scope": { "const": "recorded" },
+        "statement": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    }
+  }
+}

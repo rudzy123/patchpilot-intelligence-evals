@@ -331,6 +331,16 @@ jobs:
           uv run patchpilot-evals track11-readiness-validation
           uv run patchpilot-evals track10a-implementation-review-validation
 
+      - name: Validate the Track 11 candidate disposition
+        run: |
+          uv run patchpilot-evals mandatory-suitability-failure-validation
+          uv run patchpilot-evals candidate-rejection-disposition-validation
+          uv run patchpilot-evals candidate-lifecycle-closeout-validation
+          uv run patchpilot-evals rejected-artifact-retention-validation
+          uv run patchpilot-evals evaluation-infrastructure-reuse-validation
+          uv run patchpilot-evals future-candidate-roadmap-validation
+          uv run patchpilot-evals track11-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

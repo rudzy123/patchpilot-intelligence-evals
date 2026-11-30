@@ -253,6 +253,17 @@ TRACK10A_SCHEMA_NAMES: tuple[str, ...] = (
     "track10a-implementation-review",
 )
 
+# Track 11 disposition documents. Validators do not call Run.
+TRACK11_SCHEMA_NAMES: tuple[str, ...] = (
+    "mandatory-suitability-failure",
+    "candidate-rejection-disposition",
+    "candidate-lifecycle-closeout",
+    "rejected-artifact-retention",
+    "evaluation-infrastructure-reuse",
+    "future-candidate-roadmap",
+    "track11-implementation-review",
+)
+
 _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     SCHEMA_NAMES
     + CANDIDATE_SCHEMA_NAMES
@@ -272,6 +283,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK9A_SCHEMA_NAMES
     + TRACK10_SCHEMA_NAMES
     + TRACK10A_SCHEMA_NAMES
+    + TRACK11_SCHEMA_NAMES
 )
 
 

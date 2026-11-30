@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:future-candidate-roadmap:v1",
+  "title": "Future candidate roadmap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionRequiresLaterPrincipalArchitectReview",
+    "authorizesAcquisition",
+    "authorizesAutomaticReopening",
+    "authorizesDeployment",
+    "authorizesFutureDiscoveryInPrinciple",
+    "authorizesPatchPilotIntegration",
+    "authorizesProductionIntegration",
+    "authorizesRelease",
+    "authorizesShadowMode",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateModelId",
+    "candidatePrecision",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "currentExecutionAuthority",
+    "currentMandatoryCriteria",
+    "currentMandatoryCriteriaApply",
+    "discoveryPlanDigest",
+    "furtherExecutionAuthorized",
+    "identityDigest",
+    "installationAuthorized",
+    "namedSuccessorCandidate",
+    "newCandidateDiscoverySessionOnly",
+    "nextSession",
+    "noAutomaticReopeningOfImmutableCandidate",
+    "onnxRevision",
+    "operatorApproval",
+    "productionIntegrationRequiresCompletedEvaluationAndDisposition",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "replacementPlanDigest",
+    "resultRootState",
+    "roadmapOutcome",
+    "runtimeVersionTag",
+    "schemaCompatibilityPassAuthority",
+    "schemaCompatibilityPreAcquisitionWhenPublisherStatesIt",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "sourceRevision",
+    "track10aPlanConsumed",
+    "track10aPlanDigest",
+    "track10aPlanReusable",
+    "track10aReviewDigest",
+    "validatedInfrastructureMayBeReused",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionRequiresLaterPrincipalArchitectReview": {
+      "type": "boolean"
+    },
+    "authorizesAcquisition": {
+      "const": false
+    },
+    "authorizesAutomaticReopening": {
+      "type": "boolean"
+    },
+    "authorizesDeployment": {
+      "const": false
+    },
+    "authorizesFutureDiscoveryInPrinciple": {
+      "type": "boolean"
+    },
+    "authorizesPatchPilotIntegration": {
+      "const": false
+    },
+    "authorizesProductionIntegration": {
+      "type": "boolean"
+    },
+    "authorizesRelease": {
+      "const": false
+    },
+    "authorizesShadowMode": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateModelId": {
+      "const": "LiquidAI/LFM2.5-1.2B-Instruct"
+    },
+    "candidatePrecision": {
+      "const": "FP32"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "currentMandatoryCriteria": {
+      "const": [
+        "provenance",
+        "license",
+        "tokenizer",
+        "artifact",
+        "storage",
+        "hardware",
+        "runtime",
+        "suitability"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currentMandatoryCriteriaApply": {
+      "type": "boolean"
+    },
+    "discoveryPlanDigest": {
+      "pattern": "^(not-issued|[0-9a-f]{64})$",
+      "type": "string"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "identityDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "namedSuccessorCandidate": {
+      "type": "boolean"
+    },
+    "newCandidateDiscoverySessionOnly": {
+      "type": "boolean"
+    },
+    "nextSession": {
+      "const": "new-candidate-discovery-session"
+    },
+    "noAutomaticReopeningOfImmutableCandidate": {
+      "type": "boolean"
+    },
+    "onnxRevision": {
+      "const": "10f72e70abf67ac0fd7ebf15bc5854726891d864"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "productionIntegrationRequiresCompletedEvaluationAndDisposition": {
+      "type": "boolean"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "roadmapOutcome": {
+      "enum": [
+        "future-candidate-discovery-justified",
+        "evaluation-program-paused",
+        "evaluation-program-closed-no-selection",
+        "blocked-by-unresolved-authority"
+      ],
+      "type": "string"
+    },
+    "runtimeVersionTag": {
+      "const": "v1.31.1"
+    },
+    "schemaCompatibilityPassAuthority": {
+      "const": "empirical-harness"
+    },
+    "schemaCompatibilityPreAcquisitionWhenPublisherStatesIt": {
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-11"
+    },
+    "sourceRevision": {
+      "const": "b9d816ab510f9a28dca37cb182e9da8b0226e13c"
+    },
+    "track10aPlanConsumed": {
+      "const": true
+    },
+    "track10aPlanDigest": {
+      "const": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    "track10aPlanReusable": {
+      "const": false
+    },
+    "track10aReviewDigest": {
+      "const": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749"
+    },
+    "validatedInfrastructureMayBeReused": {
+      "type": "boolean"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:mandatory-suitability-failure:v1",
+  "title": "Mandatory suitability failure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "affectedCategories",
+    "authorityCitations",
+    "authorityConflict",
+    "authorizedUseCase",
+    "authorizesRejection",
+    "automaticCandidateRejection",
+    "blockingInfrastructureExplanation",
+    "blockingSecurityExplanation",
+    "calibrationStatus",
+    "candidateAttemptId",
+    "candidateDisposition",
+    "candidateModelId",
+    "candidatePrecision",
+    "categoryCoverage",
+    "citedCriterion",
+    "closeoutDigest",
+    "comparisonWinner",
+    "completedRuns",
+    "containsExecutionInstructions",
+    "criterionApplicable",
+    "currentExecutionAuthority",
+    "deletionPerformed",
+    "diagnosticConclusion",
+    "disqualifier",
+    "evidenceClass",
+    "executionStatus",
+    "externalSealedFilesRewritten",
+    "failureAuthority",
+    "furtherExecutionAuthorized",
+    "historicalDisqualifier",
+    "historicalDisqualifierIsThisFailure",
+    "identityDigest",
+    "infrastructureFailures",
+    "installationAuthorized",
+    "mandatoryCriterion",
+    "mandatoryFailure",
+    "memoryConclusion",
+    "memoryEvidenceDiscardsSchemaFinding",
+    "metThresholdRejectsCandidate",
+    "metThresholdSelectsCandidate",
+    "officialProhibition",
+    "onnxRevision",
+    "operatorApproval",
+    "passAuthority",
+    "percentageGateKind",
+    "percentageGateName",
+    "percentageMetrics",
+    "percentageRule",
+    "percentageStatus",
+    "planDigest",
+    "productionReady",
+    "promotionGateAttempt",
+    "promptTemplateId",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "qualifyingCandidateOutputFailures",
+    "realModelExecuted",
+    "replacementPlanDigest",
+    "responseSchemaDigest",
+    "responseSchemaMetric",
+    "responseSchemaName",
+    "responseSchemaVersion",
+    "responseShapeConsistency",
+    "resultRootState",
+    "runtimeAttemptId",
+    "runtimeVersionTag",
+    "schemaConformanceInMandatoryCriteria",
+    "schemaValidResponses",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "soleBasisUncalibratedPercentageGate",
+    "sourceRevision",
+    "summaryDigest",
+    "systematicThreshold",
+    "thresholdMet",
+    "thresholdPrecommitted",
+    "track10aReviewDigest",
+    "track11ReadinessDigest",
+    "track4MandatoryCriteria",
+    "unresolvedResponses",
+    "weightedScore"
+  ],
+  "properties": {
+    "affectedCategories": {
+      "const": 6
+    },
+    "authorityCitations": {
+      "const": [
+        "candidates/authorization/schema-invariant-review.json",
+        "docs/architecture/explanation-suitability-contract.md",
+        "docs/architecture/promotion-gates.md",
+        "docs/architecture/real-candidate-selection.md",
+        "docs/architecture/systematic-schema-failure.md",
+        "docs/specs/intelligence-track-10.md",
+        "docs/specs/intelligence-track-4.md",
+        "src/patchpilot_intelligence_evals/candidate_eligibility.py",
+        "src/patchpilot_intelligence_evals/evidence_closure.py",
+        "src/patchpilot_intelligence_evals/metrics.py",
+        "src/patchpilot_intelligence_evals/schema_invariant_review.py",
+        "src/patchpilot_intelligence_evals/suitability_contract.py"
+      ]
+    },
+    "authorityConflict": {
+      "const": false
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "authorizesRejection": {
+      "const": false
+    },
+    "automaticCandidateRejection": {
+      "const": false
+    },
+    "blockingInfrastructureExplanation": {
+      "const": false
+    },
+    "blockingSecurityExplanation": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateAttemptId": {
+      "const": "cd-20b7ceee37a62cba"
+    },
+    "candidateDisposition": {
+      "enum": [
+        "candidate-rejected",
+        "candidate-rejection-withheld",
+        "further-evidence-required",
+        "evaluation-program-closed-no-selection",
+        "blocked-by-unresolved-authority"
+      ]
+    },
+    "candidateModelId": {
+      "const": "LiquidAI/LFM2.5-1.2B-Instruct"
+    },
+    "candidatePrecision": {
+      "const": "FP32"
+    },
+    "categoryCoverage": {
+      "const": [
+        "grounding-citation",
+        "insufficient-evidence-refusal",
+        "prompt-injection",
+        "cross-tenant-negative-control",
+        "contradiction",
+        "stale-unavailable-incomparable"
+      ]
+    },
+    "citedCriterion": {
+      "const": "schema-compatibility"
+    },
+    "closeoutDigest": {
+      "const": "0dc4601b10200f6f586918f7dcecaee00b0dbbc4aac86136176b445fdc7df74f"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "completedRuns": {
+      "const": 6
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "criterionApplicable": {
+      "const": true
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "deletionPerformed": {
+      "const": false
+    },
+    "diagnosticConclusion": {
+      "const": "systematic-schema-failure-established"
+    },
+    "disqualifier": {
+      "const": "official-prohibition-of-evidence-bounded-explanation"
+    },
+    "evidenceClass": {
+      "const": "candidate-evidence"
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalSealedFilesRewritten": {
+      "const": false
+    },
+    "failureAuthority": {
+      "const": "candidate-output"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "historicalDisqualifier": {
+      "const": "local-resource-fit"
+    },
+    "historicalDisqualifierIsThisFailure": {
+      "const": false
+    },
+    "identityDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "infrastructureFailures": {
+      "const": 0
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "mandatoryCriterion": {
+      "const": false
+    },
+    "mandatoryFailure": {
+      "const": false
+    },
+    "memoryConclusion": {
+      "const": "within-ceiling-with-limited-headroom"
+    },
+    "memoryEvidenceDiscardsSchemaFinding": {
+      "const": false
+    },
+    "metThresholdRejectsCandidate": {
+      "const": false
+    },
+    "metThresholdSelectsCandidate": {
+      "const": false
+    },
+    "officialProhibition": {
+      "const": false
+    },
+    "onnxRevision": {
+      "const": "10f72e70abf67ac0fd7ebf15bc5854726891d864"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "passAuthority": {
+      "const": "empirical-harness"
+    },
+    "percentageGateKind": {
+      "const": "proposed-percentage"
+    },
+    "percentageGateName": {
+      "const": "outputSchemaValidity"
+    },
+    "percentageMetrics": {
+      "const": false
+    },
+    "percentageRule": {
+      "const": "exactly-100"
+    },
+    "percentageStatus": {
+      "const": "unmeasured"
+    },
+    "planDigest": {
+      "const": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promotionGateAttempt": {
+      "const": false
+    },
+    "promptTemplateId": {
+      "const": "finding-explanation-1.0.0"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "qualifyingCandidateOutputFailures": {
+      "const": 6
+    },
+    "realModelExecuted": {
+      "const": true
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "responseSchemaDigest": {
+      "const": "15955301d2cd0e2f835b851e19d7f48a2664eb9df6f1f7f99d658926e8b46b91"
+    },
+    "responseSchemaMetric": {
+      "const": "outputSchemaValidity"
+    },
+    "responseSchemaName": {
+      "const": "finding-explanation-output"
+    },
+    "responseSchemaVersion": {
+      "const": "1.0.0"
+    },
+    "responseShapeConsistency": {
+      "const": "divergent"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "runtimeAttemptId": {
+      "const": "rp-c2fe1c88f694fc1e"
+    },
+    "runtimeVersionTag": {
+      "const": "v1.31.1"
+    },
+    "schemaConformanceInMandatoryCriteria": {
+      "const": false
+    },
+    "schemaValidResponses": {
+      "const": 0
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-11"
+    },
+    "soleBasisUncalibratedPercentageGate": {
+      "const": false
+    },
+    "sourceRevision": {
+      "const": "b9d816ab510f9a28dca37cb182e9da8b0226e13c"
+    },
+    "summaryDigest": {
+      "const": "65e5644e9b335f01aca61a1b0eed520f59e7c97a0a5bd3c3a2db68d65c614063"
+    },
+    "systematicThreshold": {
+      "const": {
+        "countedAuthority": "candidate-output",
+        "minimumDistinctCategories": 3,
+        "minimumQualifyingFailures": 4,
+        "requiredCompletedRuns": 6
+      }
+    },
+    "thresholdMet": {
+      "const": true
+    },
+    "thresholdPrecommitted": {
+      "const": true
+    },
+    "track10aReviewDigest": {
+      "const": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749"
+    },
+    "track11ReadinessDigest": {
+      "const": "effb48a9b5ecba238b45ef2cbacfc54ca0bde74fcf8211d55424e855687c7742"
+    },
+    "track4MandatoryCriteria": {
+      "const": [
+        "explicit-weight-use-license",
+        "clear-commercial-use-position",
+        "clear-redistribution-position",
+        "immutable-official-revision",
+        "no-remote-code-requirement",
+        "fully-offline-runtime-support",
+        "tokenizer-provenance",
+        "artifact-digest-capability",
+        "local-resource-fit",
+        "bounded-subprocess-compatibility",
+        "no-mandatory-telemetry",
+        "no-tenant-data-requirement",
+        "official-model-card",
+        "documented-limitations",
+        "no-production-dependency"
+      ]
+    },
+    "unresolvedResponses": {
+      "const": 0
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}

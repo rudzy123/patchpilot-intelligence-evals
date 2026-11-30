@@ -1,0 +1,151 @@
+{
+  "alternatives": [
+    {
+      "alternativeId": "A",
+      "eligible": true,
+      "reason": "temporary-retention-satisfies-forensic-and-license-conditions",
+      "retentionRecommendation": "retain-runtime-and-candidate-temporarily",
+      "selected": true
+    },
+    {
+      "alternativeId": "B",
+      "eligible": false,
+      "reason": "cleanup-session-not-authorized",
+      "retentionRecommendation": "retain-runtime-clean-candidate-payload",
+      "selected": false
+    },
+    {
+      "alternativeId": "C",
+      "eligible": false,
+      "reason": "future-local-verification-still-required",
+      "retentionRecommendation": "clean-runtime-and-candidate-payloads",
+      "selected": false
+    },
+    {
+      "alternativeId": "D",
+      "eligible": false,
+      "reason": "offline-archive-class-not-approved",
+      "retentionRecommendation": "archive-verified-candidate-offline",
+      "selected": false
+    }
+  ],
+  "archiveAttemptId": "rt-e791f1518ae46ead",
+  "artifactMutationPerformed": false,
+  "attempts": [
+    {
+      "attemptClass": "verified-runtime",
+      "attemptId": "rp-c2fe1c88f694fc1e",
+      "deletionPerformed": false,
+      "historicalCleanupAuthorization": "not-authorized",
+      "historicalFinalState": "promoted",
+      "logicalBytes": 29684645,
+      "retentionStatus": "retain-verified"
+    },
+    {
+      "attemptClass": "runtime-archive",
+      "attemptId": "rt-e791f1518ae46ead",
+      "deletionPerformed": false,
+      "historicalCleanupAuthorization": "not-authorized",
+      "historicalFinalState": "retained",
+      "logicalBytes": 11413655,
+      "retentionStatus": "retain-quarantined-digest-evidence"
+    },
+    {
+      "attemptClass": "verified-candidate",
+      "attemptId": "cd-20b7ceee37a62cba",
+      "deletionPerformed": false,
+      "historicalCleanupAuthorization": "not-authorized",
+      "historicalFinalState": "promoted",
+      "logicalBytes": 4717588977,
+      "retentionStatus": "retain-temporarily"
+    }
+  ],
+  "calibrationStatus": "not-approved",
+  "candidateAttemptId": "cd-20b7ceee37a62cba",
+  "candidateDisposition": "candidate-rejection-withheld",
+  "candidateModelId": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "candidatePrecision": "FP32",
+  "cleanupAuthorizationStatus": "not-authorized",
+  "cleanupEligibility": "in-principle-only",
+  "cleanupSession": {
+    "authorizesCleanupSession": false,
+    "inPrincipleOnly": true,
+    "operatorApproval": "not-issued",
+    "planDigest": "not-issued",
+    "prerequisites": [
+      "operator-root-validation",
+      "digest-identity-check",
+      "retention-period-confirmation",
+      "referenced-evidence-protection",
+      "rejection-metadata-preservation",
+      "reclaimed-byte-accounting",
+      "operator-approval"
+    ],
+    "requiredAfter": "track-11-pr-merged-and-evidence-retention-confirmed",
+    "resultRootState": "not-created"
+  },
+  "comparisonWinner": null,
+  "containsExecutionInstructions": false,
+  "deletionPerformed": false,
+  "dispositionRecommendation": "read-only-and-disposition-frozen",
+  "dispositionRecommendationApplied": false,
+  "executionEligibility": false,
+  "externalEvidenceRetentionStatus": "retain-immutable",
+  "furtherExecutionAuthorized": false,
+  "futurePlanDigest": "not-issued",
+  "futureVerificationNeed": "reconfirm-committed-digests-before-any-cleanup",
+  "gitTrackedArtifact": false,
+  "immediateDeletionRequired": false,
+  "installationAuthorized": false,
+  "license": {
+    "attributionRequired": true,
+    "authorizesDeletion": false,
+    "candidateLicenseName": "LFM Open License v1.0",
+    "commercialGrant": "restricted",
+    "installationAuthorized": false,
+    "licenseRequiresDeletion": false,
+    "licenseRequiresRetention": false,
+    "redistributionGrant": "granted",
+    "revenueThresholdUsd": 10000000,
+    "runtimeLicenseName": "MIT",
+    "thirdPartyNoticesFileName": "ThirdPartyNotices.txt",
+    "thirdPartyNoticesRequired": true
+  },
+  "minimumRetentionPurpose": "forensic-identity-until-evidence-retention-confirmation",
+  "offlineArchiveClass": "not-approved",
+  "onnxRevision": "10f72e70abf67ac0fd7ebf15bc5854726891d864",
+  "operatorApproval": "not-issued",
+  "policyForbidsTemporaryRetention": false,
+  "policyRequiresEarlierCleanup": false,
+  "productionReady": false,
+  "qualifyingCandidate": false,
+  "qualifyingCandidateCount": 0,
+  "rawOutputRetentionStatus": "bounded-immutable",
+  "resultRootState": "not-created",
+  "retentionIsExecutionAuthority": false,
+  "retentionRecommendation": "retain-runtime-and-candidate-temporarily",
+  "rootMutationPerformed": false,
+  "runtimeAttemptId": "rp-c2fe1c88f694fc1e",
+  "runtimeInstallationStatus": "not-installed",
+  "runtimeRevision": "6af1a932e2286d5c58166085d24c68783033edee",
+  "runtimeVersionTag": "v1.31.1",
+  "schemaVersion": "1.0.0",
+  "selectedAlternative": "A",
+  "selectionOutcome": "no-selection",
+  "sessionId": "intelligence-track-11",
+  "sourceRevision": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+  "storage": {
+    "artifactCapBytes": 8589934592,
+    "currentFreeSpaceBytes": null,
+    "logicalInventoryBytes": 4717588977,
+    "promotedRuntimeBytes": 29684645,
+    "retainedLogicalBytes": 4758687277,
+    "retentionAcceptability": "not-explicitly-recorded",
+    "runtimeArchiveBytes": 11413655,
+    "underCeilingBytes": 3831247315
+  },
+  "track10aPlanDigest": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75",
+  "track10aReviewDigest": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749",
+  "weightedScore": null,
+  "identityDigest": "bfad8ff229e9acf01307afdb1f78a81598328b5488d7532896d308eebc725746"
+}
