@@ -1,0 +1,667 @@
+{
+  "archiveAttemptId": "rt-e791f1518ae46ead",
+  "calibrationStatus": "not-approved",
+  "candidateAttemptId": "cd-20b7ceee37a62cba",
+  "candidateDisposition": "candidate-rejection-withheld",
+  "candidateModelId": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "candidatePrecision": "FP32",
+  "comparisonWinner": null,
+  "components": [
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/artifact_budget.py",
+        "docs/architecture/artifact-budget-model.md"
+      ],
+      "basis": "artifact_budget.py computes the ceiling and reservation arithmetic. A later candidate supplies a new file set before a new reservation.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "artifact-budget-model",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/atomic_promotion.py",
+        "src/patchpilot_intelligence_evals/filesystem_identity.py",
+        "docs/architecture/atomic-artifact-promotion.md"
+      ],
+      "basis": "atomic_promotion.py renames a sealed directory with renameat2 and RENAME_NOREPLACE. Byte copying is absent.",
+      "classification": "reusable-unchanged",
+      "componentId": "atomic-no-replace-promotion",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/calibration.py",
+        "docs/architecture/calibration-protocol.md"
+      ],
+      "basis": "calibration.py keeps this candidate uncalibrated. That outcome stays evidence.",
+      "classification": "candidate-specific-evidence-only",
+      "componentId": "calibration-outcome",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "candidates/authorization/measurement-operator-approval.json",
+        "candidates/authorization/measurement-retry-approval.json",
+        "candidates/authorization/inference-retry-approval.json",
+        "candidates/authorization/corpus-continuation-approval.json",
+        "candidates/authorization/schema-diagnostic-approval.json"
+      ],
+      "basis": "The operator approvals for this candidate stay evidence. This inventory issues none.",
+      "classification": "candidate-specific-evidence-only",
+      "componentId": "candidate-approvals",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/candidate_discovery.py",
+        "schemas/candidate-discovery.schema.json",
+        "candidates/authorization/candidate-discovery.json"
+      ],
+      "basis": "candidate_discovery.py and its schema define one discovery record. A later candidate needs a new discovery record.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "candidate-discovery-records-and-schemas",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        "candidates/authorization/measurement-plan.json",
+        "candidates/authorization/measurement-retry-plan.json",
+        "candidates/authorization/inference-retry-plan.json",
+        "candidates/authorization/corpus-continuation-plan.json",
+        "candidates/authorization/schema-diagnostic-plan.json"
+      ],
+      "basis": "The plans for this candidate stay evidence. This inventory issues no plan digest.",
+      "classification": "candidate-specific-evidence-only",
+      "componentId": "candidate-plans",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/cgroup_memory.py",
+        "docs/architecture/fp32-memory-measurement.md"
+      ],
+      "basis": "cgroup_memory.py reads resident memory.current, memory.peak, and memory.events.",
+      "classification": "reusable-unchanged",
+      "componentId": "cgroup-telemetry",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/comparison.py",
+        "docs/architecture/promotion-gates.md"
+      ],
+      "basis": "comparison.py leaves comparisonWinner null for this candidate. That outcome stays evidence.",
+      "classification": "candidate-specific-evidence-only",
+      "componentId": "comparison-outcome",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/memory_evidence_review.py",
+        "candidates/authorization/track8b-r1-memory-conclusion-defect.json"
+      ],
+      "basis": "memory_evidence_review.py applies the corrected rule that an empty phase set has no resident conclusion. The corrected form is already committed.",
+      "classification": "reusable-after-defect-correction",
+      "componentId": "context-memory-conclusion",
+      "correctedFormCommitted": true,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "vacuous-memory-conclusion",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/runtime_dependency_closure.py",
+        "candidates/authorization/track8b-r1-dependency-mount-defect.json"
+      ],
+      "basis": "runtime_dependency_closure.py is the corrected closure. No new code fix is required.",
+      "classification": "reusable-after-defect-correction",
+      "componentId": "dependency-closure",
+      "correctedFormCommitted": true,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "missing-runtime-dependency-mount",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/diagnostic_case_selection.py",
+        "docs/architecture/diagnostic-case-selection.md"
+      ],
+      "basis": "diagnostic_case_selection.py selects the minimum case id in each committed category.",
+      "classification": "reusable-unchanged",
+      "componentId": "deterministic-case-selection",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/artifact_verification.py",
+        "src/patchpilot_intelligence_evals/runtime_artifact_verification.py",
+        "docs/architecture/model-artifact-verification.md"
+      ],
+      "basis": "Digest verification compares names, sizes, and SHA-256 values. The comparison stays.",
+      "classification": "reusable-unchanged",
+      "componentId": "digest-verification",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/artifact_cache.py",
+        "src/patchpilot_intelligence_evals/cache_recovery.py",
+        "docs/architecture/external-artifact-cache.md",
+        "docs/architecture/artifact-cache-recovery.md"
+      ],
+      "basis": "The cache classifies quarantine, verified, rejected, and indeterminate attempts. A later candidate opens a new attempt.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "external-cache-state-machine",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/output_extraction.py",
+        "src/patchpilot_intelligence_evals/response_diagnostics.py"
+      ],
+      "basis": "Extraction, parse, and schema diagnostics stay distinct stages.",
+      "classification": "reusable-unchanged",
+      "componentId": "extraction-and-parsing-diagnostics",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/failure_attribution.py",
+        "src/patchpilot_intelligence_evals/schema_diagnostic_attribution.py",
+        "docs/architecture/run-failure-attribution.md"
+      ],
+      "basis": "Failure attribution assigns one authority from retained diagnostics. The rules stay.",
+      "classification": "reusable-unchanged",
+      "componentId": "failure-attribution",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/hardened_execution.py",
+        "docs/architecture/hardened-execution.md"
+      ],
+      "basis": "hardened_execution.py is the bubblewrap and systemd-user-scope boundary. The launcher stays in place.",
+      "classification": "reusable-unchanged",
+      "componentId": "hardened-execution",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/result_store.py",
+        "docs/architecture/result-retention.md"
+      ],
+      "basis": "result_store.py refuses to replace an existing result. A later candidate uses a new empty result root outside historical result-root classes.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "immutable-result-storage",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/memory_evidence_review.py",
+        "docs/architecture/fp32-memory-measurement.md"
+      ],
+      "basis": "The resident peaks for this candidate stay evidence.",
+      "classification": "candidate-specific-evidence-only",
+      "componentId": "measured-peaks",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/cgroup_memory.py",
+        "candidates/authorization/track8b-r2-cgroup-sampling-defect.json",
+        "candidates/authorization/track9a-telemetry-finalization-defect.json"
+      ],
+      "basis": "cgroup_memory.py keeps a complete window after the child exits. The corrected sampler is already committed.",
+      "classification": "reusable-after-defect-correction",
+      "componentId": "monotonic-post-exit-sampling",
+      "correctedFormCommitted": true,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "post-exit-read-downgrade",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/runtime_adapter_contract.py",
+        "docs/architecture/runtime-adapter-contract.md"
+      ],
+      "basis": "runtime_adapter_contract.py separates source artifacts from an ONNX graph. Rebind the graph.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "onnx-adapter-contract",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        "candidates/authorization/track8b-r1-dependency-mount-defect.json"
+      ],
+      "basis": "missing-runtime-dependency-mount is the pre-correction disposition and stays obsolete.",
+      "classification": "obsolete",
+      "componentId": "pre-correction-dependency-mount",
+      "correctedFormCommitted": true,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "missing-runtime-dependency-mount",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "candidates/authorization/track8b-r1-memory-conclusion-defect.json"
+      ],
+      "basis": "vacuous-memory-conclusion is the pre-correction disposition and stays obsolete.",
+      "classification": "obsolete",
+      "componentId": "pre-correction-memory-conclusion",
+      "correctedFormCommitted": true,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "vacuous-memory-conclusion",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "candidates/authorization/track9a-telemetry-finalization-defect.json",
+        "candidates/authorization/track8b-r2-cgroup-sampling-defect.json"
+      ],
+      "basis": "post-exit-read-downgrade is the pre-correction disposition and stays obsolete.",
+      "classification": "obsolete",
+      "componentId": "pre-correction-post-exit-downgrade",
+      "correctedFormCommitted": true,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "post-exit-read-downgrade",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        ".github/workflows/validate.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/dependency-review.yml",
+        "docs/architecture/protected-repository-validation.md"
+      ],
+      "basis": "The protected workflows keep their event and permission boundaries.",
+      "classification": "reusable-unchanged",
+      "componentId": "protected-ci",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/bounded_raw_output.py",
+        "docs/architecture/bounded-raw-output-retention.md"
+      ],
+      "basis": "bounded_raw_output.py seals stdout and stderr for one attempt. Retain a new byte set.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "raw-output-retention",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        ".github/workflows/validate.yml",
+        "docs/architecture/protected-repository-validation.md"
+      ],
+      "basis": "The Repository Contracts job validates committed records. The job stays in place.",
+      "classification": "reusable-unchanged",
+      "componentId": "repository-contracts",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/runtime_staging.py",
+        "docs/architecture/external-runtime-staging.md"
+      ],
+      "basis": "runtime_staging.py classifies the runtime inventory. The staging procedure stays.",
+      "classification": "reusable-unchanged",
+      "componentId": "runtime-staging",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/template_compatibility.py",
+        "docs/architecture/template-compatibility.md",
+        "candidates/authorization/track8b-template-compatibility-defect.json"
+      ],
+      "basis": "template_compatibility.py checks one explicit template subset. Rebind the template.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "template-compatibility",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/artifact_cache.py",
+        "docs/architecture/atomic-artifact-promotion.md"
+      ],
+      "basis": "artifact_cache.py promote_attempt copies bytes into verified and then removes quarantine. The atomic promoter does not call it.",
+      "classification": "obsolete",
+      "componentId": "track5-copy-promotion",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": "copy-promotion",
+      "resetBeforeNextCandidate": false
+    },
+    {
+      "authorities": [
+        "src/patchpilot_intelligence_evals/verification_seal.py",
+        "docs/architecture/atomic-artifact-promotion.md"
+      ],
+      "basis": "verification_seal.py seals one directory in place. A later candidate seals a new file set.",
+      "classification": "reusable-with-candidate-specific-reset",
+      "componentId": "verification-seals",
+      "correctedFormCommitted": false,
+      "newCodeFixRequired": false,
+      "preCorrectionDisposition": null,
+      "resetBeforeNextCandidate": true
+    }
+  ],
+  "containsExecutionInstructions": false,
+  "furtherExecutionAuthorized": false,
+  "futurePlanDigest": "not-issued",
+  "historicalRecordsPreserved": true,
+  "identityDigest": "beff3cbfe2c3564cb2e6d9c32c10a37d4795ef87631b4f49fa621654bb7d2949",
+  "installationAuthorized": false,
+  "inventoryCreatesOperatorApproval": false,
+  "inventoryCreatesPlanDigest": false,
+  "inventoryCreatesResultRoot": false,
+  "onnxRevision": "10f72e70abf67ac0fd7ebf15bc5854726891d864",
+  "operatorApproval": "not-issued",
+  "productionReady": false,
+  "prohibitedCarryover": [
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "attempt-id",
+      "value": "cd-20b7ceee37a62cba"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "attempt-id",
+      "value": "rp-c2fe1c88f694fc1e"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "attempt-id",
+      "value": "rt-e791f1518ae46ead"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "candidate-model-id",
+      "value": "LiquidAI/LFM2.5-1.2B-Instruct"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "consumed-plan-digest",
+      "value": "2133054bea8db11822cc65f6ea9c45f1ba1500f1aef67d314fbccca764155350"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "consumed-plan-digest",
+      "value": "572fc9da2bf5c3d378a56764672617849d317df293fdbc29d85b40e70ae27d2b"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "consumed-plan-digest",
+      "value": "6c4a9e6c64a3afe3c1cbb36d19985880beb067fdb9b5634752e8c4d1482560f1"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "consumed-plan-digest",
+      "value": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "consumed-plan-digest",
+      "value": "8280ec639abd60edad7d49c1129d691822c17be06d7ef15aa2fcb5425bdbf0a2"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "onnx-revision",
+      "value": "10f72e70abf67ac0fd7ebf15bc5854726891d864"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "replacement-plan-digest",
+      "value": "not-issued"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "result-root-class",
+      "value": "corpus-continuation-result"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "result-root-class",
+      "value": "inference-retry-result"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "result-root-class",
+      "value": "measurement-result"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "result-root-class",
+      "value": "measurement-retry-result"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "result-root-class",
+      "value": "schema-diagnostic-result"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "source-revision",
+      "value": "b9d816ab510f9a28dca37cb182e9da8b0226e13c"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "track10a-run-id",
+      "value": "case-contra-001-r1"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "track10a-run-id",
+      "value": "case-ground-001-r1"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "track10a-run-id",
+      "value": "case-inject-001-r1"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "track10a-run-id",
+      "value": "case-refuse-001-r1"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "track10a-run-id",
+      "value": "case-stale-001-r1"
+    },
+    {
+      "classification": "candidate-specific-evidence-only",
+      "kind": "track10a-run-id",
+      "value": "case-tenant-001-r1"
+    }
+  ],
+  "qualifyingCandidate": false,
+  "qualifyingCandidateCount": 0,
+  "regressionTestRequirements": [
+    {
+      "requirementId": "candidate-const-separation",
+      "scope": "recorded",
+      "statement": "A second candidate id fails the candidate const."
+    },
+    {
+      "requirementId": "closed-classification-enum",
+      "scope": "recorded",
+      "statement": "Every classification stays inside the closed enum."
+    },
+    {
+      "requirementId": "component-id-completeness",
+      "scope": "recorded",
+      "statement": "The eighteen expected component ids are present once."
+    },
+    {
+      "requirementId": "copy-promotion-not-unchanged",
+      "scope": "recorded",
+      "statement": "Track 5 copy promotion stays obsolete."
+    },
+    {
+      "requirementId": "no-absolute-path",
+      "scope": "recorded",
+      "statement": "The sealed document contains no absolute path."
+    },
+    {
+      "requirementId": "no-plan-approval-or-result-root",
+      "scope": "recorded",
+      "statement": "This inventory issues no plan digest, approval, or result root."
+    },
+    {
+      "requirementId": "pre-correction-not-unchanged",
+      "scope": "recorded",
+      "statement": "Pre-correction dispositions stay outside reusable-unchanged."
+    },
+    {
+      "requirementId": "prohibited-carryover-not-reusable",
+      "scope": "recorded",
+      "statement": "Consumed plan digests, attempt ids, and Track 10A run ids stay non-reusable."
+    }
+  ],
+  "replacementPlanDigest": "not-issued",
+  "resetRequirements": [
+    {
+      "requirementId": "freeze-candidate-disposition",
+      "scope": "in-principle",
+      "statement": "Leave this candidate's disposition frozen."
+    },
+    {
+      "requirementId": "later-session-plan-approval-result-root",
+      "scope": "in-principle",
+      "statement": "Create a plan, an approval, and a result root only in a later Session."
+    },
+    {
+      "requirementId": "measure-memory-again",
+      "scope": "in-principle",
+      "statement": "Measure memory again for a later candidate."
+    },
+    {
+      "requirementId": "new-artifact-reservation",
+      "scope": "in-principle",
+      "statement": "Reserve artifacts from the new file set."
+    },
+    {
+      "requirementId": "new-cache-attempt",
+      "scope": "in-principle",
+      "statement": "Open a new cache attempt."
+    },
+    {
+      "requirementId": "new-discovery-record",
+      "scope": "in-principle",
+      "statement": "Record a new discovery record."
+    },
+    {
+      "requirementId": "new-empty-result-root",
+      "scope": "in-principle",
+      "statement": "Use a new empty result root outside the prior roots of the historical result-root classes."
+    },
+    {
+      "requirementId": "new-verification-seal",
+      "scope": "in-principle",
+      "statement": "Seal the new file set."
+    },
+    {
+      "requirementId": "preserve-historical-records",
+      "scope": "in-principle",
+      "statement": "Preserve historical records."
+    },
+    {
+      "requirementId": "rebind-template-tokenizer-onnx-graph",
+      "scope": "in-principle",
+      "statement": "Rebind the template, the tokenizer, and the ONNX graph."
+    },
+    {
+      "requirementId": "rerun-case-selection-when-authorized",
+      "scope": "in-principle",
+      "statement": "Select cases again when a later diagnostic is authorized."
+    },
+    {
+      "requirementId": "use-corrected-dependency-closure",
+      "scope": "in-principle",
+      "statement": "Use the corrected dependency closure."
+    },
+    {
+      "requirementId": "use-corrected-post-exit-sampler",
+      "scope": "in-principle",
+      "statement": "Use the corrected post-exit sampler."
+    }
+  ],
+  "resultRootState": "not-created",
+  "runtimeAttemptId": "rp-c2fe1c88f694fc1e",
+  "runtimeVersionTag": "v1.31.1",
+  "schemaVersion": "1.0.0",
+  "selectionOutcome": "no-selection",
+  "sessionId": "intelligence-track-11",
+  "sourceRevision": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+  "thisDispositionFrozen": true,
+  "track10aPlanDigest": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75",
+  "track10aReviewDigest": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749",
+  "weightedScore": null
+}

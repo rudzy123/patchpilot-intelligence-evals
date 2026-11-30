@@ -160,6 +160,15 @@ _DOCUMENTS = (
     "docs/operations/schema-diagnostic-retention.md",
     "docs/provenance/track10a-schema-diagnostic-evidence.md",
     "docs/provenance/track10a-implementation-review.md",
+    "docs/architecture/mandatory-suitability-failure.md",
+    "docs/architecture/candidate-rejection-authority.md",
+    "docs/architecture/candidate-lifecycle-closure.md",
+    "docs/architecture/evaluation-infrastructure-reuse.md",
+    "docs/architecture/future-candidate-roadmap.md",
+    "docs/operations/rejected-candidate-retention.md",
+    "docs/operations/future-artifact-cleanup-prerequisites.md",
+    "docs/provenance/track11-candidate-disposition.md",
+    "docs/provenance/track11-implementation-review.md",
 )
 
 
@@ -367,6 +376,13 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals schema-diagnostic-closeout-validation",
         "uv run patchpilot-evals track11-readiness-validation",
         "uv run patchpilot-evals track10a-implementation-review-validation",
+        "uv run patchpilot-evals mandatory-suitability-failure-validation",
+        "uv run patchpilot-evals candidate-rejection-disposition-validation",
+        "uv run patchpilot-evals candidate-lifecycle-closeout-validation",
+        "uv run patchpilot-evals rejected-artifact-retention-validation",
+        "uv run patchpilot-evals evaluation-infrastructure-reuse-validation",
+        "uv run patchpilot-evals future-candidate-roadmap-validation",
+        "uv run patchpilot-evals track11-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -377,6 +393,20 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
     assert uses == [checkout, setup_uv, checkout, setup_uv, checkout, setup_uv]
     for name in ("torch", "transformers", "openai", "anthropic", "huggingface"):
         assert name not in text.lower()
+
+
+def test_readme_lists_track11_validation_commands() -> None:
+    text = (repo_root() / "README.md").read_text(encoding="utf-8")
+    for command in (
+        "uv run patchpilot-evals mandatory-suitability-failure-validation",
+        "uv run patchpilot-evals candidate-rejection-disposition-validation",
+        "uv run patchpilot-evals candidate-lifecycle-closeout-validation",
+        "uv run patchpilot-evals rejected-artifact-retention-validation",
+        "uv run patchpilot-evals evaluation-infrastructure-reuse-validation",
+        "uv run patchpilot-evals future-candidate-roadmap-validation",
+        "uv run patchpilot-evals track11-implementation-review-validation",
+    ):
+        assert command in text
 
 
 def test_help_lists_commands() -> None:
@@ -544,6 +574,13 @@ def test_help_lists_commands() -> None:
     assert "schema-diagnostic-closeout-validation" in text
     assert "track11-readiness-validation" in text
     assert "track10a-implementation-review-validation" in text
+    assert "mandatory-suitability-failure-validation" in text
+    assert "candidate-rejection-disposition-validation" in text
+    assert "candidate-lifecycle-closeout-validation" in text
+    assert "rejected-artifact-retention-validation" in text
+    assert "evaluation-infrastructure-reuse-validation" in text
+    assert "future-candidate-roadmap-validation" in text
+    assert "track11-implementation-review-validation" in text
     assert "schema-diagnostic-preflight" in text
     assert "schema-diagnostic-execute" in text
     assert "corpus-continuation-preflight" in text

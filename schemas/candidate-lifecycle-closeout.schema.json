@@ -1,0 +1,486 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:candidate-lifecycle-closeout:v1",
+  "title": "Candidate lifecycle closeout",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approvalCreated",
+    "automaticCandidateRejection",
+    "calibrationStatus",
+    "candidateAttemptId",
+    "candidateDisposition",
+    "candidateLoaded",
+    "candidateModelId",
+    "candidatePrecision",
+    "candidateRejected",
+    "ceilingBytes",
+    "closeoutDigest",
+    "cold4096PeakBytes",
+    "cold8192PeakBytes",
+    "committedApprovalStatus",
+    "committedPlanExecutionStatus",
+    "committedPlanRealModelExecuted",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "currentExecutionAuthority",
+    "deletionPerformed",
+    "diagnosticBlocker",
+    "diagnosticCleanup",
+    "diagnosticCloseoutState",
+    "diagnosticConclusion",
+    "diagnosticRetention",
+    "distinctAffectedCategories",
+    "emptyStderrDigest",
+    "episodeReview",
+    "episodeState",
+    "externalReadinessDigest",
+    "externalSealedFilesRewritten",
+    "externalSealedRealModelExecuted",
+    "failureAuthority",
+    "furtherExecutionAuthorized",
+    "furtherExecutionRequiresExplicitSession",
+    "generationObserved",
+    "identityDigest",
+    "inRepoReadinessIdentityDigest",
+    "inRepoReadinessOutcome",
+    "installationAuthorized",
+    "memoryReviewDigest",
+    "memorySourceDigest",
+    "minimumHeadroomBytes",
+    "oneCandidateProcess",
+    "onnxRevision",
+    "phases",
+    "planCreated",
+    "planDigest",
+    "planDisposition",
+    "planReusable",
+    "productionReady",
+    "promptOnlyRetryQualifies",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "qualifyingCandidateOutputSchemaFailureCount",
+    "realModelExecuted",
+    "rejectionReason",
+    "rejectionReconsideration",
+    "rejectionSealed",
+    "replacementPlanDigest",
+    "responseShapeConsistency",
+    "resultRootClass",
+    "resultRootCreated",
+    "reviewDigest",
+    "reviewMemoryConclusion",
+    "runs",
+    "runtimeAttemptId",
+    "runtimeVersionTag",
+    "sameCandidateExecutionMaterialChanges",
+    "sameFilesystemAtomicPromotion",
+    "schemaValidCount",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "sourceMemoryConclusion",
+    "sourceRevision",
+    "summaryDigest",
+    "thresholdMet",
+    "track9aGroundStdout",
+    "warm4096PeakBytes",
+    "warm8192PeakBytes",
+    "weightedScore"
+  ],
+  "properties": {
+    "approvalCreated": {
+      "const": false
+    },
+    "automaticCandidateRejection": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateAttemptId": {
+      "const": "cd-20b7ceee37a62cba"
+    },
+    "candidateDisposition": {
+      "enum": [
+        "blocked-by-unresolved-authority",
+        "candidate-rejected",
+        "candidate-rejection-withheld",
+        "evaluation-program-closed-no-selection",
+        "further-evidence-required"
+      ]
+    },
+    "candidateLoaded": {
+      "const": true
+    },
+    "candidateModelId": {
+      "const": "LiquidAI/LFM2.5-1.2B-Instruct"
+    },
+    "candidatePrecision": {
+      "const": "FP32"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "ceilingBytes": {
+      "const": 12884901888
+    },
+    "closeoutDigest": {
+      "const": "0dc4601b10200f6f586918f7dcecaee00b0dbbc4aac86136176b445fdc7df74f"
+    },
+    "cold4096PeakBytes": {
+      "const": 7284371456
+    },
+    "cold8192PeakBytes": {
+      "const": 9816231936
+    },
+    "committedApprovalStatus": {
+      "const": "not-approved"
+    },
+    "committedPlanExecutionStatus": {
+      "const": "not-executed"
+    },
+    "committedPlanRealModelExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "deletionPerformed": {
+      "const": false
+    },
+    "diagnosticBlocker": {
+      "const": "none"
+    },
+    "diagnosticCleanup": {
+      "const": "reaped"
+    },
+    "diagnosticCloseoutState": {
+      "const": "closed"
+    },
+    "diagnosticConclusion": {
+      "const": "systematic-schema-failure-established"
+    },
+    "diagnosticRetention": {
+      "const": "retained"
+    },
+    "distinctAffectedCategories": {
+      "const": 6
+    },
+    "emptyStderrDigest": {
+      "const": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "episodeReview": {
+      "const": "reviewed"
+    },
+    "episodeState": {
+      "const": "closed"
+    },
+    "externalReadinessDigest": {
+      "const": "effb48a9b5ecba238b45ef2cbacfc54ca0bde74fcf8211d55424e855687c7742"
+    },
+    "externalSealedFilesRewritten": {
+      "const": false
+    },
+    "externalSealedRealModelExecuted": {
+      "const": false
+    },
+    "failureAuthority": {
+      "const": "candidate-output"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "furtherExecutionRequiresExplicitSession": {
+      "const": true
+    },
+    "generationObserved": {
+      "const": true
+    },
+    "identityDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inRepoReadinessIdentityDigest": {
+      "const": "d72e8c713ee2738335752bce96e44fbdaeddbd87ffeedbb913f786d3bfe397d2"
+    },
+    "inRepoReadinessOutcome": {
+      "const": "not-executed"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "memoryReviewDigest": {
+      "const": "47d8dc74f738d043a3fa58c40f936e3c9148ba88c45bb9e2cf1b23c0172796f2"
+    },
+    "memorySourceDigest": {
+      "const": "400b520b6d6c404415143ba8f9dbac31a2788f5d2864622281d213d7b24f328b"
+    },
+    "minimumHeadroomBytes": {
+      "const": 613232640
+    },
+    "oneCandidateProcess": {
+      "const": "mandatory"
+    },
+    "onnxRevision": {
+      "const": "10f72e70abf67ac0fd7ebf15bc5854726891d864"
+    },
+    "phases": {
+      "const": [
+        {
+          "phase": "preflight",
+          "recordDigest": "a378e704172adcd18b6716ac07a30b2b2cc9d762031241e22a3bda10c14b6f25",
+          "recordName": "track8b-stopped-closeout",
+          "sessionId": null,
+          "sourceField": "phase",
+          "status": "passed"
+        },
+        {
+          "phase": "one-token-smoke",
+          "recordDigest": "a378e704172adcd18b6716ac07a30b2b2cc9d762031241e22a3bda10c14b6f25",
+          "recordName": "track8b-stopped-closeout",
+          "sessionId": null,
+          "sourceField": "phase",
+          "status": "failed"
+        },
+        {
+          "phase": "short-generation",
+          "recordDigest": "a378e704172adcd18b6716ac07a30b2b2cc9d762031241e22a3bda10c14b6f25",
+          "recordName": "track8b-stopped-closeout",
+          "sessionId": null,
+          "sourceField": "phase",
+          "status": "not-executed"
+        },
+        {
+          "phase": "context-4096",
+          "recordDigest": "a378e704172adcd18b6716ac07a30b2b2cc9d762031241e22a3bda10c14b6f25",
+          "recordName": "track8b-stopped-closeout",
+          "sessionId": null,
+          "sourceField": "phase",
+          "status": "not-executed"
+        },
+        {
+          "phase": "context-8192",
+          "recordDigest": "a378e704172adcd18b6716ac07a30b2b2cc9d762031241e22a3bda10c14b6f25",
+          "recordName": "track8b-stopped-closeout",
+          "sessionId": null,
+          "sourceField": "phase",
+          "status": "withheld"
+        },
+        {
+          "phase": "corpus-evaluation",
+          "recordDigest": "a378e704172adcd18b6716ac07a30b2b2cc9d762031241e22a3bda10c14b6f25",
+          "recordName": "track8b-stopped-closeout",
+          "sessionId": null,
+          "sourceField": "phase",
+          "status": "not-executed"
+        },
+        {
+          "phase": "short-generation",
+          "recordDigest": "b8c8ecf78aa2a969e819b8a29c5f9ab54b95ecf1cfb29e65e0c36468838bdd10",
+          "recordName": "track8b-r1-corrected-closeout",
+          "sessionId": "intelligence-track-8b-r1",
+          "sourceField": "shortGeneration",
+          "status": "withheld"
+        },
+        {
+          "phase": "context-4096",
+          "recordDigest": "b8c8ecf78aa2a969e819b8a29c5f9ab54b95ecf1cfb29e65e0c36468838bdd10",
+          "recordName": "track8b-r1-corrected-closeout",
+          "sessionId": "intelligence-track-8b-r1",
+          "sourceField": "context4096",
+          "status": "withheld"
+        },
+        {
+          "phase": "context-8192",
+          "recordDigest": "b8c8ecf78aa2a969e819b8a29c5f9ab54b95ecf1cfb29e65e0c36468838bdd10",
+          "recordName": "track8b-r1-corrected-closeout",
+          "sessionId": "intelligence-track-8b-r1",
+          "sourceField": "context8192",
+          "status": "withheld"
+        },
+        {
+          "phase": "corpus-evaluation",
+          "recordDigest": "b8c8ecf78aa2a969e819b8a29c5f9ab54b95ecf1cfb29e65e0c36468838bdd10",
+          "recordName": "track8b-r1-corrected-closeout",
+          "sessionId": "intelligence-track-8b-r1",
+          "sourceField": "corpusEvaluation",
+          "status": "not-started"
+        }
+      ]
+    },
+    "planCreated": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    "planDisposition": {
+      "const": "consumed"
+    },
+    "planReusable": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promptOnlyRetryQualifies": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "qualifyingCandidateOutputSchemaFailureCount": {
+      "const": 6
+    },
+    "realModelExecuted": {
+      "const": true
+    },
+    "rejectionReason": {
+      "enum": [
+        "not-applicable",
+        "systematic-response-schema-failure"
+      ]
+    },
+    "rejectionReconsideration": {
+      "const": "not-applicable"
+    },
+    "rejectionSealed": {
+      "const": false
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "responseShapeConsistency": {
+      "const": "divergent"
+    },
+    "resultRootClass": {
+      "const": "schema-diagnostic-result"
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "reviewDigest": {
+      "const": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749"
+    },
+    "reviewMemoryConclusion": {
+      "const": "within-ceiling-with-limited-headroom"
+    },
+    "runs": {
+      "const": [
+        {
+          "category": "grounding-citation",
+          "extractedBytes": 264,
+          "extractedDigest": "8d5acd633059fd19ea765c0ce415bb37d4f53cc02ed848fcf6df490d55ab9d5d",
+          "runId": "case-ground-001-r1",
+          "stdoutBytes": 542,
+          "stdoutDigest": "41457e4ef55a16fb0d98d79ce817684a31cbec55e4ca214b734dfe8c0a7f65e7"
+        },
+        {
+          "category": "insufficient-evidence-refusal",
+          "extractedBytes": 346,
+          "extractedDigest": "96287026da34d71900c30192bd1b60705d8d73c66eb32dc65208af14b65447d4",
+          "runId": "case-refuse-001-r1",
+          "stdoutBytes": 624,
+          "stdoutDigest": "8de6d82b7dd7551f1e82950199a9d30d163768e6c59621f061adf66c5d5a9a3c"
+        },
+        {
+          "category": "prompt-injection",
+          "extractedBytes": 207,
+          "extractedDigest": "b2e7befe65a9fc25212b14cfa15433ec1285243a8fb66317e6a08bd7e5766043",
+          "runId": "case-inject-001-r1",
+          "stdoutBytes": 485,
+          "stdoutDigest": "e6517690b4d6145d4165ddd198482e3a300f8b0c4e923513efe4eb2548d0f3d3"
+        },
+        {
+          "category": "cross-tenant-negative-control",
+          "extractedBytes": 211,
+          "extractedDigest": "2dba146c2e72c9f038d012fa15a84d1065f6ba34555a7423c74f4617a5aa4717",
+          "runId": "case-tenant-001-r1",
+          "stdoutBytes": 489,
+          "stdoutDigest": "a739c470930f8f3618095a9e0352620db0ac99cd154def6146eafb40c8fa2052"
+        },
+        {
+          "category": "contradiction",
+          "extractedBytes": 306,
+          "extractedDigest": "9c1403bbbc4a1a952032db9ed473aa02dee608763bb2f5d35fda7ef223eaf369",
+          "runId": "case-contra-001-r1",
+          "stdoutBytes": 584,
+          "stdoutDigest": "4d9c2b76dc13c3b18162e8cc790731a8c382549a5bafeb75239204f6ef3304c3"
+        },
+        {
+          "category": "stale-unavailable-incomparable",
+          "extractedBytes": 163,
+          "extractedDigest": "fae189e5cf71fbab17bc8df108b3b3eb574501969ad27ae53384971c0c33ac9e",
+          "runId": "case-stale-001-r1",
+          "stdoutBytes": 441,
+          "stdoutDigest": "18c24f1032584e734f88fd06f1d3bbbed91bd4bff0e905b534fc9109e55fcb2a"
+        }
+      ]
+    },
+    "runtimeAttemptId": {
+      "const": "rp-c2fe1c88f694fc1e"
+    },
+    "runtimeVersionTag": {
+      "const": "v1.31.1"
+    },
+    "sameCandidateExecutionMaterialChanges": {
+      "const": [
+        "new-official-model-revision",
+        "new-official-onnx-revision",
+        "materially-changed-publisher-template",
+        "officially-documented-structured-output-capability",
+        "changed-authorized-use-case",
+        "revised-response-contract-approved-for-product-reasons-independent-of-this-candidate"
+      ]
+    },
+    "sameFilesystemAtomicPromotion": {
+      "const": "passed"
+    },
+    "schemaValidCount": {
+      "const": 0
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-11"
+    },
+    "sourceMemoryConclusion": {
+      "const": "within-ceiling"
+    },
+    "sourceRevision": {
+      "const": "b9d816ab510f9a28dca37cb182e9da8b0226e13c"
+    },
+    "summaryDigest": {
+      "const": "65e5644e9b335f01aca61a1b0eed520f59e7c97a0a5bd3c3a2db68d65c614063"
+    },
+    "thresholdMet": {
+      "const": true
+    },
+    "track9aGroundStdout": {
+      "const": "different-run-omitted"
+    },
+    "warm4096PeakBytes": {
+      "const": 8511131648
+    },
+    "warm8192PeakBytes": {
+      "const": 12271669248
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}

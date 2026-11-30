@@ -495,6 +495,13 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "schema-diagnostic-closeout-validation",
         "track11-readiness-validation",
         "track10a-implementation-review-validation",
+        "mandatory-suitability-failure-validation",
+        "candidate-rejection-disposition-validation",
+        "candidate-lifecycle-closeout-validation",
+        "rejected-artifact-retention-validation",
+        "evaluation-infrastructure-reuse-validation",
+        "future-candidate-roadmap-validation",
+        "track11-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -546,6 +553,27 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track10a-implementation-review-validation"
     )
     assert contracts.index("track10a-implementation-review-validation") < contracts.index(
+        "mandatory-suitability-failure-validation"
+    )
+    assert contracts.index("mandatory-suitability-failure-validation") < contracts.index(
+        "candidate-rejection-disposition-validation"
+    )
+    assert contracts.index("candidate-rejection-disposition-validation") < contracts.index(
+        "candidate-lifecycle-closeout-validation"
+    )
+    assert contracts.index("candidate-lifecycle-closeout-validation") < contracts.index(
+        "rejected-artifact-retention-validation"
+    )
+    assert contracts.index("rejected-artifact-retention-validation") < contracts.index(
+        "evaluation-infrastructure-reuse-validation"
+    )
+    assert contracts.index("evaluation-infrastructure-reuse-validation") < contracts.index(
+        "future-candidate-roadmap-validation"
+    )
+    assert contracts.index("future-candidate-roadmap-validation") < contracts.index(
+        "track11-implementation-review-validation"
+    )
+    assert contracts.index("track11-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     workflow_commands = [

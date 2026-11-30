@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:rejected-artifact-retention:v1",
+  "title": "Rejected artifact retention",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alternatives",
+    "archiveAttemptId",
+    "artifactMutationPerformed",
+    "attempts",
+    "calibrationStatus",
+    "candidateAttemptId",
+    "candidateDisposition",
+    "candidateModelId",
+    "candidatePrecision",
+    "cleanupAuthorizationStatus",
+    "cleanupEligibility",
+    "cleanupSession",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "deletionPerformed",
+    "dispositionRecommendation",
+    "dispositionRecommendationApplied",
+    "executionEligibility",
+    "externalEvidenceRetentionStatus",
+    "furtherExecutionAuthorized",
+    "futurePlanDigest",
+    "futureVerificationNeed",
+    "gitTrackedArtifact",
+    "identityDigest",
+    "immediateDeletionRequired",
+    "installationAuthorized",
+    "license",
+    "minimumRetentionPurpose",
+    "offlineArchiveClass",
+    "onnxRevision",
+    "operatorApproval",
+    "policyForbidsTemporaryRetention",
+    "policyRequiresEarlierCleanup",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "rawOutputRetentionStatus",
+    "resultRootState",
+    "retentionIsExecutionAuthority",
+    "retentionRecommendation",
+    "rootMutationPerformed",
+    "runtimeAttemptId",
+    "runtimeInstallationStatus",
+    "runtimeRevision",
+    "runtimeVersionTag",
+    "schemaVersion",
+    "selectedAlternative",
+    "selectionOutcome",
+    "sessionId",
+    "sourceRevision",
+    "storage",
+    "track10aPlanDigest",
+    "track10aReviewDigest",
+    "weightedScore"
+  ],
+  "properties": {
+    "alternatives": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        { "$ref": "#/$defs/alternativeA" },
+        { "$ref": "#/$defs/alternativeB" },
+        { "$ref": "#/$defs/alternativeC" },
+        { "$ref": "#/$defs/alternativeD" }
+      ],
+      "items": false
+    },
+    "archiveAttemptId": { "const": "rt-e791f1518ae46ead" },
+    "artifactMutationPerformed": { "const": false },
+    "attempts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        { "$ref": "#/$defs/runtimeAttempt" },
+        { "$ref": "#/$defs/archiveAttempt" },
+        { "$ref": "#/$defs/candidateAttempt" }
+      ],
+      "items": false
+    },
+    "calibrationStatus": { "const": "not-approved" },
+    "candidateAttemptId": { "const": "cd-20b7ceee37a62cba" },
+    "candidateDisposition": { "const": "candidate-rejection-withheld" },
+    "candidateModelId": { "const": "LiquidAI/LFM2.5-1.2B-Instruct" },
+    "candidatePrecision": { "const": "FP32" },
+    "cleanupAuthorizationStatus": { "const": "not-authorized" },
+    "cleanupEligibility": { "const": "in-principle-only" },
+    "cleanupSession": { "$ref": "#/$defs/cleanupSession" },
+    "comparisonWinner": { "const": null },
+    "containsExecutionInstructions": { "const": false },
+    "deletionPerformed": { "const": false },
+    "dispositionRecommendation": { "const": "read-only-and-disposition-frozen" },
+    "dispositionRecommendationApplied": { "const": false },
+    "executionEligibility": { "const": false },
+    "externalEvidenceRetentionStatus": { "const": "retain-immutable" },
+    "furtherExecutionAuthorized": { "const": false },
+    "futurePlanDigest": { "const": "not-issued" },
+    "futureVerificationNeed": {
+      "const": "reconfirm-committed-digests-before-any-cleanup"
+    },
+    "gitTrackedArtifact": { "const": false },
+    "identityDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "immediateDeletionRequired": { "const": false },
+    "installationAuthorized": { "const": false },
+    "license": { "$ref": "#/$defs/license" },
+    "minimumRetentionPurpose": {
+      "const": "forensic-identity-until-evidence-retention-confirmation"
+    },
+    "offlineArchiveClass": { "const": "not-approved" },
+    "onnxRevision": { "const": "10f72e70abf67ac0fd7ebf15bc5854726891d864" },
+    "operatorApproval": { "const": "not-issued" },
+    "policyForbidsTemporaryRetention": { "const": false },
+    "policyRequiresEarlierCleanup": { "const": false },
+    "productionReady": { "const": false },
+    "qualifyingCandidate": { "const": false },
+    "qualifyingCandidateCount": { "const": 0 },
+    "rawOutputRetentionStatus": { "const": "bounded-immutable" },
+    "resultRootState": { "const": "not-created" },
+    "retentionIsExecutionAuthority": { "const": false },
+    "retentionRecommendation": { "const": "retain-runtime-and-candidate-temporarily" },
+    "rootMutationPerformed": { "const": false },
+    "runtimeAttemptId": { "const": "rp-c2fe1c88f694fc1e" },
+    "runtimeInstallationStatus": { "const": "not-installed" },
+    "runtimeRevision": { "const": "6af1a932e2286d5c58166085d24c68783033edee" },
+    "runtimeVersionTag": { "const": "v1.31.1" },
+    "schemaVersion": { "const": "1.0.0" },
+    "selectedAlternative": { "const": "A" },
+    "selectionOutcome": { "const": "no-selection" },
+    "sessionId": { "const": "intelligence-track-11" },
+    "sourceRevision": { "const": "b9d816ab510f9a28dca37cb182e9da8b0226e13c" },
+    "storage": { "$ref": "#/$defs/storage" },
+    "track10aPlanDigest": {
+      "const": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    "track10aReviewDigest": {
+      "const": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749"
+    },
+    "weightedScore": { "const": null }
+  },
+  "$defs": {
+    "alternativeA": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alternativeId",
+        "eligible",
+        "reason",
+        "retentionRecommendation",
+        "selected"
+      ],
+      "properties": {
+        "alternativeId": { "const": "A" },
+        "eligible": { "const": true },
+        "reason": {
+          "const": "temporary-retention-satisfies-forensic-and-license-conditions"
+        },
+        "retentionRecommendation": {
+          "const": "retain-runtime-and-candidate-temporarily"
+        },
+        "selected": { "const": true }
+      }
+    },
+    "alternativeB": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alternativeId",
+        "eligible",
+        "reason",
+        "retentionRecommendation",
+        "selected"
+      ],
+      "properties": {
+        "alternativeId": { "const": "B" },
+        "eligible": { "const": false },
+        "reason": { "const": "cleanup-session-not-authorized" },
+        "retentionRecommendation": {
+          "const": "retain-runtime-clean-candidate-payload"
+        },
+        "selected": { "const": false }
+      }
+    },
+    "alternativeC": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alternativeId",
+        "eligible",
+        "reason",
+        "retentionRecommendation",
+        "selected"
+      ],
+      "properties": {
+        "alternativeId": { "const": "C" },
+        "eligible": { "const": false },
+        "reason": { "const": "future-local-verification-still-required" },
+        "retentionRecommendation": {
+          "const": "clean-runtime-and-candidate-payloads"
+        },
+        "selected": { "const": false }
+      }
+    },
+    "alternativeD": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alternativeId",
+        "eligible",
+        "reason",
+        "retentionRecommendation",
+        "selected"
+      ],
+      "properties": {
+        "alternativeId": { "const": "D" },
+        "eligible": { "const": false },
+        "reason": { "const": "offline-archive-class-not-approved" },
+        "retentionRecommendation": {
+          "const": "archive-verified-candidate-offline"
+        },
+        "selected": { "const": false }
+      }
+    },
+    "runtimeAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptClass",
+        "attemptId",
+        "deletionPerformed",
+        "historicalCleanupAuthorization",
+        "historicalFinalState",
+        "logicalBytes",
+        "retentionStatus"
+      ],
+      "properties": {
+        "attemptClass": { "const": "verified-runtime" },
+        "attemptId": { "const": "rp-c2fe1c88f694fc1e" },
+        "deletionPerformed": { "const": false },
+        "historicalCleanupAuthorization": { "const": "not-authorized" },
+        "historicalFinalState": { "const": "promoted" },
+        "logicalBytes": { "const": 29684645 },
+        "retentionStatus": { "const": "retain-verified" }
+      }
+    },
+    "archiveAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptClass",
+        "attemptId",
+        "deletionPerformed",
+        "historicalCleanupAuthorization",
+        "historicalFinalState",
+        "logicalBytes",
+        "retentionStatus"
+      ],
+      "properties": {
+        "attemptClass": { "const": "runtime-archive" },
+        "attemptId": { "const": "rt-e791f1518ae46ead" },
+        "deletionPerformed": { "const": false },
+        "historicalCleanupAuthorization": { "const": "not-authorized" },
+        "historicalFinalState": { "const": "retained" },
+        "logicalBytes": { "const": 11413655 },
+        "retentionStatus": { "const": "retain-quarantined-digest-evidence" }
+      }
+    },
+    "candidateAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptClass",
+        "attemptId",
+        "deletionPerformed",
+        "historicalCleanupAuthorization",
+        "historicalFinalState",
+        "logicalBytes",
+        "retentionStatus"
+      ],
+      "properties": {
+        "attemptClass": { "const": "verified-candidate" },
+        "attemptId": { "const": "cd-20b7ceee37a62cba" },
+        "deletionPerformed": { "const": false },
+        "historicalCleanupAuthorization": { "const": "not-authorized" },
+        "historicalFinalState": { "const": "promoted" },
+        "logicalBytes": { "const": 4717588977 },
+        "retentionStatus": { "const": "retain-temporarily" }
+      }
+    },
+    "cleanupSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorizesCleanupSession",
+        "inPrincipleOnly",
+        "operatorApproval",
+        "planDigest",
+        "prerequisites",
+        "requiredAfter",
+        "resultRootState"
+      ],
+      "properties": {
+        "authorizesCleanupSession": { "const": false },
+        "inPrincipleOnly": { "const": true },
+        "operatorApproval": { "const": "not-issued" },
+        "planDigest": { "const": "not-issued" },
+        "prerequisites": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "prefixItems": [
+            { "const": "operator-root-validation" },
+            { "const": "digest-identity-check" },
+            { "const": "retention-period-confirmation" },
+            { "const": "referenced-evidence-protection" },
+            { "const": "rejection-metadata-preservation" },
+            { "const": "reclaimed-byte-accounting" },
+            { "const": "operator-approval" }
+          ],
+          "items": false
+        },
+        "requiredAfter": {
+          "const": "track-11-pr-merged-and-evidence-retention-confirmed"
+        },
+        "resultRootState": { "const": "not-created" }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attributionRequired",
+        "authorizesDeletion",
+        "candidateLicenseName",
+        "commercialGrant",
+        "installationAuthorized",
+        "licenseRequiresDeletion",
+        "licenseRequiresRetention",
+        "redistributionGrant",
+        "revenueThresholdUsd",
+        "runtimeLicenseName",
+        "thirdPartyNoticesFileName",
+        "thirdPartyNoticesRequired"
+      ],
+      "properties": {
+        "attributionRequired": { "const": true },
+        "authorizesDeletion": { "const": false },
+        "candidateLicenseName": { "const": "LFM Open License v1.0" },
+        "commercialGrant": { "const": "restricted" },
+        "installationAuthorized": { "const": false },
+        "licenseRequiresDeletion": { "const": false },
+        "licenseRequiresRetention": { "const": false },
+        "redistributionGrant": { "const": "granted" },
+        "revenueThresholdUsd": { "const": 10000000 },
+        "runtimeLicenseName": { "const": "MIT" },
+        "thirdPartyNoticesFileName": { "const": "ThirdPartyNotices.txt" },
+        "thirdPartyNoticesRequired": { "const": true }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactCapBytes",
+        "currentFreeSpaceBytes",
+        "logicalInventoryBytes",
+        "promotedRuntimeBytes",
+        "retainedLogicalBytes",
+        "retentionAcceptability",
+        "runtimeArchiveBytes",
+        "underCeilingBytes"
+      ],
+      "properties": {
+        "artifactCapBytes": { "const": 8589934592 },
+        "currentFreeSpaceBytes": { "const": null },
+        "logicalInventoryBytes": { "const": 4717588977 },
+        "promotedRuntimeBytes": { "const": 29684645 },
+        "retainedLogicalBytes": { "const": 4758687277 },
+        "retentionAcceptability": { "const": "not-explicitly-recorded" },
+        "runtimeArchiveBytes": { "const": 11413655 },
+        "underCeilingBytes": { "const": 3831247315 }
+      }
+    }
+  }
+}

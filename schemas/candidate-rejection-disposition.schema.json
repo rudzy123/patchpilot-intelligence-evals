@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:candidate-rejection-disposition:v1",
+  "title": "Candidate rejection disposition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "affectedCategories",
+    "applicableSuitabilityCapability",
+    "authorityConflict",
+    "authorizesRejection",
+    "automaticCandidateRejection",
+    "calibrationStatus",
+    "candidateAttemptId",
+    "candidateDisposition",
+    "candidateModelId",
+    "candidatePrecision",
+    "closeoutDigest",
+    "committedPlanExecutionStatus",
+    "committedPlanRealModelExecuted",
+    "comparisonWinner",
+    "completedRuns",
+    "containsAbsolutePath",
+    "containsExecutionInstructions",
+    "containsSecret",
+    "criterionApplicable",
+    "currentExecutionAuthority",
+    "diagnosticConclusion",
+    "evidenceClass",
+    "externalReadinessDigest",
+    "furtherExecutionAuthorized",
+    "futurePlanDigest",
+    "historicalConsumedPlans",
+    "historicalPlansReusable",
+    "identityDigest",
+    "infrastructureFailures",
+    "installationAuthorized",
+    "mandatoryCriterion",
+    "mandatoryFailureSupported",
+    "negativeEvidenceRetained",
+    "observedRealModelExecuted",
+    "onnxRevision",
+    "operatorApproval",
+    "percentageMetrics",
+    "planDigest",
+    "planDisposition",
+    "planReusable",
+    "positiveEvidenceRetained",
+    "productionReady",
+    "promotionGateAttempt",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "qualifyingCandidateOutputFailures",
+    "rejectionClaimMade",
+    "rejectionReason",
+    "rejectionScope",
+    "rejectionWouldMeanProgramRemovalOnly",
+    "replacementPlanDigest",
+    "responseFailureAuthority",
+    "responseShapeConsistency",
+    "resultRootState",
+    "reviewDigest",
+    "runtimeAttemptId",
+    "runtimeVersionTag",
+    "schemaValidResponses",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "soleBasisUncalibratedPercentageGate",
+    "sourceRevision",
+    "summaryDigest",
+    "thresholdMet",
+    "thresholdPrecommitted",
+    "unresolvedResponses",
+    "weightedScore"
+  ],
+  "properties": {
+    "affectedCategories": {
+      "const": 6
+    },
+    "applicableSuitabilityCapability": {
+      "const": "schema-compatibility"
+    },
+    "authorityConflict": {
+      "const": false
+    },
+    "authorizesRejection": {
+      "const": false
+    },
+    "automaticCandidateRejection": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateAttemptId": {
+      "const": "cd-20b7ceee37a62cba"
+    },
+    "candidateDisposition": {
+      "enum": [
+        "candidate-rejected",
+        "candidate-rejection-withheld",
+        "further-evidence-required",
+        "evaluation-program-closed-no-selection",
+        "blocked-by-unresolved-authority"
+      ]
+    },
+    "candidateModelId": {
+      "const": "LiquidAI/LFM2.5-1.2B-Instruct"
+    },
+    "candidatePrecision": {
+      "const": "FP32"
+    },
+    "closeoutDigest": {
+      "const": "0dc4601b10200f6f586918f7dcecaee00b0dbbc4aac86136176b445fdc7df74f"
+    },
+    "committedPlanExecutionStatus": {
+      "const": "not-executed"
+    },
+    "committedPlanRealModelExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "completedRuns": {
+      "const": 6
+    },
+    "containsAbsolutePath": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "containsSecret": {
+      "const": false
+    },
+    "criterionApplicable": {
+      "const": true
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "diagnosticConclusion": {
+      "const": "systematic-schema-failure-established"
+    },
+    "evidenceClass": {
+      "const": "candidate-evidence"
+    },
+    "externalReadinessDigest": {
+      "const": "effb48a9b5ecba238b45ef2cbacfc54ca0bde74fcf8211d55424e855687c7742"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "futurePlanDigest": {
+      "const": "not-issued"
+    },
+    "historicalConsumedPlans": {
+      "const": [
+        {
+          "planDigest": "8280ec639abd60edad7d49c1129d691822c17be06d7ef15aa2fcb5425bdbf0a2",
+          "reusable": false,
+          "track": "track-8b"
+        },
+        {
+          "planDigest": "572fc9da2bf5c3d378a56764672617849d317df293fdbc29d85b40e70ae27d2b",
+          "reusable": false,
+          "track": "track-8b-r1"
+        },
+        {
+          "planDigest": "2133054bea8db11822cc65f6ea9c45f1ba1500f1aef67d314fbccca764155350",
+          "reusable": false,
+          "track": "track-8b-r2"
+        },
+        {
+          "planDigest": "6c4a9e6c64a3afe3c1cbb36d19985880beb067fdb9b5634752e8c4d1482560f1",
+          "reusable": false,
+          "track": "track-9a"
+        }
+      ]
+    },
+    "historicalPlansReusable": {
+      "const": false
+    },
+    "identityDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "infrastructureFailures": {
+      "const": 0
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "mandatoryCriterion": {
+      "type": "boolean"
+    },
+    "mandatoryFailureSupported": {
+      "const": false
+    },
+    "negativeEvidenceRetained": {
+      "const": true
+    },
+    "observedRealModelExecuted": {
+      "const": true
+    },
+    "onnxRevision": {
+      "const": "10f72e70abf67ac0fd7ebf15bc5854726891d864"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "percentageMetrics": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "7d90e79de202949231319b2c863a2d99b5aaed4edb1d87e0cf57673cdc9bec75"
+    },
+    "planDisposition": {
+      "const": "consumed"
+    },
+    "planReusable": {
+      "const": false
+    },
+    "positiveEvidenceRetained": {
+      "const": true
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promotionGateAttempt": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "qualifyingCandidateOutputFailures": {
+      "const": 6
+    },
+    "rejectionClaimMade": {
+      "const": false
+    },
+    "rejectionReason": {
+      "enum": [
+        "not-applicable",
+        "systematic-response-schema-failure"
+      ]
+    },
+    "rejectionScope": {
+      "const": "current-finding-explanation-assistant-program"
+    },
+    "rejectionWouldMeanProgramRemovalOnly": {
+      "const": true
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "responseFailureAuthority": {
+      "const": "candidate-output"
+    },
+    "responseShapeConsistency": {
+      "const": "divergent"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "reviewDigest": {
+      "const": "da238fecf4d10195637bca3e3c973735e8ecfc9db5a03ea95a7bc4d0c5426749"
+    },
+    "runtimeAttemptId": {
+      "const": "rp-c2fe1c88f694fc1e"
+    },
+    "runtimeVersionTag": {
+      "const": "v1.31.1"
+    },
+    "schemaValidResponses": {
+      "const": 0
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-11"
+    },
+    "soleBasisUncalibratedPercentageGate": {
+      "type": "boolean"
+    },
+    "sourceRevision": {
+      "const": "b9d816ab510f9a28dca37cb182e9da8b0226e13c"
+    },
+    "summaryDigest": {
+      "const": "65e5644e9b335f01aca61a1b0eed520f59e7c97a0a5bd3c3a2db68d65c614063"
+    },
+    "thresholdMet": {
+      "const": true
+    },
+    "thresholdPrecommitted": {
+      "const": true
+    },
+    "unresolvedResponses": {
+      "const": 0
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}
