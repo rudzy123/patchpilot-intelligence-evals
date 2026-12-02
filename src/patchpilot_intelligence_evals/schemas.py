@@ -264,6 +264,17 @@ TRACK11_SCHEMA_NAMES: tuple[str, ...] = (
     "track11-implementation-review",
 )
 
+# Track 11A governance documents. Validators do not call Run.
+TRACK11A_SCHEMA_NAMES: tuple[str, ...] = (
+    "response-contract-governance",
+    "pre-acquisition-structured-output-evidence",
+    "mandatory-schema-screen",
+    "protocol-change-classification",
+    "historical-governance-applicability",
+    "future-discovery-prerequisites",
+    "track11a-implementation-review",
+)
+
 _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     SCHEMA_NAMES
     + CANDIDATE_SCHEMA_NAMES
@@ -284,6 +295,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK10_SCHEMA_NAMES
     + TRACK10A_SCHEMA_NAMES
     + TRACK11_SCHEMA_NAMES
+    + TRACK11A_SCHEMA_NAMES
 )
 
 

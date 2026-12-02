@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:protocol-change-classification:v1",
+  "title": "Protocol change classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "applicability",
+    "authorizedUseCase",
+    "blockedOutcomes",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateFailureDistinctFromInfrastructureFailure",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "currentExecutionAuthority",
+    "editorialKind",
+    "editorialPreservesProtocolIdentity",
+    "effectiveBoundary",
+    "effectiveRepositoryState",
+    "failureAuthorities",
+    "furtherExecutionAuthorized",
+    "governanceDisposition",
+    "governanceVersion",
+    "identityDigest",
+    "installationAuthorized",
+    "materialChangeCreatesNewProtocolIdentity",
+    "materialKinds",
+    "mixedGovernanceVersionsProhibited",
+    "mixedProtocolIdentitiesCombinable",
+    "officialEvidenceDistinctFromEmpiricalEvidence",
+    "officialEvidenceEstablishesObservedSchemaCompatibility",
+    "oneFailureDisqualifying",
+    "onlyCandidateOutputEstablishesMandatoryFailure",
+    "operatorApproval",
+    "passThreshold",
+    "planDigest",
+    "productionReady",
+    "promptOnlyRetryPermitted",
+    "protocolIdentityRequired",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "reconsiderationMaterialExamples",
+    "reconsiderationRequiresNewSession",
+    "resultRootState",
+    "resultsCombinedAcrossIdentities",
+    "retroactiveApplicationProhibited",
+    "retroactiveRejectionPermitted",
+    "schemaVersion",
+    "screenRunCount",
+    "selectionOutcome",
+    "sessionId",
+    "track11RecordChanged",
+    "unresolvedOutcomes",
+    "weightedScore"
+  ],
+  "properties": {
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "blockedOutcomes": {
+      "const": [
+        "screen-blocked-by-infrastructure",
+        "screen-blocked-by-security"
+      ]
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateFailureDistinctFromInfrastructureFailure": {
+      "const": true
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "editorialKind": {
+      "const": "editorial-clarification"
+    },
+    "editorialPreservesProtocolIdentity": {
+      "const": true
+    },
+    "effectiveBoundary": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "failureAuthorities": {
+      "const": [
+        "candidate-output",
+        "adapter",
+        "protocol",
+        "evaluator",
+        "measurement-infrastructure",
+        "security-boundary",
+        "unresolved"
+      ]
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceDisposition": {
+      "const": "response-contract-compatibility-adopted-as-mandatory"
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "identityDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "materialChangeCreatesNewProtocolIdentity": {
+      "const": true
+    },
+    "materialKinds": {
+      "const": [
+        "material-prompt",
+        "response-schema",
+        "publisher-template",
+        "adapter-behavior",
+        "decoding",
+        "runtime",
+        "artifact",
+        "intended-use",
+        "execution-boundary"
+      ]
+    },
+    "mixedGovernanceVersionsProhibited": {
+      "const": true
+    },
+    "mixedProtocolIdentitiesCombinable": {
+      "const": false
+    },
+    "officialEvidenceDistinctFromEmpiricalEvidence": {
+      "const": true
+    },
+    "officialEvidenceEstablishesObservedSchemaCompatibility": {
+      "const": false
+    },
+    "oneFailureDisqualifying": {
+      "const": true
+    },
+    "onlyCandidateOutputEstablishesMandatoryFailure": {
+      "const": true
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "passThreshold": {
+      "const": "six-of-six"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promptOnlyRetryPermitted": {
+      "const": false
+    },
+    "protocolIdentityRequired": {
+      "const": true
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "reconsiderationMaterialExamples": {
+      "const": [
+        "new-official-model-revision",
+        "new-official-onnx-revision",
+        "officially-changed-publisher-template",
+        "officially-documented-structured-output-capability",
+        "candidate-specific-adapter-correction-without-semantic-authority-change",
+        "product-approved-protocol-change-independent-of-candidate-failure"
+      ]
+    },
+    "reconsiderationRequiresNewSession": {
+      "const": true
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "resultsCombinedAcrossIdentities": {
+      "const": false
+    },
+    "retroactiveApplicationProhibited": {
+      "const": true
+    },
+    "retroactiveRejectionPermitted": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "screenRunCount": {
+      "const": 6
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-11a"
+    },
+    "track11RecordChanged": {
+      "const": false
+    },
+    "unresolvedOutcomes": {
+      "const": [
+        "screen-incomplete",
+        "screen-unresolved"
+      ]
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}

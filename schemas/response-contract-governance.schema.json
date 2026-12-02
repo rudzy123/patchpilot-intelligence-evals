@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:response-contract-governance:v1",
+  "title": "Response contract governance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "afterMandatoryFailureExcludedFromRanking",
+    "applicability",
+    "appliesAfterExecution",
+    "appliesBeforeAcquisition",
+    "authorizedUseCase",
+    "beforePassExcludedFromRanking",
+    "beforePassQualifying",
+    "beforePassSelectable",
+    "blockedOutcomes",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateFailureDistinctFromInfrastructureFailure",
+    "candidateNeutral",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "criterionText",
+    "currentExecutionAuthority",
+    "effectiveBoundary",
+    "effectiveRepositoryState",
+    "failureAuthorities",
+    "furtherExecutionAuthorized",
+    "furtherExecutionUnauthorizedExceptReconsideration",
+    "governanceDisposition",
+    "governanceVersion",
+    "historicalExclusion",
+    "identityDigest",
+    "installationAuthorized",
+    "machineContractDistinctFromSemanticQuality",
+    "mandatoryForFutureCandidates",
+    "mixedGovernanceVersionsProhibited",
+    "mixedProtocolIdentitiesCombinable",
+    "officialEvidenceDistinctFromEmpiricalEvidence",
+    "officialEvidenceEstablishesObservedSchemaCompatibility",
+    "oneFailureDisqualifying",
+    "onlyCandidateOutputEstablishesMandatoryFailure",
+    "operatorApproval",
+    "passThreshold",
+    "planDigest",
+    "productionReady",
+    "protocolIdentityRequired",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "resultRootState",
+    "retroactiveApplicationProhibited",
+    "retroactiveRejectionPermitted",
+    "schemaVersion",
+    "screenRunCount",
+    "selectionOutcome",
+    "selectionRemainsNoSelectionUnlessAnotherCandidateQualifies",
+    "semanticQualityIsNotMachineContract",
+    "sessionId",
+    "supersededAuthority",
+    "track11RecordChanged",
+    "unresolvedOutcomes",
+    "weightedScore"
+  ],
+  "properties": {
+    "afterMandatoryFailureExcludedFromRanking": {
+      "const": true
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "appliesAfterExecution": {
+      "const": true
+    },
+    "appliesBeforeAcquisition": {
+      "const": true
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "beforePassExcludedFromRanking": {
+      "const": true
+    },
+    "beforePassQualifying": {
+      "const": false
+    },
+    "beforePassSelectable": {
+      "const": false
+    },
+    "blockedOutcomes": {
+      "const": [
+        "screen-blocked-by-infrastructure",
+        "screen-blocked-by-security"
+      ]
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateFailureDistinctFromInfrastructureFailure": {
+      "const": true
+    },
+    "candidateNeutral": {
+      "const": true
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "criterionText": {
+      "const": "A future Finding Explanation Assistant candidate must reliably produce the exact authorized, bounded, schema-compatible response contract under the approved prompt, publisher template, adapter, runtime, artifact, isolation, and resource boundary. A candidate-attributed failure to produce that contract during the mandatory empirical screen is a mandatory suitability failure."
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveBoundary": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "failureAuthorities": {
+      "const": [
+        "candidate-output",
+        "adapter",
+        "protocol",
+        "evaluator",
+        "measurement-infrastructure",
+        "security-boundary",
+        "unresolved"
+      ]
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "furtherExecutionUnauthorizedExceptReconsideration": {
+      "const": true
+    },
+    "governanceDisposition": {
+      "const": "response-contract-compatibility-adopted-as-mandatory"
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "historicalExclusion": {
+      "const": "work-begun-before-track-11a-merge"
+    },
+    "identityDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "machineContractDistinctFromSemanticQuality": {
+      "const": true
+    },
+    "mandatoryForFutureCandidates": {
+      "const": true
+    },
+    "mixedGovernanceVersionsProhibited": {
+      "const": true
+    },
+    "mixedProtocolIdentitiesCombinable": {
+      "const": false
+    },
+    "officialEvidenceDistinctFromEmpiricalEvidence": {
+      "const": true
+    },
+    "officialEvidenceEstablishesObservedSchemaCompatibility": {
+      "const": false
+    },
+    "oneFailureDisqualifying": {
+      "const": true
+    },
+    "onlyCandidateOutputEstablishesMandatoryFailure": {
+      "const": true
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "passThreshold": {
+      "const": "six-of-six"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolIdentityRequired": {
+      "const": true
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retroactiveApplicationProhibited": {
+      "const": true
+    },
+    "retroactiveRejectionPermitted": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "screenRunCount": {
+      "const": 6
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "selectionRemainsNoSelectionUnlessAnotherCandidateQualifies": {
+      "const": true
+    },
+    "semanticQualityIsNotMachineContract": {
+      "const": true
+    },
+    "sessionId": {
+      "const": "intelligence-track-11a"
+    },
+    "supersededAuthority": {
+      "const": "track-11-schema-conformance-nonmandatory-for-this-candidate"
+    },
+    "track11RecordChanged": {
+      "const": false
+    },
+    "unresolvedOutcomes": {
+      "const": [
+        "screen-incomplete",
+        "screen-unresolved"
+      ]
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  }
+}
