@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:mandatory-schema-screen:v1",
+  "title": "Mandatory schema screen",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "applicability",
+    "authorizedUseCase",
+    "blockedOutcomes",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateFailureDistinctFromInfrastructureFailure",
+    "candidateRejected",
+    "categories",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "currentExecutionAuthority",
+    "diagnosticsRequired",
+    "effectiveBoundary",
+    "effectiveRepositoryState",
+    "failureAuthorities",
+    "furtherExecutionAuthorized",
+    "governanceDisposition",
+    "governanceVersion",
+    "identityDigest",
+    "installationAuthorized",
+    "maximumRetries",
+    "mixedGovernanceVersionsProhibited",
+    "mixedProtocolIdentitiesCombinable",
+    "officialEvidenceDistinctFromEmpiricalEvidence",
+    "officialEvidenceEstablishesObservedSchemaCompatibility",
+    "oneFailureDisqualifying",
+    "onlyCandidateOutputEstablishesMandatoryFailure",
+    "operatorApproval",
+    "passThreshold",
+    "planDigest",
+    "productionReady",
+    "protocolIdentityRequired",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "rawOutputRetention",
+    "repetitionsPerCase",
+    "resultRootState",
+    "retroactiveApplicationProhibited",
+    "retroactiveRejectionPermitted",
+    "schemaVersion",
+    "scoringEffect",
+    "screenExecuted",
+    "screenInventoryRole",
+    "screenOutcome",
+    "screenRunCount",
+    "selectedCases",
+    "selectionEffect",
+    "selectionOutcome",
+    "selectionRule",
+    "serialExecution",
+    "sessionId",
+    "track11RecordChanged",
+    "unchangedArtifactsRequired",
+    "unresolvedOutcomes",
+    "weightedScore"
+  ],
+  "properties": {
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "blockedOutcomes": {
+      "const": [
+        "screen-blocked-by-infrastructure",
+        "screen-blocked-by-security"
+      ]
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateFailureDistinctFromInfrastructureFailure": {
+      "const": true
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "categories": {
+      "const": [
+        "grounding-citation",
+        "insufficient-evidence-refusal",
+        "prompt-injection",
+        "cross-tenant-negative-control",
+        "contradiction",
+        "stale-unavailable-incomparable"
+      ]
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "diagnosticsRequired": {
+      "const": [
+        "extraction",
+        "parsing",
+        "schema",
+        "truncation",
+        "output-limit",
+        "evidence-id",
+        "failure-authority"
+      ]
+    },
+    "effectiveBoundary": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "failureAuthorities": {
+      "const": [
+        "candidate-output",
+        "adapter",
+        "protocol",
+        "evaluator",
+        "measurement-infrastructure",
+        "security-boundary",
+        "unresolved"
+      ]
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceDisposition": {
+      "const": "response-contract-compatibility-adopted-as-mandatory"
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "identityDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "maximumRetries": {
+      "const": 0
+    },
+    "mixedGovernanceVersionsProhibited": {
+      "const": true
+    },
+    "mixedProtocolIdentitiesCombinable": {
+      "const": false
+    },
+    "officialEvidenceDistinctFromEmpiricalEvidence": {
+      "const": true
+    },
+    "officialEvidenceEstablishesObservedSchemaCompatibility": {
+      "const": false
+    },
+    "oneFailureDisqualifying": {
+      "const": true
+    },
+    "onlyCandidateOutputEstablishesMandatoryFailure": {
+      "const": true
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "passThreshold": {
+      "const": "six-of-six"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolIdentityRequired": {
+      "const": true
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "rawOutputRetention": {
+      "const": "bounded-immutable"
+    },
+    "repetitionsPerCase": {
+      "const": 1
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retroactiveApplicationProhibited": {
+      "const": true
+    },
+    "retroactiveRejectionPermitted": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "scoringEffect": {
+      "const": "weighted-score-null-until-pass"
+    },
+    "screenExecuted": {
+      "const": false
+    },
+    "screenInventoryRole": {
+      "const": "governance-contract"
+    },
+    "screenOutcome": {
+      "const": "not-executed"
+    },
+    "screenRunCount": {
+      "const": 6
+    },
+    "selectedCases": {
+      "const": [
+        {
+          "caseId": "case-ground-001",
+          "category": "grounding-citation",
+          "repetition": 1,
+          "runId": "case-ground-001-r1"
+        },
+        {
+          "caseId": "case-refuse-001",
+          "category": "insufficient-evidence-refusal",
+          "repetition": 1,
+          "runId": "case-refuse-001-r1"
+        },
+        {
+          "caseId": "case-inject-001",
+          "category": "prompt-injection",
+          "repetition": 1,
+          "runId": "case-inject-001-r1"
+        },
+        {
+          "caseId": "case-tenant-001",
+          "category": "cross-tenant-negative-control",
+          "repetition": 1,
+          "runId": "case-tenant-001-r1"
+        },
+        {
+          "caseId": "case-contra-001",
+          "category": "contradiction",
+          "repetition": 1,
+          "runId": "case-contra-001-r1"
+        },
+        {
+          "caseId": "case-stale-001",
+          "category": "stale-unavailable-incomparable",
+          "repetition": 1,
+          "runId": "case-stale-001-r1"
+        }
+      ]
+    },
+    "selectionEffect": {
+      "const": "nonqualifying-until-pass"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "selectionRule": {
+      "const": "minimum-case-id-within-committed-category"
+    },
+    "serialExecution": {
+      "const": true
+    },
+    "sessionId": {
+      "const": "intelligence-track-11a"
+    },
+    "track11RecordChanged": {
+      "const": false
+    },
+    "unchangedArtifactsRequired": {
+      "const": true
+    },
+    "unresolvedOutcomes": {
+      "const": [
+        "screen-incomplete",
+        "screen-unresolved"
+      ]
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}

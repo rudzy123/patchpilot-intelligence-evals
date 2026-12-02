@@ -169,6 +169,14 @@ _DOCUMENTS = (
     "docs/operations/future-artifact-cleanup-prerequisites.md",
     "docs/provenance/track11-candidate-disposition.md",
     "docs/provenance/track11-implementation-review.md",
+    "docs/architecture/mandatory-response-contract-compatibility.md",
+    "docs/architecture/prospective-candidate-governance.md",
+    "docs/architecture/protocol-change-identity.md",
+    "docs/governance/future-candidate-eligibility.md",
+    "docs/governance/historical-non-retroactivity.md",
+    "docs/operations/future-schema-screen-prerequisites.md",
+    "docs/provenance/track11a-governance-clarification.md",
+    "docs/provenance/track11a-implementation-review.md",
 )
 
 
@@ -383,6 +391,13 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals evaluation-infrastructure-reuse-validation",
         "uv run patchpilot-evals future-candidate-roadmap-validation",
         "uv run patchpilot-evals track11-implementation-review-validation",
+        "uv run patchpilot-evals response-contract-governance-validation",
+        "uv run patchpilot-evals pre-acquisition-structured-output-evidence-validation",
+        "uv run patchpilot-evals mandatory-schema-screen-validation",
+        "uv run patchpilot-evals protocol-change-classification-validation",
+        "uv run patchpilot-evals historical-governance-applicability-validation",
+        "uv run patchpilot-evals future-discovery-prerequisites-validation",
+        "uv run patchpilot-evals track11a-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -397,7 +412,7 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
 
 def test_readme_lists_track11_validation_commands() -> None:
     text = (repo_root() / "README.md").read_text(encoding="utf-8")
-    for command in (
+    commands = (
         "uv run patchpilot-evals mandatory-suitability-failure-validation",
         "uv run patchpilot-evals candidate-rejection-disposition-validation",
         "uv run patchpilot-evals candidate-lifecycle-closeout-validation",
@@ -405,8 +420,20 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals evaluation-infrastructure-reuse-validation",
         "uv run patchpilot-evals future-candidate-roadmap-validation",
         "uv run patchpilot-evals track11-implementation-review-validation",
-    ):
-        assert command in text
+        "uv run patchpilot-evals response-contract-governance-validation",
+        "uv run patchpilot-evals pre-acquisition-structured-output-evidence-validation",
+        "uv run patchpilot-evals mandatory-schema-screen-validation",
+        "uv run patchpilot-evals protocol-change-classification-validation",
+        "uv run patchpilot-evals historical-governance-applicability-validation",
+        "uv run patchpilot-evals future-discovery-prerequisites-validation",
+        "uv run patchpilot-evals track11a-implementation-review-validation",
+        "uv run patchpilot-evals workflow-policy-validation",
+    )
+    cursor = -1
+    for command in commands:
+        found = text.index(command)
+        assert found > cursor
+        cursor = found
 
 
 def test_help_lists_commands() -> None:
@@ -581,6 +608,13 @@ def test_help_lists_commands() -> None:
     assert "evaluation-infrastructure-reuse-validation" in text
     assert "future-candidate-roadmap-validation" in text
     assert "track11-implementation-review-validation" in text
+    assert "response-contract-governance-validation" in text
+    assert "pre-acquisition-structured-output-evidence-validation" in text
+    assert "mandatory-schema-screen-validation" in text
+    assert "protocol-change-classification-validation" in text
+    assert "historical-governance-applicability-validation" in text
+    assert "future-discovery-prerequisites-validation" in text
+    assert "track11a-implementation-review-validation" in text
     assert "schema-diagnostic-preflight" in text
     assert "schema-diagnostic-execute" in text
     assert "corpus-continuation-preflight" in text

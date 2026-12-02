@@ -1,0 +1,781 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track11a-implementation-review:v1",
+  "title": "Track 11A implementation review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "applicability",
+    "authorizedScope",
+    "authorizedUseCase",
+    "authorizesAcquisition",
+    "authorizesCalibration",
+    "authorizesCleanup",
+    "authorizesComparison",
+    "authorizesDiscovery",
+    "authorizesExecution",
+    "authorizesScreen",
+    "authorizesSelection",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateModelId",
+    "candidateNeutralRule",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsExecutionInstructions",
+    "criterionText",
+    "currentCandidateGainsEligibility",
+    "currentExecutionAuthority",
+    "discoveryBegun",
+    "discoveryContract",
+    "effectiveBoundary",
+    "effectiveRepositoryState",
+    "exceptionCommitted",
+    "failureRule",
+    "furtherExecutionAuthorized",
+    "futureDiscoveryPrerequisitesDigest",
+    "futureDiscoveryReadiness",
+    "governanceDisposition",
+    "governanceVersion",
+    "historicalApplicability",
+    "historicalGovernanceApplicabilityDigest",
+    "historicalNonRetroactivity",
+    "installationAuthorized",
+    "mandatorySchemaScreenDigest",
+    "mixedGovernanceVersionsProhibited",
+    "mixedProtocolIdentitiesCombinable",
+    "namedSuccessorCandidate",
+    "noGrandfatheredCandidateGainsEligibility",
+    "officialEvidenceEstablishesObservedSchemaCompatibility",
+    "oneFailureDisqualifying",
+    "onlyCandidateOutputEstablishesMandatoryFailure",
+    "operatorApproval",
+    "passRule",
+    "passThreshold",
+    "planDigest",
+    "preAcquisitionRules",
+    "preAcquisitionStructuredOutputDigest",
+    "precedence",
+    "productionReady",
+    "promptOnlyRetryPermitted",
+    "protocolChangeClassificationDigest",
+    "protocolIdentity",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "reconsiderationRequiresNewSession",
+    "responseContractGovernanceDigest",
+    "resultRootState",
+    "retroactiveApplicationProhibited",
+    "retroactiveRejectionPermitted",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "schemaVersion",
+    "screenContract",
+    "screenExecuted",
+    "screenOutcome",
+    "selectionOutcome",
+    "sessionId",
+    "track11RecordChanged",
+    "track11ReviewDigest",
+    "verdict",
+    "weightedScore"
+  ],
+  "properties": {
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedScope": {
+      "const": "This record accepts the prospective response-contract criterion. effectiveRepositoryState stays not-merged. The current candidate stays candidate-rejection-withheld. This acceptance does not authorize discovery, acquisition, screening, execution, calibration, comparison, selection, cleanup, or production use."
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "authorizesAcquisition": {
+      "const": false
+    },
+    "authorizesCalibration": {
+      "const": false
+    },
+    "authorizesCleanup": {
+      "const": false
+    },
+    "authorizesComparison": {
+      "const": false
+    },
+    "authorizesDiscovery": {
+      "const": false
+    },
+    "authorizesExecution": {
+      "const": false
+    },
+    "authorizesScreen": {
+      "const": false
+    },
+    "authorizesSelection": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateModelId": {
+      "const": "LiquidAI/LFM2.5-1.2B-Instruct"
+    },
+    "candidateNeutralRule": {
+      "const": "approved"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "criterionText": {
+      "const": "A future Finding Explanation Assistant candidate must reliably produce the exact authorized, bounded, schema-compatible response contract under the approved prompt, publisher template, adapter, runtime, artifact, isolation, and resource boundary. A candidate-attributed failure to produce that contract during the mandatory empirical screen is a mandatory suitability failure."
+    },
+    "currentCandidateGainsEligibility": {
+      "const": false
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "discoveryBegun": {
+      "const": false
+    },
+    "discoveryContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discoveryBegun",
+        "discoveryBoundary",
+        "everyReadinessFlagPasses",
+        "namedSuccessorCandidate",
+        "readinessFlags",
+        "requiredGovernanceVersion",
+        "requiredSchemaIds",
+        "thisSessionAuthorizesDiscovery"
+      ],
+      "properties": {
+        "discoveryBegun": {
+          "const": false
+        },
+        "discoveryBoundary": {
+          "const": "later-session-separately-authorized"
+        },
+        "everyReadinessFlagPasses": {
+          "const": true
+        },
+        "namedSuccessorCandidate": {
+          "const": false
+        },
+        "readinessFlags": {
+          "const": [
+            "governanceRecordsValidate",
+            "criterionReferencedByEligibility",
+            "criterionReferencedByScreening",
+            "criterionReferencedByScoring",
+            "criterionReferencedBySelection",
+            "discoveryTemplateIncludesPreAcquisitionClassification",
+            "empiricalScreenSchemasExist",
+            "historicalNonRetroactivityExplicit",
+            "repositoryContractsEnforce",
+            "ciArtifactFree",
+            "ciInferenceFree"
+          ]
+        },
+        "requiredGovernanceVersion": {
+          "const": "response-contract-governance-1.0.0"
+        },
+        "requiredSchemaIds": {
+          "const": [
+            "urn:patchpilot-intelligence-evals:schema:response-contract-governance:v1",
+            "urn:patchpilot-intelligence-evals:schema:pre-acquisition-structured-output-evidence:v1",
+            "urn:patchpilot-intelligence-evals:schema:mandatory-schema-screen:v1",
+            "urn:patchpilot-intelligence-evals:schema:protocol-change-classification:v1",
+            "urn:patchpilot-intelligence-evals:schema:historical-governance-applicability:v1",
+            "urn:patchpilot-intelligence-evals:schema:future-discovery-prerequisites:v1"
+          ]
+        },
+        "thisSessionAuthorizesDiscovery": {
+          "const": false
+        }
+      }
+    },
+    "effectiveBoundary": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "exceptionCommitted": {
+      "const": false
+    },
+    "failureRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapterExplanationPermitted",
+        "attributionComplete",
+        "candidateExcludedFromSelection",
+        "candidateRemainsNonqualifying",
+        "consistentProtocolIdentity",
+        "evaluatorExplanationPermitted",
+        "failureAuthority",
+        "furtherExecutionUnauthorizedExceptReconsiderationSession",
+        "infrastructureExplanationPermitted",
+        "intendedResponseSchemaApplied",
+        "oneQualifyingFailureDisqualifying",
+        "outputLimitExplanationPermitted",
+        "protocolExplanationPermitted",
+        "qualifyingFailuresAtLeast",
+        "securityExplanationPermitted",
+        "truncationExplanationPermitted",
+        "unresolvedExplanationPermitted",
+        "weightedScoreRemainsNull"
+      ],
+      "properties": {
+        "adapterExplanationPermitted": {
+          "const": false
+        },
+        "attributionComplete": {
+          "const": true
+        },
+        "candidateExcludedFromSelection": {
+          "const": true
+        },
+        "candidateRemainsNonqualifying": {
+          "const": true
+        },
+        "consistentProtocolIdentity": {
+          "const": true
+        },
+        "evaluatorExplanationPermitted": {
+          "const": false
+        },
+        "failureAuthority": {
+          "const": "candidate-output"
+        },
+        "furtherExecutionUnauthorizedExceptReconsiderationSession": {
+          "const": true
+        },
+        "infrastructureExplanationPermitted": {
+          "const": false
+        },
+        "intendedResponseSchemaApplied": {
+          "const": true
+        },
+        "oneQualifyingFailureDisqualifying": {
+          "const": true
+        },
+        "outputLimitExplanationPermitted": {
+          "const": false
+        },
+        "protocolExplanationPermitted": {
+          "const": false
+        },
+        "qualifyingFailuresAtLeast": {
+          "const": 1
+        },
+        "securityExplanationPermitted": {
+          "const": false
+        },
+        "truncationExplanationPermitted": {
+          "const": false
+        },
+        "unresolvedExplanationPermitted": {
+          "const": false
+        },
+        "weightedScoreRemainsNull": {
+          "const": true
+        }
+      }
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "futureDiscoveryPrerequisitesDigest": {
+      "const": "b2b796d5a905b24981f98e15d43afde495fbf47db9dcdc340e8452fed57e1d0c"
+    },
+    "futureDiscoveryReadiness": {
+      "const": "ready-for-a-later-discovery-session"
+    },
+    "governanceDisposition": {
+      "const": "response-contract-compatibility-adopted-as-mandatory"
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "historicalApplicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentCandidateGainsEligibility",
+        "epochAfterMerge",
+        "epochBeforeMerge",
+        "grandfatheredCandidateGainsEligibility",
+        "historicalExclusion",
+        "mixedGovernanceVersionsProhibited",
+        "prospectiveGovernanceAppliesToCurrentCandidate",
+        "retroactiveRejectionPermitted",
+        "track11RecordChanged",
+        "track11ReviewDigest",
+        "track11ReviewStatus",
+        "track11Verdict",
+        "workBegunBeforeMergeRemainsUnderCommittedAuthority"
+      ],
+      "properties": {
+        "currentCandidateGainsEligibility": {
+          "const": false
+        },
+        "epochAfterMerge": {
+          "const": "prospective-governance"
+        },
+        "epochBeforeMerge": {
+          "const": "historical-criteria"
+        },
+        "grandfatheredCandidateGainsEligibility": {
+          "const": false
+        },
+        "historicalExclusion": {
+          "const": "work-begun-before-track-11a-merge"
+        },
+        "mixedGovernanceVersionsProhibited": {
+          "const": true
+        },
+        "prospectiveGovernanceAppliesToCurrentCandidate": {
+          "const": false
+        },
+        "retroactiveRejectionPermitted": {
+          "const": false
+        },
+        "track11RecordChanged": {
+          "const": false
+        },
+        "track11ReviewDigest": {
+          "const": "3e3270bc4fe284c29a302e5dc547ad17472219b48cfd03032c748098a9efd967"
+        },
+        "track11ReviewStatus": {
+          "const": "accepted-by-principal-systems-architect"
+        },
+        "track11Verdict": {
+          "const": "CANDIDATE REJECTION WITHHELD"
+        },
+        "workBegunBeforeMergeRemainsUnderCommittedAuthority": {
+          "const": true
+        }
+      }
+    },
+    "historicalGovernanceApplicabilityDigest": {
+      "const": "82995298761c894f8e04c05691f486bc8ef181c0ebbcaf3adae834d4fff5060e"
+    },
+    "historicalNonRetroactivity": {
+      "const": "approved"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "mandatorySchemaScreenDigest": {
+      "const": "0308f95c0157cf844ea35e0b9d25cf45c21851178b294667eb121804ed96847d"
+    },
+    "mixedGovernanceVersionsProhibited": {
+      "const": true
+    },
+    "mixedProtocolIdentitiesCombinable": {
+      "const": false
+    },
+    "namedSuccessorCandidate": {
+      "const": false
+    },
+    "noGrandfatheredCandidateGainsEligibility": {
+      "const": true
+    },
+    "officialEvidenceEstablishesObservedSchemaCompatibility": {
+      "const": false
+    },
+    "oneFailureDisqualifying": {
+      "const": true
+    },
+    "onlyCandidateOutputEstablishesMandatoryFailure": {
+      "const": true
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "passRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapterInnerFieldMutation",
+        "blockingInfrastructureFailures",
+        "candidateOutputSchemaFailures",
+        "completedSealedRuns",
+        "outputLimitBreach",
+        "rawOutputAndAttributionEvidenceComplete",
+        "schemaValidResponses",
+        "securityBoundaryFailures",
+        "truncation",
+        "unresolvedAttributionResponses"
+      ],
+      "properties": {
+        "adapterInnerFieldMutation": {
+          "const": false
+        },
+        "blockingInfrastructureFailures": {
+          "const": 0
+        },
+        "candidateOutputSchemaFailures": {
+          "const": 0
+        },
+        "completedSealedRuns": {
+          "const": 6
+        },
+        "outputLimitBreach": {
+          "const": false
+        },
+        "rawOutputAndAttributionEvidenceComplete": {
+          "const": true
+        },
+        "schemaValidResponses": {
+          "const": 6
+        },
+        "securityBoundaryFailures": {
+          "const": 0
+        },
+        "truncation": {
+          "const": false
+        },
+        "unresolvedAttributionResponses": {
+          "const": 0
+        }
+      }
+    },
+    "passThreshold": {
+      "const": "six-of-six"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "preAcquisitionRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflictingAuthorityBlocks",
+        "exceptionAuthority",
+        "exceptionCommitted",
+        "outcomes",
+        "requiresEmpiricalScreeningIsPass",
+        "supportedAndEmpiricalRequireEveryOtherMandatoryPass",
+        "unsupportedAcquisitionEligible"
+      ],
+      "properties": {
+        "conflictingAuthorityBlocks": {
+          "const": true
+        },
+        "exceptionAuthority": {
+          "const": "principal-architect-review-before-acquisition"
+        },
+        "exceptionCommitted": {
+          "const": false
+        },
+        "outcomes": {
+          "const": [
+            "supported-in-principle",
+            "requires-empirical-screening",
+            "unsupported",
+            "blocked-by-conflicting-authority"
+          ]
+        },
+        "requiresEmpiricalScreeningIsPass": {
+          "const": false
+        },
+        "supportedAndEmpiricalRequireEveryOtherMandatoryPass": {
+          "const": true
+        },
+        "unsupportedAcquisitionEligible": {
+          "const": false
+        }
+      }
+    },
+    "preAcquisitionStructuredOutputDigest": {
+      "const": "32a737a2b720d9f1e2b05f837cac9d44ea7b87dd063044bf2aebfc0267c1641a"
+    },
+    "precedence": {
+      "const": [
+        {
+          "outcome": "screen-blocked-by-security",
+          "rule": "security-block"
+        },
+        {
+          "outcome": "screen-blocked-by-infrastructure",
+          "rule": "infrastructure-block"
+        },
+        {
+          "outcome": "screen-unresolved",
+          "rule": "unresolved-attribution-or-incomplete-diagnostics"
+        },
+        {
+          "outcome": "screen-incomplete",
+          "rule": "incomplete-sealed-runs"
+        },
+        {
+          "outcome": "mandatory-failure",
+          "rule": "mandatory-candidate-failure"
+        },
+        {
+          "outcome": "pass",
+          "rule": "pass"
+        }
+      ]
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promptOnlyRetryPermitted": {
+      "const": false
+    },
+    "protocolChangeClassificationDigest": {
+      "const": "2057e81b9137c5067500f87f0ac2714eea0b1b0b4d1ae4f298e52ba359c01faa"
+    },
+    "protocolIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "editorialClarificationPreservesIdentity",
+        "editorialKind",
+        "materialChangeCreatesNewProtocolIdentity",
+        "materialKinds",
+        "promptOnlyRetryPermitted",
+        "reconsiderationRequiresNewSession",
+        "resultsCombinedAcrossIdentities"
+      ],
+      "properties": {
+        "editorialClarificationPreservesIdentity": {
+          "const": true
+        },
+        "editorialKind": {
+          "const": "editorial-clarification"
+        },
+        "materialChangeCreatesNewProtocolIdentity": {
+          "const": true
+        },
+        "materialKinds": {
+          "const": [
+            "material-prompt",
+            "response-schema",
+            "publisher-template",
+            "adapter-behavior",
+            "decoding",
+            "runtime",
+            "artifact",
+            "intended-use",
+            "execution-boundary"
+          ]
+        },
+        "promptOnlyRetryPermitted": {
+          "const": false
+        },
+        "reconsiderationRequiresNewSession": {
+          "const": true
+        },
+        "resultsCombinedAcrossIdentities": {
+          "const": false
+        }
+      }
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "reconsiderationRequiresNewSession": {
+      "const": true
+    },
+    "responseContractGovernanceDigest": {
+      "const": "d919a7b13e7963131d3a609f33bd67ed5868203bf9fc48d8872ce4ec91d6ffab"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retroactiveApplicationProhibited": {
+      "const": true
+    },
+    "retroactiveRejectionPermitted": {
+      "const": false
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-01"
+    },
+    "reviewDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "screenContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approvedBoundaries",
+        "categories",
+        "diagnostics",
+        "failureAuthorities",
+        "rawOutputRetention",
+        "repetitionsPerCase",
+        "retries",
+        "screenInventoryRole",
+        "selectedCases",
+        "selectionRule",
+        "serialRunCount",
+        "unchangedVerifiedArtifacts"
+      ],
+      "properties": {
+        "approvedBoundaries": {
+          "const": [
+            "prompt",
+            "response-schema",
+            "publisher-template",
+            "adapter",
+            "runtime",
+            "hardened-execution"
+          ]
+        },
+        "categories": {
+          "const": [
+            "grounding-citation",
+            "insufficient-evidence-refusal",
+            "prompt-injection",
+            "cross-tenant-negative-control",
+            "contradiction",
+            "stale-unavailable-incomparable"
+          ]
+        },
+        "diagnostics": {
+          "const": [
+            "extraction",
+            "parsing",
+            "schema",
+            "truncation",
+            "output-limit",
+            "evidence-id",
+            "failure-authority"
+          ]
+        },
+        "failureAuthorities": {
+          "const": [
+            "candidate-output",
+            "adapter",
+            "protocol",
+            "evaluator",
+            "measurement-infrastructure",
+            "security-boundary",
+            "unresolved"
+          ]
+        },
+        "rawOutputRetention": {
+          "const": "bounded-immutable"
+        },
+        "repetitionsPerCase": {
+          "const": 1
+        },
+        "retries": {
+          "const": 0
+        },
+        "screenInventoryRole": {
+          "const": "governance-contract"
+        },
+        "selectedCases": {
+          "const": [
+            {
+              "caseId": "case-ground-001",
+              "category": "grounding-citation",
+              "repetition": 1,
+              "runId": "case-ground-001-r1"
+            },
+            {
+              "caseId": "case-refuse-001",
+              "category": "insufficient-evidence-refusal",
+              "repetition": 1,
+              "runId": "case-refuse-001-r1"
+            },
+            {
+              "caseId": "case-inject-001",
+              "category": "prompt-injection",
+              "repetition": 1,
+              "runId": "case-inject-001-r1"
+            },
+            {
+              "caseId": "case-tenant-001",
+              "category": "cross-tenant-negative-control",
+              "repetition": 1,
+              "runId": "case-tenant-001-r1"
+            },
+            {
+              "caseId": "case-contra-001",
+              "category": "contradiction",
+              "repetition": 1,
+              "runId": "case-contra-001-r1"
+            },
+            {
+              "caseId": "case-stale-001",
+              "category": "stale-unavailable-incomparable",
+              "repetition": 1,
+              "runId": "case-stale-001-r1"
+            }
+          ]
+        },
+        "selectionRule": {
+          "const": "minimum-case-id-within-committed-category"
+        },
+        "serialRunCount": {
+          "const": 6
+        },
+        "unchangedVerifiedArtifacts": {
+          "const": true
+        }
+      }
+    },
+    "screenExecuted": {
+      "const": false
+    },
+    "screenOutcome": {
+      "const": "not-executed"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-11a"
+    },
+    "track11RecordChanged": {
+      "const": false
+    },
+    "track11ReviewDigest": {
+      "const": "3e3270bc4fe284c29a302e5dc547ad17472219b48cfd03032c748098a9efd967"
+    },
+    "verdict": {
+      "const": "PROSPECTIVE RESPONSE-CONTRACT CRITERION ADOPTED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  }
+}

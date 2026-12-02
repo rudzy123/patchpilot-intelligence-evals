@@ -341,6 +341,16 @@ jobs:
           uv run patchpilot-evals future-candidate-roadmap-validation
           uv run patchpilot-evals track11-implementation-review-validation
 
+      - name: Validate the Track 11A governance records
+        run: |
+          uv run patchpilot-evals response-contract-governance-validation
+          uv run patchpilot-evals pre-acquisition-structured-output-evidence-validation
+          uv run patchpilot-evals mandatory-schema-screen-validation
+          uv run patchpilot-evals protocol-change-classification-validation
+          uv run patchpilot-evals historical-governance-applicability-validation
+          uv run patchpilot-evals future-discovery-prerequisites-validation
+          uv run patchpilot-evals track11a-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

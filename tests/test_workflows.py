@@ -502,6 +502,13 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "evaluation-infrastructure-reuse-validation",
         "future-candidate-roadmap-validation",
         "track11-implementation-review-validation",
+        "response-contract-governance-validation",
+        "pre-acquisition-structured-output-evidence-validation",
+        "mandatory-schema-screen-validation",
+        "protocol-change-classification-validation",
+        "historical-governance-applicability-validation",
+        "future-discovery-prerequisites-validation",
+        "track11a-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -572,6 +579,30 @@ def test_validation_jobs_keep_existing_coverage() -> None:
     )
     assert contracts.index("future-candidate-roadmap-validation") < contracts.index(
         "track11-implementation-review-validation"
+    )
+    assert contracts.index("track11-implementation-review-validation") < contracts.index(
+        "response-contract-governance-validation"
+    )
+    assert contracts.index("response-contract-governance-validation") < contracts.index(
+        "pre-acquisition-structured-output-evidence-validation"
+    )
+    assert contracts.index(
+        "pre-acquisition-structured-output-evidence-validation"
+    ) < contracts.index("mandatory-schema-screen-validation")
+    assert contracts.index("mandatory-schema-screen-validation") < contracts.index(
+        "protocol-change-classification-validation"
+    )
+    assert contracts.index("protocol-change-classification-validation") < contracts.index(
+        "historical-governance-applicability-validation"
+    )
+    assert contracts.index("historical-governance-applicability-validation") < contracts.index(
+        "future-discovery-prerequisites-validation"
+    )
+    assert contracts.index("future-discovery-prerequisites-validation") < contracts.index(
+        "track11a-implementation-review-validation"
+    )
+    assert contracts.index("track11a-implementation-review-validation") < contracts.index(
+        "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"

@@ -29,3 +29,5 @@ Decisive-evidence omission, correct uncertainty, replay, latency, and peak memor
 ## Result distinctions
 
 Each result separates harness correctness, baseline performance, candidate performance, promotion-gate status, unavailable evidence, and incomplete metrics. Candidate performance is `not-measured` for the deterministic baseline. Incomplete metrics use the `unmeasured` status rather than a coerced zero.
+
+Track 11A requires future candidates to pass a six-run response-contract screen before weighted scoring. The six-run screen is not the uncalibrated percentage gates. A screen pass leads only to a later, separately authorized evaluation. The screen contract is [future-schema-screen-prerequisites.md](../operations/future-schema-screen-prerequisites.md). The criterion is [mandatory-response-contract-compatibility.md](mandatory-response-contract-compatibility.md).
