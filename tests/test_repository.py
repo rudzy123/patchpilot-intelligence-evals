@@ -177,6 +177,16 @@ _DOCUMENTS = (
     "docs/operations/future-schema-screen-prerequisites.md",
     "docs/provenance/track11a-governance-clarification.md",
     "docs/provenance/track11a-implementation-review.md",
+    "docs/architecture/governed-candidate-discovery.md",
+    "docs/architecture/structured-output-evidence-authority.md",
+    "docs/architecture/candidate-resource-estimation.md",
+    "docs/discovery/track12-source-register.md",
+    "docs/discovery/track12-candidate-landscape.md",
+    "docs/discovery/track12-exclusions.md",
+    "docs/discovery/track12-finalist-recommendation.md",
+    "docs/operations/future-acquisition-review-prerequisites.md",
+    "docs/provenance/track12-candidate-discovery.md",
+    "docs/provenance/track12-implementation-review.md",
 )
 
 
@@ -398,6 +408,15 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals historical-governance-applicability-validation",
         "uv run patchpilot-evals future-discovery-prerequisites-validation",
         "uv run patchpilot-evals track11a-implementation-review-validation",
+        "uv run patchpilot-evals official-source-evidence-validation",
+        "uv run patchpilot-evals discovery-landscape-validation",
+        "uv run patchpilot-evals structured-output-evidence-validation",
+        "uv run patchpilot-evals candidate-resource-estimate-validation",
+        "uv run patchpilot-evals candidate-exclusion-validation",
+        "uv run patchpilot-evals discovery-shortlist-validation",
+        "uv run patchpilot-evals finalist-recommendation-validation",
+        "uv run patchpilot-evals acquisition-review-prerequisites-validation",
+        "uv run patchpilot-evals track12-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -427,6 +446,15 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals historical-governance-applicability-validation",
         "uv run patchpilot-evals future-discovery-prerequisites-validation",
         "uv run patchpilot-evals track11a-implementation-review-validation",
+        "uv run patchpilot-evals official-source-evidence-validation",
+        "uv run patchpilot-evals discovery-landscape-validation",
+        "uv run patchpilot-evals structured-output-evidence-validation",
+        "uv run patchpilot-evals candidate-resource-estimate-validation",
+        "uv run patchpilot-evals candidate-exclusion-validation",
+        "uv run patchpilot-evals discovery-shortlist-validation",
+        "uv run patchpilot-evals finalist-recommendation-validation",
+        "uv run patchpilot-evals acquisition-review-prerequisites-validation",
+        "uv run patchpilot-evals track12-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -615,6 +643,15 @@ def test_help_lists_commands() -> None:
     assert "historical-governance-applicability-validation" in text
     assert "future-discovery-prerequisites-validation" in text
     assert "track11a-implementation-review-validation" in text
+    assert "official-source-evidence-validation" in text
+    assert "discovery-landscape-validation" in text
+    assert ",structured-output-evidence-validation," in text
+    assert "candidate-resource-estimate-validation" in text
+    assert "candidate-exclusion-validation" in text
+    assert "discovery-shortlist-validation" in text
+    assert "finalist-recommendation-validation" in text
+    assert "acquisition-review-prerequisites-validation" in text
+    assert "track12-implementation-review-validation" in text
     assert "schema-diagnostic-preflight" in text
     assert "schema-diagnostic-execute" in text
     assert "corpus-continuation-preflight" in text

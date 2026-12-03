@@ -351,6 +351,18 @@ jobs:
           uv run patchpilot-evals future-discovery-prerequisites-validation
           uv run patchpilot-evals track11a-implementation-review-validation
 
+      - name: Validate the Track 12 candidate discovery
+        run: |
+          uv run patchpilot-evals official-source-evidence-validation
+          uv run patchpilot-evals discovery-landscape-validation
+          uv run patchpilot-evals structured-output-evidence-validation
+          uv run patchpilot-evals candidate-resource-estimate-validation
+          uv run patchpilot-evals candidate-exclusion-validation
+          uv run patchpilot-evals discovery-shortlist-validation
+          uv run patchpilot-evals finalist-recommendation-validation
+          uv run patchpilot-evals acquisition-review-prerequisites-validation
+          uv run patchpilot-evals track12-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

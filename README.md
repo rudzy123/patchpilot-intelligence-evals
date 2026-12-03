@@ -169,6 +169,15 @@ uv run patchpilot-evals protocol-change-classification-validation
 uv run patchpilot-evals historical-governance-applicability-validation
 uv run patchpilot-evals future-discovery-prerequisites-validation
 uv run patchpilot-evals track11a-implementation-review-validation
+uv run patchpilot-evals official-source-evidence-validation
+uv run patchpilot-evals discovery-landscape-validation
+uv run patchpilot-evals structured-output-evidence-validation
+uv run patchpilot-evals candidate-resource-estimate-validation
+uv run patchpilot-evals candidate-exclusion-validation
+uv run patchpilot-evals discovery-shortlist-validation
+uv run patchpilot-evals finalist-recommendation-validation
+uv run patchpilot-evals acquisition-review-prerequisites-validation
+uv run patchpilot-evals track12-implementation-review-validation
 uv run patchpilot-evals workflow-policy-validation
 uv run patchpilot-evals dependency-architecture-policy-validation
 ```
@@ -274,6 +283,10 @@ On 2026-11-30 the Principal Systems Architect approved the Track 11 withheld dis
 Track 11A adopts response-contract compatibility prospectively as mandatory for future candidates at governance version `response-contract-governance-1.0.0`. `applicability` is `prospective-after-track-11a-merge`. `effectiveRepositoryState` stays `not-merged` until Principal Architect review. The preceding paragraph is the historical Track 11 fact. The current candidate stays `candidate-rejection-withheld`. `candidateRejected` stays false. `qualifyingCandidate` stays false. `weightedScore` stays null. `qualifyingCandidateCount` stays 0. `selectionOutcome` stays `no-selection`. `furtherExecutionAuthorized` stays false. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. Retroactive rejection is prohibited. Repository Contracts validates the six Track 11A records and does not call Run. No plan digest, operator approval, or result root is issued. Discovery stays unopened and names no successor. The criterion is [docs/architecture/mandatory-response-contract-compatibility.md](docs/architecture/mandatory-response-contract-compatibility.md). The clarification is [docs/provenance/track11a-governance-clarification.md](docs/provenance/track11a-governance-clarification.md).
 
 On 2026-12-01 the Principal Systems Architect approved the prospective response-contract criterion. The verdict is `PROSPECTIVE RESPONSE-CONTRACT CRITERION ADOPTED`. `governanceDisposition` stays `response-contract-compatibility-adopted-as-mandatory`. `governanceVersion` stays `response-contract-governance-1.0.0`. `applicability` stays `prospective-after-track-11a-merge`. `effectiveRepositoryState` stays `not-merged`. The current candidate stays `candidate-rejection-withheld`. `retroactiveRejectionPermitted` stays false. `screenExecuted` stays false. `discoveryBegun` stays false. `namedSuccessorCandidate` stays false. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. `installationAuthorized` stays false. `furtherExecutionAuthorized` stays false. `currentExecutionAuthority` stays false. Repository Contracts validates `track11a-implementation-review-validation` and does not call Run. The acceptance record is [docs/provenance/track11a-implementation-review.md](docs/provenance/track11a-implementation-review.md).
+
+Track 12 opens a separate discovery session. The Track 11A record stays sealed: `discoveryBegun` stays false there. The Track 12 landscape sets `researchBegun` true and names no candidate before that research. Two exact ONNX identities are fully analyzed. The q4 identity is recommended for a later acquisition review. That recommendation does not download, convert, execute, screen, or select a model. `selectionOutcome` stays `no-selection`. `weightedScore` stays null. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. `planDigest` stays `not-issued`. The session note is [docs/provenance/track12-candidate-discovery.md](docs/provenance/track12-candidate-discovery.md).
+
+On 2026-12-03 the Principal Systems Architect approved the Track 12 discovery recommendation. The verdict is `ONE FINALIST RECOMMENDED FOR ACQUISITION REVIEW`. `discoveryDisposition` stays `one-finalist-recommended-for-acquisition-review`. The recommended identity is the q4 ONNX graph and external data of `HuggingFaceTB/SmolLM3-3B-ONNX` at revision `583cadea149c60c0a737786f61ace5775e165d99`. The fp16 identity of that revision stays a distinct shortlist entry. `acquisitionAuthorized` stays false. `empiricalScreenPassed` stays false. `selected` stays false. `pinnedRuntimeVersionVerified` stays false. `planDigest` stays `not-issued`. `operatorApproval` stays `not-issued`. The acceptance record is [docs/provenance/track12-implementation-review.md](docs/provenance/track12-implementation-review.md).
 
 - [docs/architecture/candidate-landscape-refresh.md](docs/architecture/candidate-landscape-refresh.md)
 - [docs/architecture/candidate-pre-screen.md](docs/architecture/candidate-pre-screen.md)

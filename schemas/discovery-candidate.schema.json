@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:discovery-candidate:v1",
+  "title": "Discovery candidate landscape",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateCount",
+    "candidateDisposition",
+    "candidateRejected",
+    "candidates",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "executionAuthorized",
+    "executionStatus",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "historicalCandidateExcluded",
+    "identityDigest",
+    "installationAuthorized",
+    "locallyObservedArtifactDigests",
+    "maximumCandidates",
+    "namedSuccessorBeforeResearch",
+    "operatorApproval",
+    "planDigest",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "researchBegun",
+    "resultRootState",
+    "retrievalDate",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateCount": {
+      "const": 2
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "candidates": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "artifactFormat": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "artifactSupport": {
+            "const": "official-ready"
+          },
+          "candidateId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "categoryScores": {
+            "additionalProperties": false,
+            "properties": {
+              "evaluation-suitability": {
+                "const": 14
+              },
+              "hardware-fit": {
+                "const": 20
+              },
+              "license-provenance": {
+                "const": 25
+              },
+              "model-card": {
+                "const": 10
+              },
+              "runtime-maturity": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "security-offline": {
+                "const": 20
+              }
+            },
+            "required": [
+              "evaluation-suitability",
+              "hardware-fit",
+              "license-provenance",
+              "model-card",
+              "runtime-maturity",
+              "security-offline"
+            ],
+            "type": "object"
+          },
+          "conflictStatus": {
+            "const": "none"
+          },
+          "contextTokens": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "discoveryScore": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "familyId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "generationTokens": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "licenseOutcome": {
+            "const": "compatible"
+          },
+          "limitationsDocumented": {
+            "const": true
+          },
+          "mandatoryCriteria": {
+            "additionalProperties": false,
+            "properties": {
+              "context-floor": {
+                "const": "pass"
+              },
+              "generation-floor": {
+                "const": "pass"
+              },
+              "immutable-revision": {
+                "const": "pass"
+              },
+              "license-not-blocked": {
+                "const": "pass"
+              },
+              "no-network-at-load": {
+                "const": "pass"
+              },
+              "no-unreviewed-remote-code": {
+                "const": "pass"
+              },
+              "not-historical-candidate": {
+                "const": "pass"
+              },
+              "not-prior-family": {
+                "const": "pass"
+              },
+              "official-artifact-path": {
+                "const": "pass"
+              },
+              "offline-load": {
+                "const": "pass"
+              },
+              "resource-bound": {
+                "const": "pass"
+              },
+              "response-contract-open": {
+                "const": "pass"
+              },
+              "tokenizer-and-template": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "context-floor",
+              "generation-floor",
+              "immutable-revision",
+              "license-not-blocked",
+              "no-network-at-load",
+              "no-unreviewed-remote-code",
+              "not-historical-candidate",
+              "not-prior-family",
+              "official-artifact-path",
+              "offline-load",
+              "resource-bound",
+              "response-contract-open",
+              "tokenizer-and-template"
+            ],
+            "type": "object"
+          },
+          "memoryClass": {
+            "const": "plausibly-within-ceiling"
+          },
+          "networkAtLoad": {
+            "const": "not-required"
+          },
+          "normalizedIdentity": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "parameterCount": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preAcquisitionOutcome": {
+            "const": "requires-empirical-screening"
+          },
+          "precision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "publishedArtifactBytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "publisher": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rankingEligible": {
+            "const": true
+          },
+          "remoteCode": {
+            "const": "not-required"
+          },
+          "repository": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "residentBytesAt8192": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "runtimeEvidence": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sourceIds": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "artifactFormat",
+          "artifactSupport",
+          "candidateId",
+          "categoryScores",
+          "conflictStatus",
+          "contextTokens",
+          "discoveryScore",
+          "familyId",
+          "generationTokens",
+          "licenseOutcome",
+          "limitationsDocumented",
+          "mandatoryCriteria",
+          "memoryClass",
+          "networkAtLoad",
+          "normalizedIdentity",
+          "parameterCount",
+          "preAcquisitionOutcome",
+          "precision",
+          "publishedArtifactBytes",
+          "publisher",
+          "rankingEligible",
+          "remoteCode",
+          "repository",
+          "residentBytesAt8192",
+          "revision",
+          "runtimeEvidence",
+          "sourceIds"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "historicalCandidateExcluded": {
+      "const": true
+    },
+    "identityDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 0,
+      "type": "array"
+    },
+    "maximumCandidates": {
+      "const": 8
+    },
+    "namedSuccessorBeforeResearch": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "researchBegun": {
+      "const": true
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retrievalDate": {
+      "const": "2026-12-02"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12"
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  }
+}
