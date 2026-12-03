@@ -509,6 +509,15 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "historical-governance-applicability-validation",
         "future-discovery-prerequisites-validation",
         "track11a-implementation-review-validation",
+        "official-source-evidence-validation",
+        "discovery-landscape-validation",
+        "uv run patchpilot-evals structured-output-evidence-validation",
+        "candidate-resource-estimate-validation",
+        "candidate-exclusion-validation",
+        "discovery-shortlist-validation",
+        "finalist-recommendation-validation",
+        "acquisition-review-prerequisites-validation",
+        "track12-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -602,6 +611,33 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track11a-implementation-review-validation"
     )
     assert contracts.index("track11a-implementation-review-validation") < contracts.index(
+        "official-source-evidence-validation"
+    )
+    assert contracts.index("official-source-evidence-validation") < contracts.index(
+        "discovery-landscape-validation"
+    )
+    assert contracts.index("discovery-landscape-validation") < contracts.index(
+        "uv run patchpilot-evals structured-output-evidence-validation"
+    )
+    assert contracts.index(
+        "uv run patchpilot-evals structured-output-evidence-validation"
+    ) < contracts.index("candidate-resource-estimate-validation")
+    assert contracts.index("candidate-resource-estimate-validation") < contracts.index(
+        "candidate-exclusion-validation"
+    )
+    assert contracts.index("candidate-exclusion-validation") < contracts.index(
+        "discovery-shortlist-validation"
+    )
+    assert contracts.index("discovery-shortlist-validation") < contracts.index(
+        "finalist-recommendation-validation"
+    )
+    assert contracts.index("finalist-recommendation-validation") < contracts.index(
+        "acquisition-review-prerequisites-validation"
+    )
+    assert contracts.index("acquisition-review-prerequisites-validation") < contracts.index(
+        "track12-implementation-review-validation"
+    )
+    assert contracts.index("track12-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(

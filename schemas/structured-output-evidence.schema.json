@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:structured-output-evidence:v1",
+  "title": "Structured output evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "classifications",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "identityDigest",
+    "installationAuthorized",
+    "locallyObservedArtifactDigests",
+    "officialEvidenceEstablishesObservedSchemaCompatibility",
+    "operatorApproval",
+    "passThreshold",
+    "planDigest",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "resultRootState",
+    "retrievalDate",
+    "schemaVersion",
+    "screenRunCount",
+    "selectionOutcome",
+    "sessionId",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "classifications": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "candidateId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "empiricalScreenPassed": {
+            "const": false
+          },
+          "evidenceClasses": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "finalistOutcomeAllowed": {
+            "const": true
+          },
+          "preAcquisitionOutcome": {
+            "const": "requires-empirical-screening"
+          },
+          "providerEnforcedOnly": {
+            "const": false
+          },
+          "screenStillRequired": {
+            "const": true
+          }
+        },
+        "required": [
+          "candidateId",
+          "empiricalScreenPassed",
+          "evidenceClasses",
+          "finalistOutcomeAllowed",
+          "preAcquisitionOutcome",
+          "providerEnforcedOnly",
+          "screenStillRequired"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "identityDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 0,
+      "type": "array"
+    },
+    "officialEvidenceEstablishesObservedSchemaCompatibility": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "passThreshold": {
+      "const": "six-of-six"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retrievalDate": {
+      "const": "2026-12-02"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "screenRunCount": {
+      "const": 6
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12"
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  }
+}

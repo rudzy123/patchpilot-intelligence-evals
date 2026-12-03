@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:discovery-shortlist:v1",
+  "title": "Discovery shortlist",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateIds",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "executionAuthorized",
+    "executionStatus",
+    "explanations",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "identityDigest",
+    "installationAuthorized",
+    "locallyObservedArtifactDigests",
+    "maximumShortlist",
+    "operatorApproval",
+    "planDigest",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "resultRootState",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "shortlistCount",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateIds": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "explanations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "candidateId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidateId",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "identityDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 0,
+      "type": "array"
+    },
+    "maximumShortlist": {
+      "const": 3
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12"
+    },
+    "shortlistCount": {
+      "const": 2
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12-implementation-review:v1",
+  "title": "Track 12 implementation review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAttempt",
+    "acquisitionAuthorized",
+    "acquisitionReviewPrerequisitesDigest",
+    "acquisitionStatus",
+    "applicability",
+    "authorizedScope",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateExecuted",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionPerformed",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "discoveryBegunOnFutureDiscoveryRecord",
+    "discoveryDisposition",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "estimatesAreObserved",
+    "exclusionDigest",
+    "exclusionsPreserved",
+    "executionAuthorized",
+    "executionStatus",
+    "externalCacheMutation",
+    "finalistRecommendationDigest",
+    "fp32Exclusion",
+    "furtherExecutionAuthorized",
+    "futureDiscoveryPrerequisitesDigest",
+    "futureDiscoveryRecordChanged",
+    "governanceVersion",
+    "installationAuthorized",
+    "landscapeCandidateCount",
+    "landscapeDigest",
+    "locallyObservedArtifactDigests",
+    "majorExclusions",
+    "maximumFinalists",
+    "maximumLandscapeCandidates",
+    "maximumShortlistEntries",
+    "modelPayloadDownloaded",
+    "operatorApproval",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quantizationPerformed",
+    "realModelExecuted",
+    "recommendedFinalist",
+    "recommendedFinalistCount",
+    "resourceEstimateDigest",
+    "resultRootState",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "runtimePayloadDownloaded",
+    "schemaVersion",
+    "secondShortlistIdentity",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "shortlistCount",
+    "shortlistDigest",
+    "sourceRegisterDigest",
+    "sourceRetrievalDate",
+    "structuredOutputEvidenceDigest",
+    "structuredOutputInterpretation",
+    "track11aRecordChanged",
+    "track11aReviewDigest",
+    "unresolvedPrerequisites",
+    "verdict",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAttempt": {
+      "const": "not-created"
+    },
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionReviewPrerequisitesDigest": {
+      "const": "1856fafcb4656409a5242402afaf741bf58ff9b319a41326a80551caca150452"
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records the Track 12 discovery recommendation. It authorizes only a later Principal Architect acquisition review. It does not authorize payload transfer, runtime installation, conversion, quantization, empirical screening, execution, calibration, comparison, selection, or production use."
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionPerformed": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "discoveryBegunOnFutureDiscoveryRecord": {
+      "const": false
+    },
+    "discoveryDisposition": {
+      "const": "one-finalist-recommended-for-acquisition-review"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "estimatesAreObserved": {
+      "const": false
+    },
+    "exclusionDigest": {
+      "const": "2ed487ce3aa001bb87ade32c78f7e1a5c55fa1fc3530afc07998ae8530f07728"
+    },
+    "exclusionsPreserved": {
+      "const": true
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalCacheMutation": {
+      "const": false
+    },
+    "finalistRecommendationDigest": {
+      "const": "82e3c02d6b6f6b49f53e95c0ffee0d6bca8f933103c54c6cfbf6e9b1c14cf23b"
+    },
+    "fp32Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactFormat": {
+          "const": "onnx"
+        },
+        "exclusionReason": {
+          "const": "artifact-ceiling"
+        },
+        "graphPlusExternalDataBytes": {
+          "const": 12334174552
+        },
+        "logicalArtifactCeilingBytes": {
+          "const": 8589934592
+        },
+        "precision": {
+          "const": "fp32"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        }
+      },
+      "required": [
+        "artifactFormat",
+        "exclusionReason",
+        "graphPlusExternalDataBytes",
+        "logicalArtifactCeilingBytes",
+        "precision",
+        "repository",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "futureDiscoveryPrerequisitesDigest": {
+      "const": "b2b796d5a905b24981f98e15d43afde495fbf47db9dcdc340e8452fed57e1d0c"
+    },
+    "futureDiscoveryRecordChanged": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "landscapeCandidateCount": {
+      "const": 2
+    },
+    "landscapeDigest": {
+      "const": "df08f583c3e8a6c5a4d49e6327c6621e81fbb16754113ecbbe3e0193078cae63"
+    },
+    "locallyObservedArtifactDigests": {
+      "const": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "majorExclusions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "repository": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "repository"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "maximumFinalists": {
+      "const": 1
+    },
+    "maximumLandscapeCandidates": {
+      "const": 8
+    },
+    "maximumShortlistEntries": {
+      "const": 3
+    },
+    "modelPayloadDownloaded": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "quantizationPerformed": {
+      "const": false
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "recommendedFinalist": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionAuthorized": {
+          "const": false
+        },
+        "artifactCeilingStatus": {
+          "const": "within-ceiling"
+        },
+        "artifactFormat": {
+          "const": "onnx"
+        },
+        "artifactSupport": {
+          "const": "official-ready"
+        },
+        "conversionRequired": {
+          "const": false
+        },
+        "discoveryScore": {
+          "const": 94
+        },
+        "externalDataPath": {
+          "const": "onnx/model_q4.onnx_data"
+        },
+        "graphPath": {
+          "const": "onnx/model_q4.onnx"
+        },
+        "hostedInferenceRequired": {
+          "const": false
+        },
+        "licenseOutcome": {
+          "const": "compatible"
+        },
+        "memoryClass": {
+          "const": "plausibly-within-ceiling"
+        },
+        "normalizedIdentity": {
+          "const": "HuggingFaceTB / HuggingFaceTB/SmolLM3-3B-ONNX / 583cadea149c60c0a737786f61ace5775e165d99 / q4 / onnx"
+        },
+        "preAcquisitionOutcome": {
+          "const": "requires-empirical-screening"
+        },
+        "precision": {
+          "const": "q4"
+        },
+        "publisher": {
+          "const": "HuggingFaceTB"
+        },
+        "remoteCode": {
+          "const": "not-required"
+        },
+        "remoteCodeStatement": {
+          "const": "none identified for the approved artifact path"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        },
+        "selected": {
+          "const": false
+        }
+      },
+      "required": [
+        "acquisitionAuthorized",
+        "artifactCeilingStatus",
+        "artifactFormat",
+        "artifactSupport",
+        "conversionRequired",
+        "discoveryScore",
+        "externalDataPath",
+        "graphPath",
+        "hostedInferenceRequired",
+        "licenseOutcome",
+        "memoryClass",
+        "normalizedIdentity",
+        "preAcquisitionOutcome",
+        "precision",
+        "publisher",
+        "remoteCode",
+        "remoteCodeStatement",
+        "repository",
+        "revision",
+        "selected"
+      ],
+      "type": "object"
+    },
+    "recommendedFinalistCount": {
+      "const": 1
+    },
+    "resourceEstimateDigest": {
+      "const": "77e8f3de77327d1acb0fa121dce73bb8d9b9c6db34858f6ba114dc5594b9a74d"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-03"
+    },
+    "reviewDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runtimePayloadDownloaded": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "secondShortlistIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactFormat": {
+          "const": "onnx"
+        },
+        "discoveryScore": {
+          "const": 93
+        },
+        "distinctFromRecommendedFinalist": {
+          "const": true
+        },
+        "normalizedIdentity": {
+          "const": "HuggingFaceTB / HuggingFaceTB/SmolLM3-3B-ONNX / 583cadea149c60c0a737786f61ace5775e165d99 / fp16 / onnx"
+        },
+        "precision": {
+          "const": "fp16"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        },
+        "selected": {
+          "const": false
+        }
+      },
+      "required": [
+        "artifactFormat",
+        "discoveryScore",
+        "distinctFromRecommendedFinalist",
+        "normalizedIdentity",
+        "precision",
+        "repository",
+        "revision",
+        "selected"
+      ],
+      "type": "object"
+    },
+    "selected": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12"
+    },
+    "shortlistCount": {
+      "const": 2
+    },
+    "shortlistDigest": {
+      "const": "149343d0624a9318bb801f71ccec3ee11395f263515613c3c19e15913541276b"
+    },
+    "sourceRegisterDigest": {
+      "const": "91236607f6ed8c445ea45a1c0a331f545c0bd1c3dc3fe8da02de2e7b5c1ce7ca"
+    },
+    "sourceRetrievalDate": {
+      "const": "2026-12-02"
+    },
+    "structuredOutputEvidenceDigest": {
+      "const": "2b803e49661f666d1583ccbefd9b725febe5795d497d742817c8a9720d9686f9"
+    },
+    "structuredOutputInterpretation": {
+      "additionalProperties": false,
+      "properties": {
+        "empiricalScreenPassed": {
+          "const": false
+        },
+        "establishesModelNativeCompliance": {
+          "const": false
+        },
+        "evidenceClass": {
+          "const": "official-function-or-tool-calling-evidence"
+        },
+        "officialToolCallingIsPositivePreAcquisitionEvidence": {
+          "const": true
+        },
+        "oneCandidateOutputSchemaFailureIsMandatoryFailure": {
+          "const": true
+        },
+        "passRequiresSchemaValidResponses": {
+          "const": 6
+        },
+        "passThreshold": {
+          "const": "six-of-six"
+        },
+        "preAcquisitionOutcome": {
+          "const": "requires-empirical-screening"
+        },
+        "providerOrRuntimeConstraintEqualsModelCompliance": {
+          "const": false
+        },
+        "screenRunCount": {
+          "const": 6
+        },
+        "screenStillRequired": {
+          "const": true
+        }
+      },
+      "required": [
+        "empiricalScreenPassed",
+        "establishesModelNativeCompliance",
+        "evidenceClass",
+        "officialToolCallingIsPositivePreAcquisitionEvidence",
+        "oneCandidateOutputSchemaFailureIsMandatoryFailure",
+        "passRequiresSchemaValidResponses",
+        "passThreshold",
+        "preAcquisitionOutcome",
+        "providerOrRuntimeConstraintEqualsModelCompliance",
+        "screenRunCount",
+        "screenStillRequired"
+      ],
+      "type": "object"
+    },
+    "track11aRecordChanged": {
+      "const": false
+    },
+    "track11aReviewDigest": {
+      "const": "b56791901f77a4d7504afd5d9dce5c4c296872695c82ec29f80b36f27f8bbb5e"
+    },
+    "unresolvedPrerequisites": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "prerequisiteId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "satisfied": {
+            "const": false
+          },
+          "sequence": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "statement": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "prerequisiteId",
+          "satisfied",
+          "sequence",
+          "statement"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "verdict": {
+      "const": "ONE FINALIST RECOMMENDED FOR ACQUISITION REVIEW"
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  }
+}
