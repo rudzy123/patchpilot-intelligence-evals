@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-proportionality:v1",
+  "title": "acquisition-proportionality",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "digestAvailability",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "empiricalScreenValue",
+    "engineeringCost",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphDigest",
+    "graphLoaded",
+    "graphPath",
+    "graphUncertainty",
+    "identityDigest",
+    "installationAuthorized",
+    "legalClarity",
+    "licenseDigest",
+    "locallyObservedArtifactDigests",
+    "manifestCompleteness",
+    "memoryRisk",
+    "metadataBytesSaved",
+    "modelSessionCreated",
+    "networkDeliveryRisk",
+    "officialArtifactReadiness",
+    "operatorApproval",
+    "opportunityCost",
+    "payloadBytesSaved",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "proportionalityOutcome",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "repository",
+    "repositoryCloned",
+    "resourceDigest",
+    "resultRootState",
+    "retainedPressure",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "runtimeDigest",
+    "runtimeRisk",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "storageRisk",
+    "templateDigest",
+    "tokenizerPayloadDownloaded",
+    "tokenizerTemplateDeterminism",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12a"
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "metadataBytesSaved": {
+      "const": 119899
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "retrievalDate": {
+      "const": "2026-12-03"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "digestAvailability": {
+      "const": "lfs-sha256-for-payloads"
+    },
+    "empiricalScreenValue": {
+      "const": "required-not-passed"
+    },
+    "engineeringCost": {
+      "const": "template-and-load-proof"
+    },
+    "graphDigest": {
+      "const": "2b052d7ec371d1d49b73a114af91f857eba3c664ed859855bd39ec3becdd9de6"
+    },
+    "graphUncertainty": {
+      "const": "unresolved"
+    },
+    "legalClarity": {
+      "const": "compatible"
+    },
+    "licenseDigest": {
+      "const": "5abe9793d5f0284aec26ad775982dfc0d418b13b3714bcdb58d4f1416b212556"
+    },
+    "manifestCompleteness": {
+      "const": "closed"
+    },
+    "memoryRisk": {
+      "const": "insufficient-evidence"
+    },
+    "networkDeliveryRisk": {
+      "const": "bounded-with-regional-residual"
+    },
+    "officialArtifactReadiness": {
+      "const": "inventory-closed"
+    },
+    "opportunityCost": {
+      "const": "retained-historical-candidate"
+    },
+    "proportionalityOutcome": {
+      "const": "withheld-pending-template-resolution"
+    },
+    "resourceDigest": {
+      "const": "feb58ce647477bd5c1d5d712468a0f04428ea8e19485b1ddb370af282b982032"
+    },
+    "retainedPressure": {
+      "const": "headroom-remains"
+    },
+    "runtimeDigest": {
+      "const": "90610e518a276b8ede103ae435ec72828c203991fb74b92ee1cf49a14b3a7547"
+    },
+    "runtimeRisk": {
+      "const": "load-proof-required"
+    },
+    "storageRisk": {
+      "const": "within-profile"
+    },
+    "templateDigest": {
+      "const": "2310d48e442fa2eb44b5dbdc9668968bc59ec516ab1e6ca287632d62324957a4"
+    },
+    "tokenizerTemplateDeterminism": {
+      "const": "blocked"
+    },
+    "identityDigest": {
+      "const": "ff20d2487ca894c9ae43369e0c3c8dff74e314563d6b25d80ece66fcbad7b3c6"
+    }
+  }
+}

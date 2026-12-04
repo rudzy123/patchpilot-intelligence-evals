@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:pinned-artifact-inventory:v1",
+  "title": "pinned-artifact-inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "absentPaths",
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "artifactCapBytes",
+    "artifactFormat",
+    "authorizedUseCase",
+    "bytesUnderCap",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "files",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "identityDigest",
+    "installationAuthorized",
+    "inventoryClosed",
+    "locallyObservedArtifactDigests",
+    "logicalBytesWithinCeiling",
+    "metadataBytesSaved",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBytesSaved",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "repository",
+    "repositoryCloned",
+    "requiredLogicalBytes",
+    "resultRootState",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "siblingCount",
+    "sourceUrl",
+    "tokenizerPayloadDownloaded",
+    "weightedScore",
+    "xetHashPresentInApi"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12a"
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "metadataBytesSaved": {
+      "const": 119899
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "retrievalDate": {
+      "const": "2026-12-03"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "absentPaths": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "artifactCapBytes": {
+      "const": 8589934592
+    },
+    "bytesUnderCap": {
+      "const": 5735494369
+    },
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "contentType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "contentTypeObserved": {
+            "type": "boolean"
+          },
+          "deliveryMechanism": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "deliveryReconstructionId": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deliveryReconstructionIsSha256": {
+            "type": "boolean"
+          },
+          "includedInLogicalBytes": {
+            "type": "boolean"
+          },
+          "initialHost": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "localSha256Required": {
+            "type": "boolean"
+          },
+          "observedMetadataSha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "overwritePolicy": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "publishedBytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "redirectHostClass": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "uncertainty": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "upstreamDigestType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "upstreamSha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "classification",
+          "contentType",
+          "contentTypeObserved",
+          "deliveryMechanism",
+          "deliveryReconstructionId",
+          "deliveryReconstructionIsSha256",
+          "includedInLogicalBytes",
+          "initialHost",
+          "localSha256Required",
+          "observedMetadataSha256",
+          "overwritePolicy",
+          "path",
+          "publishedBytes",
+          "redirectHostClass",
+          "uncertainty",
+          "upstreamDigestType",
+          "upstreamSha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "inventoryClosed": {
+      "const": true
+    },
+    "logicalBytesWithinCeiling": {
+      "const": true
+    },
+    "requiredLogicalBytes": {
+      "const": 2854440223
+    },
+    "siblingCount": {
+      "const": 24
+    },
+    "sourceUrl": {
+      "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/commit/583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "xetHashPresentInApi": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "68b7e1ff4f30f312e0808eb863b0bc9b11fc793f0ebcc07fd0e823aedbd22046"
+    }
+  }
+}

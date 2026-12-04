@@ -363,6 +363,19 @@ jobs:
           uv run patchpilot-evals acquisition-review-prerequisites-validation
           uv run patchpilot-evals track12-implementation-review-validation
 
+      - name: Validate the Track 12A acquisition review
+        run: |
+          uv run patchpilot-evals pinned-artifact-inventory-validation
+          uv run patchpilot-evals pinned-license-review-validation
+          uv run patchpilot-evals tokenizer-template-review-validation
+          uv run patchpilot-evals graph-metadata-review-validation
+          uv run patchpilot-evals runtime-compatibility-review-validation
+          uv run patchpilot-evals zero-payload-delivery-review-validation
+          uv run patchpilot-evals acquisition-resource-budget-validation
+          uv run patchpilot-evals acquisition-proportionality-validation
+          uv run patchpilot-evals acquisition-planning-readiness-validation
+          uv run patchpilot-evals track12a-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

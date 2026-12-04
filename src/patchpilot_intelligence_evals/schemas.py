@@ -264,6 +264,20 @@ TRACK11_SCHEMA_NAMES: tuple[str, ...] = (
     "track11-implementation-review",
 )
 
+# Track 12A acquisition-review documents. Validators do not call Run.
+TRACK12A_SCHEMA_NAMES: tuple[str, ...] = (
+    "pinned-artifact-inventory",
+    "pinned-license-review",
+    "tokenizer-template-review",
+    "graph-metadata-review",
+    "runtime-compatibility-review",
+    "zero-payload-delivery-review",
+    "acquisition-resource-budget",
+    "acquisition-proportionality",
+    "acquisition-planning-readiness",
+    "track12a-implementation-review",
+)
+
 # Track 12 discovery documents. Validators do not call Run.
 TRACK12_SCHEMA_NAMES: tuple[str, ...] = (
     "official-source-evidence",
@@ -310,6 +324,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK11_SCHEMA_NAMES
     + TRACK11A_SCHEMA_NAMES
     + TRACK12_SCHEMA_NAMES
+    + TRACK12A_SCHEMA_NAMES
 )
 
 

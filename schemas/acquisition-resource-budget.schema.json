@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-resource-budget:v1",
+  "title": "acquisition-resource-budget",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "allocatorMarginBytes",
+    "applicability",
+    "artifactCapBytes",
+    "artifactFormat",
+    "authorizedUseCase",
+    "availableStorageBytes",
+    "batchSize",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "contexts",
+    "conversionStatus",
+    "copyFallbackProhibited",
+    "copyPeakBytes",
+    "currentExecutionAuthority",
+    "currentFreeSpaceObserved",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionBufferBytes",
+    "executionStatus",
+    "externalDataPath",
+    "freeSpaceFloorBytes",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "headDim",
+    "headDimStatus",
+    "hiddenSize",
+    "identityDigest",
+    "installationAuthorized",
+    "kvHeads",
+    "layers",
+    "locallyObservedArtifactDigests",
+    "logicalBytesWithinCeiling",
+    "memoryCapBytes",
+    "memoryRiskBounded",
+    "metadataAndSealBytes",
+    "metadataBytesSaved",
+    "modelSessionCreated",
+    "operatorApproval",
+    "parameterCount",
+    "parameterCountStatus",
+    "payloadBytesSaved",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantinePeakBytes",
+    "queryHeads",
+    "realModelExecuted",
+    "renameTransitionPeakBytes",
+    "repository",
+    "repositoryCloned",
+    "requiredFileCount",
+    "requiredLogicalBytes",
+    "resultRootState",
+    "retainedCandidateBytes",
+    "retainedRuntimeBytes",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "runtimeBaselineBytes",
+    "safetyMarginBytes",
+    "schemaVersion",
+    "sealBytes",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "storageFeasible",
+    "storageMultiple",
+    "tokenizerPayloadDownloaded",
+    "transferTemporaryBytes",
+    "transferTemporaryStatus",
+    "verifiedMetadataBytes",
+    "verifiedSteadyStateBytes",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12a"
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "metadataBytesSaved": {
+      "const": 119899
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "retrievalDate": {
+      "const": "2026-12-03"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "allocatorMarginBytes": {
+      "const": 536870912
+    },
+    "artifactCapBytes": {
+      "const": 8589934592
+    },
+    "availableStorageBytes": {
+      "const": 1403456720896
+    },
+    "batchSize": {
+      "const": 1
+    },
+    "contexts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "contextTokens": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "formula": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "kvBytesAtFloat16": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kvBytesAtFloat32": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kvDtype": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "residentLowerBytes": {
+            "type": "null"
+          },
+          "residentUpperBytes": {
+            "type": "null"
+          },
+          "valueKind": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "weightResidencyBytes": {
+            "type": "null"
+          },
+          "weightResidencyStatus": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "classification",
+          "contextTokens",
+          "formula",
+          "kvBytesAtFloat16",
+          "kvBytesAtFloat32",
+          "kvDtype",
+          "residentLowerBytes",
+          "residentUpperBytes",
+          "valueKind",
+          "weightResidencyBytes",
+          "weightResidencyStatus"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "copyFallbackProhibited": {
+      "const": true
+    },
+    "currentFreeSpaceObserved": {
+      "const": false
+    },
+    "executionBufferBytes": {
+      "const": 268435456
+    },
+    "freeSpaceFloorBytes": {
+      "const": 7614409548
+    },
+    "headDim": {
+      "const": 128
+    },
+    "headDimStatus": {
+      "const": "derived-from-config"
+    },
+    "hiddenSize": {
+      "const": 2048
+    },
+    "kvHeads": {
+      "const": 4
+    },
+    "layers": {
+      "const": 36
+    },
+    "logicalBytesWithinCeiling": {
+      "const": true
+    },
+    "memoryCapBytes": {
+      "const": 12884901888
+    },
+    "memoryRiskBounded": {
+      "const": true
+    },
+    "parameterCount": {
+      "type": "null"
+    },
+    "parameterCountStatus": {
+      "const": "card-says-3b-not-exact"
+    },
+    "queryHeads": {
+      "const": 16
+    },
+    "requiredFileCount": {
+      "const": 8
+    },
+    "requiredLogicalBytes": {
+      "const": 2854440223
+    },
+    "runtimeBaselineBytes": {
+      "const": 536870912
+    },
+    "storageFeasible": {
+      "const": true
+    },
+    "storageMultiple": {
+      "const": 2
+    },
+    "transferTemporaryBytes": {
+      "const": 0
+    },
+    "transferTemporaryStatus": {
+      "const": "streaming-into-quarantine-assumed"
+    },
+    "copyPeakBytes": {
+      "const": 10468849771
+    },
+    "metadataAndSealBytes": {
+      "const": 1216512
+    },
+    "quarantinePeakBytes": {
+      "const": 2855656735
+    },
+    "renameTransitionPeakBytes": {
+      "const": 7614409548
+    },
+    "retainedCandidateBytes": {
+      "const": 4717588977
+    },
+    "retainedRuntimeBytes": {
+      "const": 41098300
+    },
+    "safetyMarginBytes": {
+      "const": 65536
+    },
+    "sealBytes": {
+      "const": 65536
+    },
+    "verifiedMetadataBytes": {
+      "const": 1085440
+    },
+    "verifiedSteadyStateBytes": {
+      "const": 2855591199
+    },
+    "identityDigest": {
+      "const": "feb58ce647477bd5c1d5d712468a0f04428ea8e19485b1ddb370af282b982032"
+    }
+  }
+}
