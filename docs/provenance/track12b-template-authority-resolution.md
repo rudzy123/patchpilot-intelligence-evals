@@ -1,0 +1,11 @@
+# Track 12B template-authority resolution
+
+Track 12B is a review-only session on branch `docs/intelligence-track-12b-template-authority`. Session id `intelligence-track-12b`. Retrieval date 2026-12-04. Schema version `1.0.0`. The pinned identity remains `HuggingFaceTB/SmolLM3-3B-ONNX` revision `583cadea149c60c0a737786f61ace5775e165d99`, precision `q4`, format `onnx`.
+
+The session commits the two template bodies and seals the byte difference at offset 1229. It records publisher precedence as `not-established` and Transformers file precedence as versioned library behavior at v4.47.0 and v4.53.3. It evaluates a frozen clock and does not adopt it. It renders twelve synthetic fixtures on both templates. Output bytes match. EOS authority agrees. BOS and pad stay unresolved. The protocol identity stays unsealed. Reasoning mode stays `not-fixed`.
+
+The disposition is `protocol-override-review-required`. Review status is `pending-principal-architect-review`. No acquisition plan, plan digest, operator approval, cache, quarantine root, verified root, or result root is created. `acquisitionAuthorized` stays false. `payloadTransferAuthorized` stays false. `empiricalScreenPassed` stays false. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false.
+
+Validators read the committed records and do not call Run. There is no execute command. Track 12A evidence is unchanged.
+
+Architecture: [pinned-template-authority.md](../architecture/pinned-template-authority.md), [deterministic-template-rendering.md](../architecture/deterministic-template-rendering.md), [template-clock-policy.md](../architecture/template-clock-policy.md), [tokenizer-special-token-authority.md](../architecture/tokenizer-special-token-authority.md). Discovery: [track12b-template-comparison.md](../discovery/track12b-template-comparison.md), [track12b-rendering-fixtures.md](../discovery/track12b-rendering-fixtures.md), [track12b-pad-token-review.md](../discovery/track12b-pad-token-review.md), [track12b-readiness-decision.md](../discovery/track12b-readiness-decision.md). Prerequisites: [future-template-bound-acquisition-prerequisites.md](../operations/future-template-bound-acquisition-prerequisites.md).
