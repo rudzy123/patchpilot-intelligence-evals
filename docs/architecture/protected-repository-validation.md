@@ -18,6 +18,8 @@ The Track 12A validators, `pinned-artifact-inventory-validation`, `pinned-licens
 
 The Track 12B validators, `pinned-template-evidence-validation`, `template-byte-difference-validation`, `template-authority-decision-validation`, `deterministic-clock-policy-validation`, `template-rendering-fixture-validation`, `dual-template-render-result-validation`, `jinja-subset-review-validation`, `special-token-authority-validation`, `protocol-rendering-identity-validation`, `template-readiness-decision-validation`, and `track12b-implementation-review-validation`, sit after `track12a-implementation-review-validation` and before `workflow-policy-validation`. They read committed records and do not call Run. Track 12B adds no execute command.
 
+The Track 12C validators, `rendering-protocol-override-validation`, `fixed-render-clock-validation`, `reasoning-mode-policy-validation`, `bounded-renderer-contract-validation`, `batch-one-padding-policy-validation`, `patchpilot-protocol-rendering-identity-validation`, `rendering-protocol-readiness-validation`, and `track12c-implementation-review-validation`, sit after `track12b-implementation-review-validation` and before `workflow-policy-validation`. They read committed records and do not call Run. Track 12C adds no execute command.
+
 `hardened-fixture-execution` stays out of CI. It is an execution probe, not a committed-record validator. No job uploads evaluation bodies or enables an Actions cache.
 
 [codeql.yml](../../.github/workflows/codeql.yml) is named `CodeQL`. Job `Analyze` uses Python and `build-mode: none`. It also runs on a weekly schedule, Monday 06:17 UTC. The timeout is 30 minutes. There is no matrix, so the job name does not gain a language suffix.

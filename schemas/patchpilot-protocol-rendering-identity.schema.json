@@ -1,0 +1,558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:patchpilot-protocol-rendering-identity:v1",
+  "title": "PatchPilot protocol rendering identity",
+  "additionalProperties": false,
+  "type": "object",
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "adoptedAsPublisherProtocol": {
+      "const": false
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "approvedFormat": {
+      "const": "%d %B %Y"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "authorizedReasoningMode": {
+      "const": "/no_think"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "bosClassification": {
+      "const": "unresolved"
+    },
+    "bosInjected": {
+      "const": false
+    },
+    "bosTokenId": {
+      "const": 128000
+    },
+    "cacheRootCreated": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "canonicalTemplateBytes": {
+      "const": 5575
+    },
+    "canonicalTemplatePath": {
+      "const": "candidates/discovery/pinned-standalone-chat-template.jinja"
+    },
+    "canonicalTemplateSelected": {
+      "const": true
+    },
+    "canonicalTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "clockPolicyAdopted": {
+      "const": true
+    },
+    "clockPolicyVersion": {
+      "const": "fixed-render-clock-1.0.0"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "embeddedTemplateSha256": {
+      "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "eosToken": {
+      "const": "<|im_end|>"
+    },
+    "eosTokenId": {
+      "const": 128012
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "expectedClockOutput": {
+      "const": "01 January 2026"
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "fixedInstant": {
+      "const": "2026-01-01T00:00:00Z"
+    },
+    "fixtureCount": {
+      "const": 12
+    },
+    "fixtureRole": {
+      "const": "rendering-regression-only"
+    },
+    "fixtureSetDigest": {
+      "const": "d2694edbd9f10ad2f65a16225539547f05dc9f6ee2d8fb5facf4de8063868981"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "generalPaddingAuthority": {
+      "const": "unresolved"
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "historicalRecordsChanged": {
+      "const": false
+    },
+    "hostClockPermitted": {
+      "const": false
+    },
+    "hostFallbackPermitted": {
+      "const": false
+    },
+    "hostLocalePermitted": {
+      "const": false
+    },
+    "hostTimezonePermitted": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "7ecaf99eb13f66202e86f3d6b7d22a94708ac962674dea3beb27da6a9d6ca2f0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locale": {
+      "const": "C"
+    },
+    "locallyObservedArtifactDigests": {
+      "const": []
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "normalizationPerformed": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "padIdWrittenForBatchSizeOne": {
+      "const": false
+    },
+    "padTokenId": {
+      "const": 128004
+    },
+    "paddingSide": {
+      "const": "unresolved"
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "policyAuthority": {
+      "const": "patchpilot-controlled"
+    },
+    "precedenceRule": {
+      "const": "patchpilot-standalone-first"
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "productPromptAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+    },
+    "protocolIdentitySealed": {
+      "const": true
+    },
+    "protocolInputs": {
+      "const": {
+        "bosPolicy": {
+          "classification": "unresolved",
+          "injected": false,
+          "token": "<|begin_of_text|>",
+          "tokenId": 128000
+        },
+        "candidateIdentity": {
+          "format": "onnx",
+          "precision": "q4",
+          "publisher": "HuggingFaceTB",
+          "repository": "HuggingFaceTB/SmolLM3-3B-ONNX",
+          "revision": "583cadea149c60c0a737786f61ace5775e165d99"
+        },
+        "clockPolicy": {
+          "approvedFormats": [
+            "%d %B %Y"
+          ],
+          "fixedInstant": "2026-01-01T00:00:00Z",
+          "hostFallback": false,
+          "locale": "C",
+          "output": "01 January 2026",
+          "policyVersion": "fixed-render-clock-1.0.0",
+          "timezone": "UTC"
+        },
+        "eosPolicy": {
+          "token": "<|im_end|>",
+          "tokenId": 128012
+        },
+        "fixtureSetIdentity": "d2694edbd9f10ad2f65a16225539547f05dc9f6ee2d8fb5facf4de8063868981",
+        "governanceVersion": "response-contract-governance-1.0.0",
+        "jinjaSubsetIdentity": "6270a4391164bc456390701ebf460db0da2929ce928781b58998cde84534901f",
+        "paddingPolicy": {
+          "attentionMask": "all-ones",
+          "batchSize": 1,
+          "generalAuthority": "unresolved",
+          "generalEosAsPadAdopted": false,
+          "padIdWritten": false
+        },
+        "precedenceRule": "patchpilot-standalone-first",
+        "protocolVersion": "patchpilot-rendering-protocol-1.0.0",
+        "reasoningMode": "/no_think",
+        "renderedOutputDigests": [
+          {
+            "fixtureId": "user-only",
+            "outputSha256": "0c77c5ef3e2168c8824c58aa385839fbc3280135665e55381d73242bd6a659d8",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "system-and-user",
+            "outputSha256": "763083c99ac4fc810f8666bd8d84f5b5d68bb97a94704e5e022ecf8a1bfa5207",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "explicit-think",
+            "outputSha256": "eb983f6803274d303fc2d10c7cbffc28ff152e15edc82f8d0b059b71fc338983",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "explicit-no-think",
+            "outputSha256": "433d2c5b338f8df59320d8f3d9433b6def083fad7802b9e28f41bbdaf4049ea9",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "system-override",
+            "outputSha256": "801b92f6a707a945ecd7369bc887a155de346ff9ce3048147a32f2b56e531495",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "tool-definition",
+            "outputSha256": "06c8b02a7e7cc1264e979bde9a28d8cc524681a4bf250276485b449a6f9c9c48",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "tool-call",
+            "outputSha256": "500d6f55038183bde8583a568f45e0da0c0bc992db0c6d9f14db8f76cda748ce",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "tool-response",
+            "outputSha256": "835a1d2169a95fb2e113dd0dd420a02ab64066991391d831f975dff18af9c7b5",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "response-contract",
+            "outputSha256": "a4aa56d21bec064c807d4c2d5813f807cc87d083fdf5c85564f4417114970b97",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "missing-system",
+            "outputSha256": "ad8b87b853df94b0783b764760787f9fb415e6688a80e1830ff236cfed8963aa",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "empty-tools",
+            "outputSha256": "3a6064e044c1d42cd98f53e11869d172129a6e5a5d2bb93810ae319c4332855a",
+            "role": "rendering-regression-only"
+          },
+          {
+            "fixtureId": "date-sensitive-default",
+            "outputSha256": "28cd715c4e56ac058a7ae2b4eb780cf1a59c19a09ed656ade675a02dde2b1ae4",
+            "role": "rendering-regression-only"
+          }
+        ],
+        "rendererIdentity": {
+          "approvedFilters": [
+            "tojson"
+          ],
+          "contractVersion": "bounded-renderer-contract-1.0.0",
+          "module": "patchpilot_intelligence_evals.bounded_template_renderer",
+          "sourceDigest": "a4c9d4eabab4a06558d512b5f2959be80f2c06e2f98f8a360b562f8787e90237"
+        },
+        "responseSchema": {
+          "governanceDigest": "d919a7b13e7963131d3a609f33bd67ed5868203bf9fc48d8872ce4ec91d6ffab",
+          "governanceVersion": "response-contract-governance-1.0.0",
+          "outputSchemaDigest": "65bee47e19f1304f668b21dfddc34174dbdcb111d6d14ebdfd0757957d8c3b58",
+          "outputSchemaId": "urn:patchpilot-intelligence-evals:schema:finding-explanation-output:v1"
+        },
+        "template": {
+          "bytes": 5575,
+          "path": "candidates/discovery/pinned-standalone-chat-template.jinja",
+          "sha256": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+        },
+        "undefinedBehavior": {
+          "conditional": "false",
+          "interpolation": "fail-closed"
+        }
+      }
+    },
+    "protocolVersion": {
+      "const": "patchpilot-rendering-protocol-1.0.0"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "publisherDefaultMode": {
+      "const": "/think"
+    },
+    "publisherIntentClaimed": {
+      "const": false
+    },
+    "publisherPrecedence": {
+      "const": "not-established"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "quarantineRootCreated": {
+      "const": false
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "reasoningModeFixed": {
+      "const": true
+    },
+    "rendererModule": {
+      "const": "patchpilot_intelligence_evals.bounded_template_renderer"
+    },
+    "rendererSourceDigest": {
+      "const": "a4c9d4eabab4a06558d512b5f2959be80f2c06e2f98f8a360b562f8787e90237"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retrievalDate": {
+      "const": "2026-12-04"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12c"
+    },
+    "standaloneTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "systemOverrideFixtureId": {
+      "const": "system-override"
+    },
+    "systemOverrideOrdinaryUse": {
+      "const": "prohibited"
+    },
+    "timezone": {
+      "const": "UTC"
+    },
+    "tokenLevelEquivalenceClaimed": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "track12bProtocolIdentitySealed": {
+      "const": false
+    },
+    "verifiedRootCreated": {
+      "const": false
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "acquisitionStatus",
+    "adoptedAsPublisherProtocol",
+    "applicability",
+    "approvedFormat",
+    "artifactFormat",
+    "authorizedReasoningMode",
+    "authorizedUseCase",
+    "bosClassification",
+    "bosInjected",
+    "bosTokenId",
+    "cacheRootCreated",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "canonicalTemplateBytes",
+    "canonicalTemplatePath",
+    "canonicalTemplateSelected",
+    "canonicalTemplateSha256",
+    "cleanupAuthorizationStatus",
+    "clockPolicyAdopted",
+    "clockPolicyVersion",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "embeddedTemplateSha256",
+    "empiricalScreenPassed",
+    "eosToken",
+    "eosTokenId",
+    "executionAuthorized",
+    "executionStatus",
+    "expectedClockOutput",
+    "externalDataPath",
+    "fixedInstant",
+    "fixtureCount",
+    "fixtureRole",
+    "fixtureSetDigest",
+    "furtherExecutionAuthorized",
+    "generalPaddingAuthority",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "historicalRecordsChanged",
+    "hostClockPermitted",
+    "hostFallbackPermitted",
+    "hostLocalePermitted",
+    "hostTimezonePermitted",
+    "identityDigest",
+    "installationAuthorized",
+    "locale",
+    "locallyObservedArtifactDigests",
+    "modelSessionCreated",
+    "normalizationPerformed",
+    "operatorApproval",
+    "padIdWrittenForBatchSizeOne",
+    "padTokenId",
+    "paddingSide",
+    "payloadBytesSaved",
+    "payloadTransferAuthorized",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "policyAuthority",
+    "precedenceRule",
+    "precision",
+    "productPromptAuthorized",
+    "productionReady",
+    "protocolDigest",
+    "protocolIdentitySealed",
+    "protocolInputs",
+    "protocolVersion",
+    "publisher",
+    "publisherDefaultMode",
+    "publisherIntentClaimed",
+    "publisherPrecedence",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantineRootCreated",
+    "realModelExecuted",
+    "reasoningModeFixed",
+    "rendererModule",
+    "rendererSourceDigest",
+    "repository",
+    "repositoryCloned",
+    "resultRootCreated",
+    "resultRootState",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "standaloneTemplateSha256",
+    "systemOverrideFixtureId",
+    "systemOverrideOrdinaryUse",
+    "timezone",
+    "tokenLevelEquivalenceClaimed",
+    "tokenizerPayloadDownloaded",
+    "track12bProtocolIdentitySealed",
+    "verifiedRootCreated",
+    "weightedScore"
+  ]
+}

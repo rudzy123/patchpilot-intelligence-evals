@@ -390,6 +390,17 @@ jobs:
           uv run patchpilot-evals template-readiness-decision-validation
           uv run patchpilot-evals track12b-implementation-review-validation
 
+      - name: Validate the Track 12C rendering protocol
+        run: |
+          uv run patchpilot-evals rendering-protocol-override-validation
+          uv run patchpilot-evals fixed-render-clock-validation
+          uv run patchpilot-evals reasoning-mode-policy-validation
+          uv run patchpilot-evals bounded-renderer-contract-validation
+          uv run patchpilot-evals batch-one-padding-policy-validation
+          uv run patchpilot-evals patchpilot-protocol-rendering-identity-validation
+          uv run patchpilot-evals rendering-protocol-readiness-validation
+          uv run patchpilot-evals track12c-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

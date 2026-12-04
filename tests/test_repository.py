@@ -209,6 +209,13 @@ _DOCUMENTS = (
     "docs/operations/future-template-bound-acquisition-prerequisites.md",
     "docs/provenance/track12b-template-authority-resolution.md",
     "docs/provenance/track12b-implementation-review.md",
+    "docs/architecture/patchpilot-rendering-protocol.md",
+    "docs/architecture/fixed-render-clock.md",
+    "docs/architecture/smollm3-reasoning-and-padding-boundary.md",
+    "docs/governance/candidate-rendering-protocol-overrides.md",
+    "docs/operations/future-rendering-protocol-acquisition-prerequisites.md",
+    "docs/provenance/track12c-rendering-protocol-review.md",
+    "docs/provenance/track12c-implementation-review.md",
 )
 
 
@@ -460,6 +467,14 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals protocol-rendering-identity-validation",
         "uv run patchpilot-evals template-readiness-decision-validation",
         "uv run patchpilot-evals track12b-implementation-review-validation",
+        "uv run patchpilot-evals rendering-protocol-override-validation",
+        "uv run patchpilot-evals fixed-render-clock-validation",
+        "uv run patchpilot-evals reasoning-mode-policy-validation",
+        "uv run patchpilot-evals bounded-renderer-contract-validation",
+        "uv run patchpilot-evals batch-one-padding-policy-validation",
+        "uv run patchpilot-evals patchpilot-protocol-rendering-identity-validation",
+        "uv run patchpilot-evals rendering-protocol-readiness-validation",
+        "uv run patchpilot-evals track12c-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -519,6 +534,14 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals protocol-rendering-identity-validation",
         "uv run patchpilot-evals template-readiness-decision-validation",
         "uv run patchpilot-evals track12b-implementation-review-validation",
+        "uv run patchpilot-evals rendering-protocol-override-validation",
+        "uv run patchpilot-evals fixed-render-clock-validation",
+        "uv run patchpilot-evals reasoning-mode-policy-validation",
+        "uv run patchpilot-evals bounded-renderer-contract-validation",
+        "uv run patchpilot-evals batch-one-padding-policy-validation",
+        "uv run patchpilot-evals patchpilot-protocol-rendering-identity-validation",
+        "uv run patchpilot-evals rendering-protocol-readiness-validation",
+        "uv run patchpilot-evals track12c-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -741,6 +764,14 @@ def test_help_lists_commands() -> None:
     assert "pinned-template-evidence-validation" in text
     assert "template-readiness-decision-validation" in text
     assert "track12b-implementation-review-validation" in text
+    assert "rendering-protocol-override-validation" in text
+    assert "fixed-render-clock-validation" in text
+    assert "reasoning-mode-policy-validation" in text
+    assert "bounded-renderer-contract-validation" in text
+    assert "batch-one-padding-policy-validation" in text
+    assert "patchpilot-protocol-rendering-identity-validation" in text
+    assert "rendering-protocol-readiness-validation" in text
+    assert "track12c-implementation-review-validation" in text
     assert "workflow-policy-validation" in text
     assert "dependency-architecture-policy-validation" in text
 
