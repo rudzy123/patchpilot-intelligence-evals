@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:dual-template-render-result:v1",
+  "title": "Dual template render results",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "cacheRootCreated": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "clockPolicyAdopted": {
+      "const": false
+    },
+    "comparisonRule": {
+      "const": "exact-output-bytes"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "embeddedTemplateSha256": {
+      "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "identityDigest": {
+      "const": "4865aa078da3d76d88a97131b93834f885b401447a20c89a93bacd81bbfcdc5f"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "normalizationPerformed": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "quarantineRootCreated": {
+      "const": false
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "rendererIsolated": {
+      "const": true
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "resultCount": {
+      "const": 12
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "results": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "differenceCategory": {
+            "const": "byte-identical"
+          },
+          "embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "branches": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "clockFormats": {
+                "items": {
+                  "const": "%d %B %Y"
+                },
+                "type": "array"
+              },
+              "clockInvoked": {
+                "type": "boolean"
+              },
+              "controlTokens": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "dateString": {
+                "anyOf": [
+                  {
+                    "const": "01 January 2026"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "failureCode": {
+                "type": "null"
+              },
+              "filters": {
+                "items": {
+                  "const": "tojson"
+                },
+                "type": "array"
+              },
+              "functions": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "metadataPresent": {
+                "type": "boolean"
+              },
+              "methods": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "outputBytes": {
+                "type": "integer"
+              },
+              "outputSha256": {
+                "type": "string"
+              },
+              "reasoningModeLine": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "status": {
+                "const": "rendered"
+              },
+              "toolsHeaderPresent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "branches",
+              "clockFormats",
+              "clockInvoked",
+              "controlTokens",
+              "dateString",
+              "failureCode",
+              "filters",
+              "functions",
+              "metadataPresent",
+              "methods",
+              "outputBytes",
+              "outputSha256",
+              "reasoningModeLine",
+              "status",
+              "toolsHeaderPresent"
+            ],
+            "type": "object"
+          },
+          "firstDifferingOffset": {
+            "type": "null"
+          },
+          "fixtureId": {
+            "type": "string"
+          },
+          "fixtureSha256": {
+            "type": "string"
+          },
+          "outputsByteIdentical": {
+            "const": true
+          },
+          "renderedTwiceIdentical": {
+            "const": true
+          },
+          "standalone": {
+            "additionalProperties": false,
+            "properties": {
+              "branches": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "clockFormats": {
+                "items": {
+                  "const": "%d %B %Y"
+                },
+                "type": "array"
+              },
+              "clockInvoked": {
+                "type": "boolean"
+              },
+              "controlTokens": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "dateString": {
+                "anyOf": [
+                  {
+                    "const": "01 January 2026"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "failureCode": {
+                "type": "null"
+              },
+              "filters": {
+                "items": {
+                  "const": "tojson"
+                },
+                "type": "array"
+              },
+              "functions": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "metadataPresent": {
+                "type": "boolean"
+              },
+              "methods": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "outputBytes": {
+                "type": "integer"
+              },
+              "outputSha256": {
+                "type": "string"
+              },
+              "reasoningModeLine": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "status": {
+                "const": "rendered"
+              },
+              "toolsHeaderPresent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "branches",
+              "clockFormats",
+              "clockInvoked",
+              "controlTokens",
+              "dateString",
+              "failureCode",
+              "filters",
+              "functions",
+              "metadataPresent",
+              "methods",
+              "outputBytes",
+              "outputSha256",
+              "reasoningModeLine",
+              "status",
+              "toolsHeaderPresent"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "differenceCategory",
+          "embedded",
+          "firstDifferingOffset",
+          "fixtureId",
+          "fixtureSha256",
+          "outputsByteIdentical",
+          "renderedTwiceIdentical",
+          "standalone"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "retrievalDate": {
+      "const": "2026-12-04"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12b"
+    },
+    "standaloneTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "tokenLevelEquivalenceClaimed": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "verifiedRootCreated": {
+      "const": false
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "whitespaceNormalizationUsed": {
+      "const": false
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "acquisitionStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedUseCase",
+    "cacheRootCreated",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "clockPolicyAdopted",
+    "comparisonRule",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "embeddedTemplateSha256",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "identityDigest",
+    "installationAuthorized",
+    "locallyObservedArtifactDigests",
+    "modelSessionCreated",
+    "normalizationPerformed",
+    "operatorApproval",
+    "payloadBytesSaved",
+    "payloadTransferAuthorized",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantineRootCreated",
+    "realModelExecuted",
+    "rendererIsolated",
+    "repository",
+    "repositoryCloned",
+    "resultCount",
+    "resultRootCreated",
+    "resultRootState",
+    "results",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "standaloneTemplateSha256",
+    "tokenLevelEquivalenceClaimed",
+    "tokenizerPayloadDownloaded",
+    "verifiedRootCreated",
+    "weightedScore",
+    "whitespaceNormalizationUsed"
+  ],
+  "type": "object"
+}

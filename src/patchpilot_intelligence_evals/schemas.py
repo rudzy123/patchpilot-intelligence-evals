@@ -264,6 +264,21 @@ TRACK11_SCHEMA_NAMES: tuple[str, ...] = (
     "track11-implementation-review",
 )
 
+# Track 12B template-authority documents. Validators do not call Run.
+TRACK12B_SCHEMA_NAMES: tuple[str, ...] = (
+    "pinned-template-evidence",
+    "template-byte-difference",
+    "template-authority-decision",
+    "deterministic-clock-policy",
+    "template-rendering-fixture",
+    "dual-template-render-result",
+    "jinja-subset-review",
+    "special-token-authority",
+    "protocol-rendering-identity",
+    "template-readiness-decision",
+    "track12b-implementation-review",
+)
+
 # Track 12A acquisition-review documents. Validators do not call Run.
 TRACK12A_SCHEMA_NAMES: tuple[str, ...] = (
     "pinned-artifact-inventory",
@@ -325,6 +340,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK11A_SCHEMA_NAMES
     + TRACK12_SCHEMA_NAMES
     + TRACK12A_SCHEMA_NAMES
+    + TRACK12B_SCHEMA_NAMES
 )
 
 

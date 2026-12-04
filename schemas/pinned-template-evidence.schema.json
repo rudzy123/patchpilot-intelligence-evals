@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:pinned-template-evidence:v1",
+  "title": "Pinned template evidence",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "cacheRootCreated": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "embeddedJsonSha256": {
+      "const": "5b580a9419fcf84ddf0bb9165613df04be39faec6df2a50b98ded2c30d07467f"
+    },
+    "embeddedTemplateBytes": {
+      "const": 5573
+    },
+    "embeddedTemplateSha256": {
+      "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "gatedTermsAccepted": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "graphDownloaded": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "identityDigest": {
+      "const": "ff9148cdb847d118f034cf7865a054262a29c4603704ed03a1ce1673ce9b2437"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "modelPayloadDownloaded": {
+      "const": false
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "normalizationPerformed": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "perFileCeilingBytes": {
+      "const": 1048576
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "quarantineRootCreated": {
+      "const": false
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retrievalDate": {
+      "const": "2026-12-04"
+    },
+    "retrievedFiles": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "type": "integer"
+          },
+          "committed": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bytes",
+          "committed",
+          "path",
+          "sha256",
+          "source"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12b"
+    },
+    "sessionRetrievalBytes": {
+      "const": 78306
+    },
+    "standaloneTemplateBytes": {
+      "const": 5575
+    },
+    "standaloneTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "totalCeilingBytes": {
+      "const": 8388608
+    },
+    "verifiedRootCreated": {
+      "const": false
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "withinMetadataCeilings": {
+      "const": true
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "acquisitionStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedUseCase",
+    "cacheRootCreated",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "embeddedJsonSha256",
+    "embeddedTemplateBytes",
+    "embeddedTemplateSha256",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "furtherExecutionAuthorized",
+    "gatedTermsAccepted",
+    "governanceVersion",
+    "graphDownloaded",
+    "graphLoaded",
+    "graphPath",
+    "identityDigest",
+    "installationAuthorized",
+    "locallyObservedArtifactDigests",
+    "modelPayloadDownloaded",
+    "modelSessionCreated",
+    "normalizationPerformed",
+    "operatorApproval",
+    "payloadBytesSaved",
+    "payloadTransferAuthorized",
+    "perFileCeilingBytes",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantineRootCreated",
+    "realModelExecuted",
+    "repository",
+    "repositoryCloned",
+    "resultRootCreated",
+    "resultRootState",
+    "retrievalDate",
+    "retrievedFiles",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "sessionRetrievalBytes",
+    "standaloneTemplateBytes",
+    "standaloneTemplateSha256",
+    "tokenizerPayloadDownloaded",
+    "totalCeilingBytes",
+    "verifiedRootCreated",
+    "weightedScore",
+    "withinMetadataCeilings"
+  ],
+  "type": "object"
+}

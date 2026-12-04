@@ -528,6 +528,17 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "acquisition-proportionality-validation",
         "acquisition-planning-readiness-validation",
         "track12a-implementation-review-validation",
+        "pinned-template-evidence-validation",
+        "template-byte-difference-validation",
+        "template-authority-decision-validation",
+        "deterministic-clock-policy-validation",
+        "template-rendering-fixture-validation",
+        "dual-template-render-result-validation",
+        "jinja-subset-review-validation",
+        "special-token-authority-validation",
+        "protocol-rendering-identity-validation",
+        "template-readiness-decision-validation",
+        "track12b-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -678,6 +689,15 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12a-implementation-review-validation"
     )
     assert contracts.index("track12a-implementation-review-validation") < contracts.index(
+        "pinned-template-evidence-validation"
+    )
+    assert contracts.index("pinned-template-evidence-validation") < contracts.index(
+        "template-readiness-decision-validation"
+    )
+    assert contracts.index("template-readiness-decision-validation") < contracts.index(
+        "track12b-implementation-review-validation"
+    )
+    assert contracts.index("track12b-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(

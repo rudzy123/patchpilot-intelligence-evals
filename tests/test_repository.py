@@ -35,6 +35,7 @@ _FORBIDDEN = (
     "jax",
     "transformers",
     "huggingface",
+    "jinja2",
     "sentence-transformers",
     "langchain",
     "llama-index",
@@ -197,6 +198,17 @@ _DOCUMENTS = (
     "docs/operations/future-smollm3-acquisition-prerequisites.md",
     "docs/provenance/track12a-acquisition-review.md",
     "docs/provenance/track12a-implementation-review.md",
+    "docs/architecture/pinned-template-authority.md",
+    "docs/architecture/deterministic-template-rendering.md",
+    "docs/architecture/template-clock-policy.md",
+    "docs/architecture/tokenizer-special-token-authority.md",
+    "docs/discovery/track12b-template-comparison.md",
+    "docs/discovery/track12b-rendering-fixtures.md",
+    "docs/discovery/track12b-pad-token-review.md",
+    "docs/discovery/track12b-readiness-decision.md",
+    "docs/operations/future-template-bound-acquisition-prerequisites.md",
+    "docs/provenance/track12b-template-authority-resolution.md",
+    "docs/provenance/track12b-implementation-review.md",
 )
 
 
@@ -437,6 +449,17 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals acquisition-proportionality-validation",
         "uv run patchpilot-evals acquisition-planning-readiness-validation",
         "uv run patchpilot-evals track12a-implementation-review-validation",
+        "uv run patchpilot-evals pinned-template-evidence-validation",
+        "uv run patchpilot-evals template-byte-difference-validation",
+        "uv run patchpilot-evals template-authority-decision-validation",
+        "uv run patchpilot-evals deterministic-clock-policy-validation",
+        "uv run patchpilot-evals template-rendering-fixture-validation",
+        "uv run patchpilot-evals dual-template-render-result-validation",
+        "uv run patchpilot-evals jinja-subset-review-validation",
+        "uv run patchpilot-evals special-token-authority-validation",
+        "uv run patchpilot-evals protocol-rendering-identity-validation",
+        "uv run patchpilot-evals template-readiness-decision-validation",
+        "uv run patchpilot-evals track12b-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -485,6 +508,17 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals acquisition-proportionality-validation",
         "uv run patchpilot-evals acquisition-planning-readiness-validation",
         "uv run patchpilot-evals track12a-implementation-review-validation",
+        "uv run patchpilot-evals pinned-template-evidence-validation",
+        "uv run patchpilot-evals template-byte-difference-validation",
+        "uv run patchpilot-evals template-authority-decision-validation",
+        "uv run patchpilot-evals deterministic-clock-policy-validation",
+        "uv run patchpilot-evals template-rendering-fixture-validation",
+        "uv run patchpilot-evals dual-template-render-result-validation",
+        "uv run patchpilot-evals jinja-subset-review-validation",
+        "uv run patchpilot-evals special-token-authority-validation",
+        "uv run patchpilot-evals protocol-rendering-identity-validation",
+        "uv run patchpilot-evals template-readiness-decision-validation",
+        "uv run patchpilot-evals track12b-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -704,6 +738,9 @@ def test_help_lists_commands() -> None:
     assert "acquire-candidate" in text
     assert "hardened-offline-load-proof" in text
     assert "acquisition-closeout" in text
+    assert "pinned-template-evidence-validation" in text
+    assert "template-readiness-decision-validation" in text
+    assert "track12b-implementation-review-validation" in text
     assert "workflow-policy-validation" in text
     assert "dependency-architecture-policy-validation" in text
 

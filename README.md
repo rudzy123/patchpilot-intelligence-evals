@@ -188,6 +188,17 @@ uv run patchpilot-evals acquisition-resource-budget-validation
 uv run patchpilot-evals acquisition-proportionality-validation
 uv run patchpilot-evals acquisition-planning-readiness-validation
 uv run patchpilot-evals track12a-implementation-review-validation
+uv run patchpilot-evals pinned-template-evidence-validation
+uv run patchpilot-evals template-byte-difference-validation
+uv run patchpilot-evals template-authority-decision-validation
+uv run patchpilot-evals deterministic-clock-policy-validation
+uv run patchpilot-evals template-rendering-fixture-validation
+uv run patchpilot-evals dual-template-render-result-validation
+uv run patchpilot-evals jinja-subset-review-validation
+uv run patchpilot-evals special-token-authority-validation
+uv run patchpilot-evals protocol-rendering-identity-validation
+uv run patchpilot-evals template-readiness-decision-validation
+uv run patchpilot-evals track12b-implementation-review-validation
 uv run patchpilot-evals workflow-policy-validation
 uv run patchpilot-evals dependency-architecture-policy-validation
 ```
@@ -301,6 +312,10 @@ On 2026-12-03 the Principal Systems Architect approved the Track 12 discovery re
 Track 12A reviews that pinned q4 identity and withholds acquisition planning. The disposition is `further-official-evidence-required` because the embedded and standalone templates differ by two bytes and the default template path calls `strftime_now`. License outcome stays `compatible`. Runtime class stays `plausible-requires-load-proof` for ONNX Runtime v1.31.1 with the CPU provider, and `pinnedRuntimeVersionVerified` stays false. `acquisitionAuthorized` stays false. `empiricalScreenPassed` stays false. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. No plan digest, operator approval, quarantine root, or result root is issued. The review is [docs/provenance/track12a-acquisition-review.md](docs/provenance/track12a-acquisition-review.md).
 
 On 2026-12-04 the Principal Systems Architect approved that fail-closed analysis. The verdict is `FURTHER OFFICIAL EVIDENCE REQUIRED`. The deciding gate stays `template-conflict-and-unsupported-render`. The two-byte template difference is a protocol-identity conflict, and deterministic rendering remains unresolved while `strftime_now` is reachable. The approval does not authorize an acquisition plan, a plan digest, an operator approval, a cache, a quarantine root, a verified root, or a result root. `acquisitionAuthorized` stays false. `empiricalScreenPassed` stays false. `pinnedRuntimeVersionVerified` stays false. `weightedScore` stays null. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. The acceptance record is [docs/provenance/track12a-implementation-review.md](docs/provenance/track12a-implementation-review.md).
+
+Track 12B compares the pinned template bytes and evaluates a bounded renderer. The disposition is `protocol-override-review-required`. The two-byte difference at offset 1229 is identity-significant, and the twelve synthetic fixtures render byte-identical output. Publisher precedence stays `not-established`. The frozen clock stays unadopted. Reasoning mode stays `not-fixed`. Pad classification stays `unresolved`. Repository Contracts validates the ten Track 12B records and does not call Run. There is no execute command. Track 12A readiness stays `further-official-evidence-required`. `acquisitionAuthorized` stays false. `payloadTransferAuthorized` stays false. `empiricalScreenPassed` stays false. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. The session note is [docs/provenance/track12b-template-authority-resolution.md](docs/provenance/track12b-template-authority-resolution.md).
+
+On 2026-12-04 the Principal Systems Architect approved that analysis. The verdict is `PROTOCOL OVERRIDE REVIEW REQUIRED`. `canonicalTemplateSelected` stays false. `protocolIdentitySealed` stays false. `overrideRequired` stays true. `reasoningModeFixed` stays false. `acquisitionPlanningAuthorized` stays false. The approval does not authorize an acquisition plan, a plan digest, an operator approval, a cache, a quarantine root, a verified root, or a result root. `acquisitionAuthorized` stays false. `payloadTransferAuthorized` stays false. `empiricalScreenPassed` stays false. `weightedScore` stays null. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. The acceptance record is [docs/provenance/track12b-implementation-review.md](docs/provenance/track12b-implementation-review.md).
 
 - [docs/architecture/candidate-landscape-refresh.md](docs/architecture/candidate-landscape-refresh.md)
 - [docs/architecture/candidate-pre-screen.md](docs/architecture/candidate-pre-screen.md)

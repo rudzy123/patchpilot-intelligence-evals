@@ -1,0 +1,947 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12b-implementation-review:v1",
+  "title": "Track 12B implementation review",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "acquisitionPlanningAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "analysisRecordsChanged": {
+      "const": false
+    },
+    "analysisReviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "authorityDigest": {
+      "const": "78ec58590b7e5a0b3b4b508f351f9d5eaaa3178f7c7e05a64f2d8e602ddbc06c"
+    },
+    "authorizedReasoningMode": {
+      "const": "not-fixed"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records the Track 12B template-authority analysis. It does not authorize acquisition planning, an acquisition plan, a plan digest, an operator approval, payload transfer, a cache, a quarantine root, a verified root, a result root, runtime installation, conversion, quantization, empirical screening, execution, calibration, comparison, selection, or production use."
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "byteDifference": {
+      "additionalProperties": false,
+      "properties": {
+        "byteValues": {
+          "items": {
+            "const": 32
+          },
+          "type": "array"
+        },
+        "classification": {
+          "const": "identity-significant-not-rendering-significant"
+        },
+        "column": {
+          "const": 1
+        },
+        "line": {
+          "const": 35
+        },
+        "normalized": {
+          "const": false
+        },
+        "offset": {
+          "const": 1229
+        },
+        "operation": {
+          "const": "insert-into-standalone"
+        },
+        "renderedBytesAffected": {
+          "const": false
+        },
+        "semanticDifferenceDeclared": {
+          "const": false
+        }
+      },
+      "required": [
+        "byteValues",
+        "classification",
+        "column",
+        "line",
+        "normalized",
+        "offset",
+        "operation",
+        "renderedBytesAffected",
+        "semanticDifferenceDeclared"
+      ],
+      "type": "object"
+    },
+    "byteDifferenceDigest": {
+      "const": "071f274db0c8a4191fbc793212cada84416af99073748a967dc346c1ea94026a"
+    },
+    "cacheRootCreated": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "canonicalTemplateSelected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "clock": {
+      "additionalProperties": false,
+      "properties": {
+        "absentFunctionResult": {
+          "const": "clock-denied"
+        },
+        "approvedFormat": {
+          "const": "%d %B %Y"
+        },
+        "call": {
+          "const": "strftime_now(\"%d %B %Y\")"
+        },
+        "hostClockUsed": {
+          "const": false
+        },
+        "hostLocaleUsed": {
+          "const": false
+        },
+        "hostTimezoneUsed": {
+          "const": false
+        },
+        "pathsReachingCall": {
+          "const": 11
+        },
+        "systemOverrideReachesCall": {
+          "const": false
+        }
+      },
+      "required": [
+        "absentFunctionResult",
+        "approvedFormat",
+        "call",
+        "hostClockUsed",
+        "hostLocaleUsed",
+        "hostTimezoneUsed",
+        "pathsReachingCall",
+        "systemOverrideReachesCall"
+      ],
+      "type": "object"
+    },
+    "clockDigest": {
+      "const": "d72c2cb650127ce28610c1f58ce5c2d31c72998811a4914e08fc210442819392"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "embeddedTemplateSha256": {
+      "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "evidenceDigest": {
+      "const": "ff9148cdb847d118f034cf7865a054262a29c4603704ed03a1ce1673ce9b2437"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "fixtureDigest": {
+      "const": "d2694edbd9f10ad2f65a16225539547f05dc9f6ee2d8fb5facf4de8063868981"
+    },
+    "fixtureResults": {
+      "additionalProperties": false,
+      "properties": {
+        "allRepeatedRendersDeterministic": {
+          "const": true
+        },
+        "bothTemplatesRendered": {
+          "const": true
+        },
+        "fixtureCount": {
+          "const": 12
+        },
+        "fixtures": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "differenceCategory": {
+                "const": "byte-identical"
+              },
+              "firstDifferingOffset": {
+                "type": "null"
+              },
+              "fixtureId": {
+                "type": "string"
+              },
+              "outputBytes": {
+                "type": "integer"
+              },
+              "outputSha256": {
+                "type": "string"
+              },
+              "outputsByteIdentical": {
+                "const": true
+              },
+              "renderedTwiceIdentical": {
+                "const": true
+              },
+              "standaloneOutputSha256": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "differenceCategory",
+              "firstDifferingOffset",
+              "fixtureId",
+              "outputBytes",
+              "outputSha256",
+              "outputsByteIdentical",
+              "renderedTwiceIdentical",
+              "standaloneOutputSha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "hiddenNormalization": {
+          "const": false
+        },
+        "outputsByteIdentical": {
+          "const": true
+        },
+        "repetitionsPerTemplate": {
+          "const": 2
+        },
+        "tokenLevelEquivalenceClaimed": {
+          "const": false
+        }
+      },
+      "required": [
+        "allRepeatedRendersDeterministic",
+        "bothTemplatesRendered",
+        "fixtureCount",
+        "fixtures",
+        "hiddenNormalization",
+        "outputsByteIdentical",
+        "repetitionsPerTemplate",
+        "tokenLevelEquivalenceClaimed"
+      ],
+      "type": "object"
+    },
+    "frozenClock": {
+      "additionalProperties": false,
+      "properties": {
+        "adopted": {
+          "const": false
+        },
+        "approvedFormat": {
+          "const": "%d %B %Y"
+        },
+        "deterministicRenderingDemonstrated": {
+          "const": true
+        },
+        "fixedInstant": {
+          "const": "2026-01-01T00:00:00Z"
+        },
+        "locale": {
+          "const": "C"
+        },
+        "output": {
+          "const": "01 January 2026"
+        },
+        "protocolOverrideRequired": {
+          "const": true
+        },
+        "publisherSemanticsPreserved": {
+          "const": "not-established"
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "unapprovedFormatsRejected": {
+          "const": true
+        }
+      },
+      "required": [
+        "adopted",
+        "approvedFormat",
+        "deterministicRenderingDemonstrated",
+        "fixedInstant",
+        "locale",
+        "output",
+        "protocolOverrideRequired",
+        "publisherSemanticsPreserved",
+        "timezone",
+        "unapprovedFormatsRejected"
+      ],
+      "type": "object"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "historicalArtifactsChanged": {
+      "const": false
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "jinjaBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "boundedInterpreterUsed": {
+          "const": true
+        },
+        "environmentAccess": {
+          "const": false
+        },
+        "equivalenceClaim": {
+          "const": "diagnostic-renderer-boundary"
+        },
+        "failClosedOnUnsupported": {
+          "const": true
+        },
+        "filesystemAccess": {
+          "const": false
+        },
+        "futureOverrideBindsRenderer": {
+          "const": true
+        },
+        "hostClockFallback": {
+          "const": false
+        },
+        "importOrReflectionAccess": {
+          "const": false
+        },
+        "interpolationOfUndefinedValues": {
+          "const": "prohibited"
+        },
+        "jinja2Dependency": {
+          "const": false
+        },
+        "networkAccess": {
+          "const": false
+        },
+        "subprocessAccess": {
+          "const": false
+        },
+        "undefinedNamesInConditionals": {
+          "const": "falsy"
+        }
+      },
+      "required": [
+        "boundedInterpreterUsed",
+        "environmentAccess",
+        "equivalenceClaim",
+        "failClosedOnUnsupported",
+        "filesystemAccess",
+        "futureOverrideBindsRenderer",
+        "hostClockFallback",
+        "importOrReflectionAccess",
+        "interpolationOfUndefinedValues",
+        "jinja2Dependency",
+        "networkAccess",
+        "subprocessAccess",
+        "undefinedNamesInConditionals"
+      ],
+      "type": "object"
+    },
+    "jinjaDigest": {
+      "const": "dedff2b54eadd9bf36e1bfaf448d45377ef61434acf766a8a527f42cd4e02f16"
+    },
+    "lineEndings": {
+      "additionalProperties": false,
+      "properties": {
+        "bom": {
+          "const": "absent"
+        },
+        "carriageReturnCount": {
+          "const": 0
+        },
+        "crlfCount": {
+          "const": 0
+        },
+        "finalNewline": {
+          "const": "absent"
+        },
+        "lineFeedCount": {
+          "const": 91
+        },
+        "nfcMakesEqual": {
+          "const": false
+        },
+        "standaloneLineFeedCount": {
+          "const": 91
+        },
+        "unicodeNormalization": {
+          "const": "NFC"
+        }
+      },
+      "required": [
+        "bom",
+        "carriageReturnCount",
+        "crlfCount",
+        "finalNewline",
+        "lineFeedCount",
+        "nfcMakesEqual",
+        "standaloneLineFeedCount",
+        "unicodeNormalization"
+      ],
+      "type": "object"
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "mutableDrift": {
+      "additionalProperties": false,
+      "properties": {
+        "currentMainMatchesPin": {
+          "const": true
+        },
+        "laterResponseTemplateImportsIntoPinnedProtocol": {
+          "const": false
+        },
+        "mutableMainAuthoritative": {
+          "const": false
+        },
+        "responseTemplateAtPin": {
+          "const": true
+        },
+        "responseTemplateEstablishesSchema": {
+          "const": false
+        }
+      },
+      "required": [
+        "currentMainMatchesPin",
+        "laterResponseTemplateImportsIntoPinnedProtocol",
+        "mutableMainAuthoritative",
+        "responseTemplateAtPin",
+        "responseTemplateEstablishesSchema"
+      ],
+      "type": "object"
+    },
+    "normalizationPerformed": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "overrideRequired": {
+      "const": true
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "precedence": {
+      "additionalProperties": false,
+      "properties": {
+        "exportTransformersVersion": {
+          "const": "4.54.0.dev0"
+        },
+        "libraryOnProposedRuntimePath": {
+          "const": false
+        },
+        "libraryPrecedenceAdopted": {
+          "const": false
+        },
+        "libraryPrecedenceObserved": {
+          "const": true
+        },
+        "mutableMainAuthoritative": {
+          "const": false
+        },
+        "publisherPrecedence": {
+          "const": "not-established"
+        },
+        "readmeSelectsRepresentation": {
+          "const": false
+        },
+        "runtimePrecedence": {
+          "const": "standalone-overrides-embedded"
+        },
+        "runtimeVersionConfirmed": {
+          "const": "4.53.3"
+        },
+        "runtimeVersionIntroduced": {
+          "const": "4.47.0"
+        }
+      },
+      "required": [
+        "exportTransformersVersion",
+        "libraryOnProposedRuntimePath",
+        "libraryPrecedenceAdopted",
+        "libraryPrecedenceObserved",
+        "mutableMainAuthoritative",
+        "publisherPrecedence",
+        "readmeSelectsRepresentation",
+        "runtimePrecedence",
+        "runtimeVersionConfirmed",
+        "runtimeVersionIntroduced"
+      ],
+      "type": "object"
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "2a56845003877b0c6b061c2a47ff920386c70104e6333bc10b19c42292ef320f"
+    },
+    "protocolIdentitySealed": {
+      "const": false
+    },
+    "protocolOverrideBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionPlanningAuthorized": {
+          "const": false
+        },
+        "laterOverrideClass": {
+          "const": "patchpilot-controlled-protocol-identity"
+        },
+        "prerequisites": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "prerequisiteId": {
+                "type": "string"
+              },
+              "satisfied": {
+                "const": false
+              },
+              "statement": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "prerequisiteId",
+              "satisfied",
+              "statement"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "publisherTemplateAuthorityClaimed": {
+          "const": false
+        }
+      },
+      "required": [
+        "acquisitionPlanningAuthorized",
+        "laterOverrideClass",
+        "prerequisites",
+        "publisherTemplateAuthorityClaimed"
+      ],
+      "type": "object"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "quarantineRootCreated": {
+      "const": false
+    },
+    "readinessDigest": {
+      "const": "c8d5fa30532afa646bab5545ae9041d27d539315ba17295161eea70828c65c0d"
+    },
+    "readinessDisposition": {
+      "const": "protocol-override-review-required"
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "reasoningMode": {
+      "additionalProperties": false,
+      "properties": {
+        "authorizedReasoningMode": {
+          "const": "not-fixed"
+        },
+        "likelyProductSafePreference": {
+          "const": "/no_think"
+        },
+        "likelyProductSafePreferenceStatus": {
+          "const": "pending-separate-protocol-override-decision"
+        },
+        "noThinkSupported": {
+          "const": true
+        },
+        "publisherDefaultWhenEnableThinkingOmitted": {
+          "const": "/think"
+        },
+        "readmeSampleMandatory": {
+          "const": false
+        },
+        "readmeSampleMode": {
+          "const": "/no_think"
+        },
+        "reasoningModeFixed": {
+          "const": false
+        },
+        "systemOverrideSelected": {
+          "const": false
+        }
+      },
+      "required": [
+        "authorizedReasoningMode",
+        "likelyProductSafePreference",
+        "likelyProductSafePreferenceStatus",
+        "noThinkSupported",
+        "publisherDefaultWhenEnableThinkingOmitted",
+        "readmeSampleMandatory",
+        "readmeSampleMode",
+        "reasoningModeFixed",
+        "systemOverrideSelected"
+      ],
+      "type": "object"
+    },
+    "reasoningModeFixed": {
+      "const": false
+    },
+    "renderDigest": {
+      "const": "4865aa078da3d76d88a97131b93834f885b401447a20c89a93bacd81bbfcdc5f"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retrievalDate": {
+      "const": "2026-12-04"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-04"
+    },
+    "reviewDigest": {
+      "const": "2e14162df4acdb2137b803b1c3c33a8650a25220ad2bd03ab52dd0a6bbb9e824"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12b"
+    },
+    "specialTokens": {
+      "additionalProperties": false,
+      "properties": {
+        "batchSizeOneRequiresWritingPadId": {
+          "const": false
+        },
+        "bosAddedToken": {
+          "const": "<|begin_of_text|>"
+        },
+        "bosClassification": {
+          "const": "unresolved"
+        },
+        "bosPrependBehavior": {
+          "const": "unresolved"
+        },
+        "bosTokenId": {
+          "const": 128000
+        },
+        "eosClassification": {
+          "const": "sources-agree"
+        },
+        "eosToken": {
+          "const": "<|im_end|>"
+        },
+        "eosTokenId": {
+          "const": 128012
+        },
+        "padAddedToken": {
+          "const": "<|finetune_right_pad_id|>"
+        },
+        "padClassification": {
+          "const": "unresolved"
+        },
+        "padOverrideRequired": {
+          "const": false
+        },
+        "padTokenId": {
+          "const": 128004
+        },
+        "paddingSide": {
+          "const": "absent"
+        },
+        "specialTokensMapPadToken": {
+          "const": "<|im_end|>"
+        },
+        "tokenLevelEquivalence": {
+          "const": "not-established"
+        },
+        "tokenizerBosToken": {
+          "type": "null"
+        },
+        "tokenizerJsonDownloaded": {
+          "const": false
+        },
+        "tokenizerPadToken": {
+          "const": "<|im_end|>"
+        }
+      },
+      "required": [
+        "batchSizeOneRequiresWritingPadId",
+        "bosAddedToken",
+        "bosClassification",
+        "bosPrependBehavior",
+        "bosTokenId",
+        "eosClassification",
+        "eosToken",
+        "eosTokenId",
+        "padAddedToken",
+        "padClassification",
+        "padOverrideRequired",
+        "padTokenId",
+        "paddingSide",
+        "specialTokensMapPadToken",
+        "tokenLevelEquivalence",
+        "tokenizerBosToken",
+        "tokenizerJsonDownloaded",
+        "tokenizerPadToken"
+      ],
+      "type": "object"
+    },
+    "standaloneTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "templateIdentities": {
+      "additionalProperties": false,
+      "properties": {
+        "embeddedBytes": {
+          "const": 5573
+        },
+        "embeddedSha256": {
+          "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+        },
+        "standaloneBytes": {
+          "const": 5575
+        },
+        "standaloneSha256": {
+          "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+        }
+      },
+      "required": [
+        "embeddedBytes",
+        "embeddedSha256",
+        "standaloneBytes",
+        "standaloneSha256"
+      ],
+      "type": "object"
+    },
+    "tokenDigest": {
+      "const": "ad0008d9fa4b8e8659eadd3e9ee9188e884268346a6bf55086c1240e19709d82"
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "track12aRecordsChanged": {
+      "const": false
+    },
+    "track12aReviewDigest": {
+      "const": "c40fc6224b4bbffa4d9d51f4bbbdecc8ab24b8a28ac7dbf9d936d3c41b22902d"
+    },
+    "verdict": {
+      "const": "PROTOCOL OVERRIDE REVIEW REQUIRED"
+    },
+    "verifiedRootCreated": {
+      "const": false
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "acquisitionPlanningAuthorized",
+    "acquisitionStatus",
+    "analysisRecordsChanged",
+    "analysisReviewStatus",
+    "applicability",
+    "artifactFormat",
+    "authorityDigest",
+    "authorizedReasoningMode",
+    "authorizedScope",
+    "authorizedUseCase",
+    "byteDifference",
+    "byteDifferenceDigest",
+    "cacheRootCreated",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "canonicalTemplateSelected",
+    "cleanupAuthorizationStatus",
+    "clock",
+    "clockDigest",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "embeddedTemplateSha256",
+    "empiricalScreenPassed",
+    "evidenceDigest",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "fixtureDigest",
+    "fixtureResults",
+    "frozenClock",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "historicalArtifactsChanged",
+    "installationAuthorized",
+    "jinjaBoundary",
+    "jinjaDigest",
+    "lineEndings",
+    "locallyObservedArtifactDigests",
+    "modelSessionCreated",
+    "mutableDrift",
+    "normalizationPerformed",
+    "operatorApproval",
+    "overrideRequired",
+    "payloadBytesSaved",
+    "payloadTransferAuthorized",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precedence",
+    "precision",
+    "productionReady",
+    "protocolDigest",
+    "protocolIdentitySealed",
+    "protocolOverrideBoundary",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantineRootCreated",
+    "readinessDigest",
+    "readinessDisposition",
+    "realModelExecuted",
+    "reasoningMode",
+    "reasoningModeFixed",
+    "renderDigest",
+    "repository",
+    "repositoryCloned",
+    "resultRootCreated",
+    "resultRootState",
+    "retrievalDate",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "specialTokens",
+    "standaloneTemplateSha256",
+    "templateIdentities",
+    "tokenDigest",
+    "tokenizerPayloadDownloaded",
+    "track12aRecordsChanged",
+    "track12aReviewDigest",
+    "verdict",
+    "verifiedRootCreated",
+    "weightedScore"
+  ],
+  "type": "object"
+}

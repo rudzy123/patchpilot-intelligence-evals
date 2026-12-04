@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:protocol-rendering-identity:v1",
+  "title": "Protocol rendering identity",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "authorizedReasoningMode": {
+      "const": "not-fixed"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "cacheRootCreated": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "canonicalTemplateSelected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "clockAdopted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "customGlobalRequired": {
+      "const": true
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "embeddedTemplateSha256": {
+      "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "frozenClockPreservesPublisherSemantics": {
+      "const": false
+    },
+    "frozenClockRequiredForDeterminism": {
+      "const": true
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "identityDigest": {
+      "const": "2a56845003877b0c6b061c2a47ff920386c70104e6333bc10b19c42292ef320f"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "libraryWouldLoad": {
+      "const": "standalone-chat-template.jinja"
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "mutableMainAuthoritative": {
+      "const": false
+    },
+    "mutableMainMatchesPinnedTemplates": {
+      "const": true
+    },
+    "noThinkIsDefault": {
+      "const": false
+    },
+    "noThinkPublisherSupported": {
+      "const": true
+    },
+    "normalizationPerformed": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "overrideRequired": {
+      "const": true
+    },
+    "parentResponseTemplatePresent": {
+      "const": false
+    },
+    "parentRevision": {
+      "const": "af50613703fb6f10ffcb21b27ad48edcb8334232"
+    },
+    "parentTemplatesMatchPin": {
+      "const": true
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "postPinDriftObserved": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolIdentitySealed": {
+      "const": false
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "publisherDefaultMode": {
+      "const": "/think"
+    },
+    "publisherPrecedence": {
+      "const": "not-established"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "quarantineRootCreated": {
+      "const": false
+    },
+    "readmeSampleIsMandatory": {
+      "const": false
+    },
+    "readmeSampleMode": {
+      "const": "/no_think"
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "reasoningModeFixed": {
+      "const": false
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "responseParsingInProtocol": {
+      "const": false
+    },
+    "responseTemplateAtPin": {
+      "const": true
+    },
+    "responseTemplateEstablishesSchema": {
+      "const": false
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retrievalDate": {
+      "const": "2026-12-04"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimePrecedence": {
+      "const": "standalone-overrides-embedded"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12b"
+    },
+    "standaloneTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "systemOverridePublisherSupported": {
+      "const": true
+    },
+    "systemOverrideSelected": {
+      "const": false
+    },
+    "templateByteSelectionAdopted": {
+      "const": false
+    },
+    "thinkPublisherSupported": {
+      "const": true
+    },
+    "tokenLevelEquivalenceClaimed": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "verifiedRootCreated": {
+      "const": false
+    },
+    "weightedScore": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "acquisitionStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedReasoningMode",
+    "authorizedUseCase",
+    "cacheRootCreated",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "canonicalTemplateSelected",
+    "cleanupAuthorizationStatus",
+    "clockAdopted",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "customGlobalRequired",
+    "effectiveRepositoryState",
+    "embeddedTemplateSha256",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "frozenClockPreservesPublisherSemantics",
+    "frozenClockRequiredForDeterminism",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "identityDigest",
+    "installationAuthorized",
+    "libraryWouldLoad",
+    "locallyObservedArtifactDigests",
+    "modelSessionCreated",
+    "mutableMainAuthoritative",
+    "mutableMainMatchesPinnedTemplates",
+    "noThinkIsDefault",
+    "noThinkPublisherSupported",
+    "normalizationPerformed",
+    "operatorApproval",
+    "overrideRequired",
+    "parentResponseTemplatePresent",
+    "parentRevision",
+    "parentTemplatesMatchPin",
+    "payloadBytesSaved",
+    "payloadTransferAuthorized",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "postPinDriftObserved",
+    "precision",
+    "productionReady",
+    "protocolIdentitySealed",
+    "publisher",
+    "publisherDefaultMode",
+    "publisherPrecedence",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantineRootCreated",
+    "readmeSampleIsMandatory",
+    "readmeSampleMode",
+    "realModelExecuted",
+    "reasoningModeFixed",
+    "repository",
+    "repositoryCloned",
+    "responseParsingInProtocol",
+    "responseTemplateAtPin",
+    "responseTemplateEstablishesSchema",
+    "resultRootCreated",
+    "resultRootState",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "runtimePrecedence",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "standaloneTemplateSha256",
+    "systemOverridePublisherSupported",
+    "systemOverrideSelected",
+    "templateByteSelectionAdopted",
+    "thinkPublisherSupported",
+    "tokenLevelEquivalenceClaimed",
+    "tokenizerPayloadDownloaded",
+    "verifiedRootCreated",
+    "weightedScore"
+  ],
+  "type": "object"
+}

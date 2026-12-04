@@ -1,0 +1,9 @@
+# Deterministic template rendering
+
+Track 12B renders the two pinned SmolLM3 templates with a closed interpreter in this repository. The interpreter accepts only the two pinned digests. It implements the constructs those templates reach: explicit whitespace control, `if`, `for`, `set`, output, concatenation, comparisons, membership, boolean `and` and `or`, attribute access, `namespace`, slice, `replace`, `rstrip`, `lstrip`, `tojson`, `is defined`, `is string`, and `strftime_now` for one approved format when a policy object is passed.
+
+`raise_exception` fails closed if a template calls it. The pinned templates do not call it. The `python_tools` loop is present and is not reached by the fixture set. Boolean `not` is not present. Undefined names are falsy and cannot be interpolated. `StrictUndefined` would fail the pinned template when `custom_instructions` is unset, so the interpreter uses falsy undefined.
+
+The interpreter has no filesystem, environment, network, subprocess, import, reflection, host-clock, host-timezone, or host-locale access. Jinja2 is not a project dependency. `uv.lock` is unchanged. Each fixture is rendered twice in fresh calls. Both templates produce the same bytes for every fixture. The comparison rule is exact output bytes. Whitespace is not normalized. Token-level equivalence is not claimed. Control-token lists are a textual scan, including persona text such as `<think>`, and they are not token ids.
+
+The fixture set is [template-rendering-fixtures.json](../../candidates/discovery/template-rendering-fixtures.json). The render record is [dual-template-render-results.json](../../candidates/discovery/dual-template-render-results.json). The construct record is [jinja-subset-review.json](../../candidates/discovery/jinja-subset-review.json). Authority is [pinned-template-authority.md](pinned-template-authority.md).
