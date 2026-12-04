@@ -539,6 +539,14 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "protocol-rendering-identity-validation",
         "template-readiness-decision-validation",
         "track12b-implementation-review-validation",
+        "rendering-protocol-override-validation",
+        "fixed-render-clock-validation",
+        "reasoning-mode-policy-validation",
+        "bounded-renderer-contract-validation",
+        "batch-one-padding-policy-validation",
+        "patchpilot-protocol-rendering-identity-validation",
+        "rendering-protocol-readiness-validation",
+        "track12c-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -698,6 +706,12 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12b-implementation-review-validation"
     )
     assert contracts.index("track12b-implementation-review-validation") < contracts.index(
+        "rendering-protocol-override-validation"
+    )
+    assert contracts.index("rendering-protocol-readiness-validation") < contracts.index(
+        "track12c-implementation-review-validation"
+    )
+    assert contracts.index("track12c-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(

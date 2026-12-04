@@ -279,6 +279,18 @@ TRACK12B_SCHEMA_NAMES: tuple[str, ...] = (
     "track12b-implementation-review",
 )
 
+# Track 12C rendering-protocol documents. Validators do not call Run.
+TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
+    "rendering-protocol-override",
+    "fixed-render-clock",
+    "reasoning-mode-policy",
+    "bounded-renderer-contract",
+    "batch-one-padding-policy",
+    "patchpilot-protocol-rendering-identity",
+    "rendering-protocol-readiness",
+    "track12c-implementation-review",
+)
+
 # Track 12A acquisition-review documents. Validators do not call Run.
 TRACK12A_SCHEMA_NAMES: tuple[str, ...] = (
     "pinned-artifact-inventory",
@@ -341,6 +353,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12_SCHEMA_NAMES
     + TRACK12A_SCHEMA_NAMES
     + TRACK12B_SCHEMA_NAMES
+    + TRACK12C_SCHEMA_NAMES
 )
 
 
