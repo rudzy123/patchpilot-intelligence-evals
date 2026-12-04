@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:tokenizer-template-review:v1",
+  "title": "tokenizer-template-review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedUseCase",
+    "bosToken",
+    "bosTokenId",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "coRevision",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "defaultThinkingMode",
+    "deterministicRendering",
+    "effectiveRepositoryState",
+    "embeddedTemplateBytes",
+    "embeddedTemplateSha256",
+    "empiricalScreenPassed",
+    "eosSourcesAgree",
+    "eosToken",
+    "eosTokenId",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "fastFlag",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "identityDigest",
+    "installationAuthorized",
+    "locallyObservedArtifactDigests",
+    "mainShaEqualsPinned",
+    "materialConflict",
+    "maxPositionEmbeddings",
+    "metadataBytesSaved",
+    "modelMaxLength",
+    "modelSessionCreated",
+    "mutableDriftStatus",
+    "mutableMainAuthoritative",
+    "operatorApproval",
+    "padConfigToken",
+    "padSourcesAgree",
+    "padTokenId",
+    "padTokenizerToken",
+    "payloadBytesSaved",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "publisher",
+    "publisherPythonRequired",
+    "pythonFileCount",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "repository",
+    "repositoryCloned",
+    "responseTemplateEstablishesSchema",
+    "responseTemplatePresent",
+    "resultRootState",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "specialTokenCount",
+    "standaloneTemplateBytes",
+    "standaloneTemplateSha256",
+    "stockJinjaSufficient",
+    "strftimeNowIsStockJinja",
+    "strftimeNowOnDefaultPath",
+    "templateBlocksPlanning",
+    "templateDisagreement",
+    "templatesAgree",
+    "thinkingMarkersPresent",
+    "tokenizerClass",
+    "tokenizerPayloadDownloaded",
+    "toolCallMarkersPresent",
+    "trustRemoteCodeRequired",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12a"
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "metadataBytesSaved": {
+      "const": 119899
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "retrievalDate": {
+      "const": "2026-12-03"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "bosToken": {
+      "type": "null"
+    },
+    "bosTokenId": {
+      "const": 128000
+    },
+    "coRevision": {
+      "const": true
+    },
+    "defaultThinkingMode": {
+      "const": "/think"
+    },
+    "deterministicRendering": {
+      "const": "feasible-only-with-frozen-clock"
+    },
+    "embeddedTemplateBytes": {
+      "const": 5573
+    },
+    "embeddedTemplateSha256": {
+      "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+    },
+    "eosSourcesAgree": {
+      "const": true
+    },
+    "eosToken": {
+      "const": "<|im_end|>"
+    },
+    "eosTokenId": {
+      "const": 128012
+    },
+    "fastFlag": {
+      "const": false
+    },
+    "mainShaEqualsPinned": {
+      "const": true
+    },
+    "materialConflict": {
+      "const": true
+    },
+    "maxPositionEmbeddings": {
+      "const": 65536
+    },
+    "modelMaxLength": {
+      "const": 131072
+    },
+    "mutableDriftStatus": {
+      "const": "none-at-retrieval"
+    },
+    "mutableMainAuthoritative": {
+      "const": false
+    },
+    "padConfigToken": {
+      "const": "<|finetune_right_pad_id|>"
+    },
+    "padSourcesAgree": {
+      "const": false
+    },
+    "padTokenId": {
+      "const": 128004
+    },
+    "padTokenizerToken": {
+      "const": "<|im_end|>"
+    },
+    "publisherPythonRequired": {
+      "const": false
+    },
+    "pythonFileCount": {
+      "const": 0
+    },
+    "responseTemplateEstablishesSchema": {
+      "const": false
+    },
+    "responseTemplatePresent": {
+      "const": true
+    },
+    "specialTokenCount": {
+      "const": 248
+    },
+    "standaloneTemplateBytes": {
+      "const": 5575
+    },
+    "standaloneTemplateSha256": {
+      "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+    },
+    "stockJinjaSufficient": {
+      "const": false
+    },
+    "strftimeNowIsStockJinja": {
+      "const": false
+    },
+    "strftimeNowOnDefaultPath": {
+      "const": true
+    },
+    "templateBlocksPlanning": {
+      "const": true
+    },
+    "templateDisagreement": {
+      "const": "whitespace-two-bytes"
+    },
+    "templatesAgree": {
+      "const": false
+    },
+    "thinkingMarkersPresent": {
+      "const": true
+    },
+    "tokenizerClass": {
+      "const": "PreTrainedTokenizerFast"
+    },
+    "toolCallMarkersPresent": {
+      "const": true
+    },
+    "trustRemoteCodeRequired": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "2310d48e442fa2eb44b5dbdc9668968bc59ec516ab1e6ca287632d62324957a4"
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:pinned-license-review:v1",
+  "title": "pinned-license-review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acceptableUsePolicy",
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedUseCase",
+    "baseModel",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateRejected",
+    "cardLicense",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "componentTermsDiffer",
+    "conflictStatus",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "exportCommitAuthor",
+    "externalDataPath",
+    "furtherExecutionAuthorized",
+    "gated",
+    "governanceVersion",
+    "graphLoaded",
+    "graphPath",
+    "identityDigest",
+    "installationAuthorized",
+    "libraryName",
+    "licenseFilePresent",
+    "licenseName",
+    "licenseOutcome",
+    "licenseUrl",
+    "locallyObservedArtifactDigests",
+    "maintenanceClassification",
+    "metadataBytesSaved",
+    "modelSessionCreated",
+    "noticeFilePresent",
+    "noticePreservationRequired",
+    "operatorApproval",
+    "payloadBytesSaved",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "privateRepository",
+    "productionReady",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quantizationAdditionalTerms",
+    "readmeLicense",
+    "readmeUrl",
+    "realModelExecuted",
+    "repository",
+    "repositoryCloned",
+    "repositoryOwner",
+    "resultRootState",
+    "retrievalDate",
+    "revision",
+    "runInvoked",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "tipCommitAuthors",
+    "tokenizerPayloadDownloaded",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12a"
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "metadataBytesSaved": {
+      "const": 119899
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "retrievalDate": {
+      "const": "2026-12-03"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "acceptableUsePolicy": {
+      "const": "not-stated"
+    },
+    "baseModel": {
+      "const": "HuggingFaceTB/SmolLM3-3B"
+    },
+    "cardLicense": {
+      "const": "apache-2.0"
+    },
+    "componentTermsDiffer": {
+      "const": false
+    },
+    "conflictStatus": {
+      "const": "none"
+    },
+    "exportCommitAuthor": {
+      "const": "Xenova"
+    },
+    "gated": {
+      "const": false
+    },
+    "libraryName": {
+      "const": "transformers.js"
+    },
+    "licenseFilePresent": {
+      "const": false
+    },
+    "licenseName": {
+      "const": "Apache-2.0"
+    },
+    "licenseOutcome": {
+      "const": "compatible"
+    },
+    "licenseUrl": {
+      "const": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "maintenanceClassification": {
+      "const": "publisher-maintained"
+    },
+    "noticeFilePresent": {
+      "const": false
+    },
+    "noticePreservationRequired": {
+      "const": true
+    },
+    "privateRepository": {
+      "const": false
+    },
+    "quantizationAdditionalTerms": {
+      "const": "not-stated"
+    },
+    "readmeLicense": {
+      "const": "apache-2.0"
+    },
+    "readmeUrl": {
+      "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/blob/583cadea149c60c0a737786f61ace5775e165d99/README.md"
+    },
+    "repositoryOwner": {
+      "const": "HuggingFaceTB"
+    },
+    "tipCommitAuthors": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "identityDigest": {
+      "const": "5abe9793d5f0284aec26ad775982dfc0d418b13b3714bcdb58d4f1416b212556"
+    }
+  }
+}

@@ -14,6 +14,8 @@ The workflows do not apply branch protection or a repository ruleset. The operat
 
 The Track 12 validators, `official-source-evidence-validation`, `discovery-landscape-validation`, `structured-output-evidence-validation`, `candidate-resource-estimate-validation`, `candidate-exclusion-validation`, `discovery-shortlist-validation`, `finalist-recommendation-validation`, `acquisition-review-prerequisites-validation`, and `track12-implementation-review-validation`, sit after `track11a-implementation-review-validation` and before `workflow-policy-validation`. They read committed records and do not call Run. Track 12 adds no execute command.
 
+The Track 12A validators, `pinned-artifact-inventory-validation`, `pinned-license-review-validation`, `tokenizer-template-review-validation`, `graph-metadata-review-validation`, `runtime-compatibility-review-validation`, `zero-payload-delivery-review-validation`, `acquisition-resource-budget-validation`, `acquisition-proportionality-validation`, `acquisition-planning-readiness-validation`, and `track12a-implementation-review-validation`, sit after `track12-implementation-review-validation` and before `workflow-policy-validation`. They read committed records and do not call Run. Track 12A adds no execute command.
+
 `hardened-fixture-execution` stays out of CI. It is an execution probe, not a committed-record validator. No job uploads evaluation bodies or enables an Actions cache.
 
 [codeql.yml](../../.github/workflows/codeql.yml) is named `CodeQL`. Job `Analyze` uses Python and `build-mode: none`. It also runs on a weekly schedule, Monday 06:17 UTC. The timeout is 30 minutes. There is no matrix, so the job name does not gain a language suffix.

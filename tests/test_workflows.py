@@ -518,6 +518,16 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "finalist-recommendation-validation",
         "acquisition-review-prerequisites-validation",
         "track12-implementation-review-validation",
+        "pinned-artifact-inventory-validation",
+        "pinned-license-review-validation",
+        "tokenizer-template-review-validation",
+        "graph-metadata-review-validation",
+        "runtime-compatibility-review-validation",
+        "zero-payload-delivery-review-validation",
+        "acquisition-resource-budget-validation",
+        "acquisition-proportionality-validation",
+        "acquisition-planning-readiness-validation",
+        "track12a-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -638,6 +648,36 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12-implementation-review-validation"
     )
     assert contracts.index("track12-implementation-review-validation") < contracts.index(
+        "pinned-artifact-inventory-validation"
+    )
+    assert contracts.index("pinned-artifact-inventory-validation") < contracts.index(
+        "pinned-license-review-validation"
+    )
+    assert contracts.index("pinned-license-review-validation") < contracts.index(
+        "tokenizer-template-review-validation"
+    )
+    assert contracts.index("tokenizer-template-review-validation") < contracts.index(
+        "graph-metadata-review-validation"
+    )
+    assert contracts.index("graph-metadata-review-validation") < contracts.index(
+        "runtime-compatibility-review-validation"
+    )
+    assert contracts.index("runtime-compatibility-review-validation") < contracts.index(
+        "zero-payload-delivery-review-validation"
+    )
+    assert contracts.index("zero-payload-delivery-review-validation") < contracts.index(
+        "acquisition-resource-budget-validation"
+    )
+    assert contracts.index("acquisition-resource-budget-validation") < contracts.index(
+        "acquisition-proportionality-validation"
+    )
+    assert contracts.index("acquisition-proportionality-validation") < contracts.index(
+        "acquisition-planning-readiness-validation"
+    )
+    assert contracts.index("acquisition-planning-readiness-validation") < contracts.index(
+        "track12a-implementation-review-validation"
+    )
+    assert contracts.index("track12a-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(

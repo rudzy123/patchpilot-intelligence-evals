@@ -1,0 +1,1378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12a-implementation-review:v1",
+  "title": "Track 12A implementation review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "acquisitionStatus",
+    "analysisRecordsChanged",
+    "analysisReviewStatus",
+    "applicability",
+    "artifactFormat",
+    "authorizedScope",
+    "authorizedUseCase",
+    "cacheRootCreated",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateId",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "configurationEvidence",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "decidingGate",
+    "deliveryDigest",
+    "deliveryEvidence",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "evidenceResolutionPlanCreated",
+    "executionAuthorized",
+    "executionStatus",
+    "externalDataPath",
+    "furtherExecutionAuthorized",
+    "futureEvidenceResolution",
+    "governanceVersion",
+    "graphDigest",
+    "graphLoaded",
+    "graphPath",
+    "historicalArtifactsChanged",
+    "installationAuthorized",
+    "inventoryDigest",
+    "licenseDigest",
+    "licenseEvidence",
+    "locallyObservedArtifactDigests",
+    "memoryEvidence",
+    "metadataBytesSaved",
+    "modelPayloadDownloaded",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBytesSaved",
+    "payloadTransferAuthorized",
+    "pinnedRuntimeVersionVerified",
+    "planDigest",
+    "precision",
+    "productionReady",
+    "proportionalityDigest",
+    "proportionalityEvidence",
+    "publisher",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "quarantineRootCreated",
+    "readinessDigest",
+    "readinessDisposition",
+    "realModelExecuted",
+    "repository",
+    "repositoryCloned",
+    "repositoryPublic",
+    "requiredFiles",
+    "requiredLogicalBytes",
+    "resourceDigest",
+    "resultRootCreated",
+    "resultRootState",
+    "retrievalDate",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "revision",
+    "runInvoked",
+    "runtimeDigest",
+    "runtimeEvidence",
+    "runtimePayloadDownloaded",
+    "schemaVersion",
+    "selected",
+    "selectionOutcome",
+    "sessionId",
+    "storageEvidence",
+    "templateDigest",
+    "templateEvidence",
+    "tokenizerEvidence",
+    "tokenizerPayloadDownloaded",
+    "track12ReviewChanged",
+    "track12ReviewDigest",
+    "verdict",
+    "verifiedRootCreated",
+    "weightedScore"
+  ],
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "type": "null"
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "locallyObservedArtifactDigests": {
+      "const": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12a"
+    },
+    "weightedScore": {
+      "type": "null"
+    },
+    "artifactFormat": {
+      "const": "onnx"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalDataPath": {
+      "const": "onnx/model_q4.onnx_data"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "graphPath": {
+      "const": "onnx/model_q4.onnx"
+    },
+    "metadataBytesSaved": {
+      "const": 119899
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "payloadBytesSaved": {
+      "const": 0
+    },
+    "pinnedRuntimeVersionVerified": {
+      "const": false
+    },
+    "precision": {
+      "const": "q4"
+    },
+    "publisher": {
+      "const": "HuggingFaceTB"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "repositoryCloned": {
+      "const": false
+    },
+    "retrievalDate": {
+      "const": "2026-12-03"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selected": {
+      "const": false
+    },
+    "tokenizerPayloadDownloaded": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "analysisRecordsChanged": {
+      "const": false
+    },
+    "analysisReviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records the Track 12A fail-closed readiness analysis. It does not authorize an acquisition plan, a plan digest, an operator approval, payload transfer, a cache, a quarantine root, a verified root, a result root, runtime installation, conversion, quantization, empirical screening, execution, calibration, comparison, selection, or production use."
+    },
+    "cacheRootCreated": {
+      "const": false
+    },
+    "candidateId": {
+      "const": "smollm3-3b-onnx-q4"
+    },
+    "configurationEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "codeExampleIsGraphEvidence": {
+          "const": false
+        },
+        "derivedHeadDimension": {
+          "const": 128
+        },
+        "evidenceClass": {
+          "const": "pinned-config-not-graph"
+        },
+        "graphLoaded": {
+          "const": false
+        },
+        "hiddenSize": {
+          "const": 2048
+        },
+        "kvHeads": {
+          "const": 4
+        },
+        "layers": {
+          "const": 36
+        },
+        "otherPrecisionIsGraphAuthority": {
+          "const": false
+        },
+        "queryHeads": {
+          "const": 16
+        },
+        "torchDtype": {
+          "const": "bfloat16"
+        },
+        "unresolvedCount": {
+          "const": 22
+        },
+        "unresolvedProperties": {
+          "items": false,
+          "maxItems": 22,
+          "minItems": 22,
+          "prefixItems": [
+            {
+              "const": "attention-inputs"
+            },
+            {
+              "const": "custom-domains"
+            },
+            {
+              "const": "custom-operators"
+            },
+            {
+              "const": "dynamic-axes"
+            },
+            {
+              "const": "external-data-count"
+            },
+            {
+              "const": "external-data-filenames"
+            },
+            {
+              "const": "external-data-path-behavior"
+            },
+            {
+              "const": "input-names"
+            },
+            {
+              "const": "input-types"
+            },
+            {
+              "const": "kv-cache-dtype"
+            },
+            {
+              "const": "kv-cache-names"
+            },
+            {
+              "const": "kv-cache-rank"
+            },
+            {
+              "const": "logits-output"
+            },
+            {
+              "const": "model-metadata"
+            },
+            {
+              "const": "onnx-opset"
+            },
+            {
+              "const": "output-names"
+            },
+            {
+              "const": "output-types"
+            },
+            {
+              "const": "quantization-operators"
+            },
+            {
+              "const": "quantization-representation"
+            },
+            {
+              "const": "relative-path-confinement"
+            },
+            {
+              "const": "required-execution-provider"
+            },
+            {
+              "const": "single-graph-sufficient"
+            }
+          ],
+          "type": "array"
+        },
+        "useCache": {
+          "const": false
+        },
+        "useExternalDataFormat": {
+          "const": true
+        },
+        "vocabularySize": {
+          "const": 128256
+        }
+      },
+      "required": [
+        "codeExampleIsGraphEvidence",
+        "derivedHeadDimension",
+        "evidenceClass",
+        "graphLoaded",
+        "hiddenSize",
+        "kvHeads",
+        "layers",
+        "otherPrecisionIsGraphAuthority",
+        "queryHeads",
+        "torchDtype",
+        "unresolvedCount",
+        "unresolvedProperties",
+        "useCache",
+        "useExternalDataFormat",
+        "vocabularySize"
+      ],
+      "type": "object"
+    },
+    "decidingGate": {
+      "const": "template-conflict-and-unsupported-render"
+    },
+    "deliveryDigest": {
+      "const": "cc81a55dcea87f6447242e1fca1dea36dba63e22deb766a8299c8b0889fc916c"
+    },
+    "deliveryEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptRanges": {
+          "const": "bytes"
+        },
+        "contentLengthsMatchPublished": {
+          "const": true
+        },
+        "deliveryHost": {
+          "const": "us.aws.cdn.hf.co"
+        },
+        "deliveryStatus": {
+          "const": 200
+        },
+        "initialHost": {
+          "const": "huggingface.co"
+        },
+        "initialStatus": {
+          "const": 302
+        },
+        "linkedEtagMatchesLfsSha256": {
+          "const": true
+        },
+        "payloadBytesSaved": {
+          "const": 0
+        },
+        "redirectCount": {
+          "const": 1
+        },
+        "regionalHostResidual": {
+          "const": true
+        },
+        "scheme": {
+          "const": "https"
+        },
+        "signedQueryStored": {
+          "const": false
+        },
+        "tokenizerPayloadDownloaded": {
+          "const": false
+        }
+      },
+      "required": [
+        "acceptRanges",
+        "contentLengthsMatchPublished",
+        "deliveryHost",
+        "deliveryStatus",
+        "initialHost",
+        "initialStatus",
+        "linkedEtagMatchesLfsSha256",
+        "payloadBytesSaved",
+        "redirectCount",
+        "regionalHostResidual",
+        "scheme",
+        "signedQueryStored",
+        "tokenizerPayloadDownloaded"
+      ],
+      "type": "object"
+    },
+    "evidenceResolutionPlanCreated": {
+      "const": false
+    },
+    "futureEvidenceResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionPlanCreated": {
+          "const": false
+        },
+        "mutableMainAuthoritative": {
+          "const": false
+        },
+        "payloadTransferAuthorized": {
+          "const": false
+        },
+        "prerequisites": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "select-authoritative-template"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 1
+                },
+                "statement": {
+                  "const": "Select one authoritative template byte string using publisher-grounded evidence."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "govern-template-priority"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 2
+                },
+                "statement": {
+                  "const": "Resolve or explicitly govern embedded-versus-standalone template priority."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "prove-deterministic-rendering"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 3
+                },
+                "statement": {
+                  "const": "Prove deterministic synthetic rendering."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "bind-or-avoid-strftime-now"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 4
+                },
+                "statement": {
+                  "const": "Bind a frozen clock if strftime_now remains reachable, or prove the authorized path does not reach it."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "resolve-pad-token"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 5
+                },
+                "statement": {
+                  "const": "Resolve the pad-token ID and string disagreement."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "no-payload-transfer-authority"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 6
+                },
+                "statement": {
+                  "const": "Create no payload-transfer authority."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "prerequisiteId": {
+                  "const": "mutable-main-nonauthoritative"
+                },
+                "satisfied": {
+                  "const": false
+                },
+                "sequence": {
+                  "const": 7
+                },
+                "statement": {
+                  "const": "Preserve mutable main as nonauthoritative drift evidence only."
+                }
+              },
+              "required": [
+                "prerequisiteId",
+                "satisfied",
+                "sequence",
+                "statement"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "acquisitionPlanCreated",
+        "mutableMainAuthoritative",
+        "payloadTransferAuthorized",
+        "prerequisites"
+      ],
+      "type": "object"
+    },
+    "graphDigest": {
+      "const": "2b052d7ec371d1d49b73a114af91f857eba3c664ed859855bd39ec3becdd9de6"
+    },
+    "historicalArtifactsChanged": {
+      "const": false
+    },
+    "inventoryDigest": {
+      "const": "68b7e1ff4f30f312e0808eb863b0bc9b11fc793f0ebcc07fd0e823aedbd22046"
+    },
+    "licenseDigest": {
+      "const": "5abe9793d5f0284aec26ad775982dfc0d418b13b3714bcdb58d4f1416b212556"
+    },
+    "licenseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptableUsePolicy": {
+          "const": "not-stated"
+        },
+        "cardLicense": {
+          "const": "apache-2.0"
+        },
+        "componentTermsDiffer": {
+          "const": false
+        },
+        "gated": {
+          "const": false
+        },
+        "licenseFilePresent": {
+          "const": false
+        },
+        "licenseOutcome": {
+          "const": "compatible"
+        },
+        "noticeFilePresent": {
+          "const": false
+        },
+        "noticePreservationRequired": {
+          "const": true
+        },
+        "quantizationAdditionalTerms": {
+          "const": "not-stated"
+        },
+        "readmeLicense": {
+          "const": "apache-2.0"
+        }
+      },
+      "required": [
+        "acceptableUsePolicy",
+        "cardLicense",
+        "componentTermsDiffer",
+        "gated",
+        "licenseFilePresent",
+        "licenseOutcome",
+        "noticeFilePresent",
+        "noticePreservationRequired",
+        "quantizationAdditionalTerms",
+        "readmeLicense"
+      ],
+      "type": "object"
+    },
+    "memoryEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "context4096Classification": {
+          "const": "insufficient-evidence"
+        },
+        "context4096KvFloat16Bytes": {
+          "const": 301989888
+        },
+        "context4096KvFloat32Bytes": {
+          "const": 603979776
+        },
+        "context8192Classification": {
+          "const": "insufficient-evidence"
+        },
+        "context8192KvFloat16Bytes": {
+          "const": 603979776
+        },
+        "context8192KvFloat32Bytes": {
+          "const": 1207959552
+        },
+        "kvDtype": {
+          "const": "unresolved"
+        },
+        "laterLoadAndMemoryProofRequired": {
+          "const": true
+        },
+        "parameterCount": {
+          "type": "null"
+        },
+        "q4FileSizeTreatedAsResidentWeight": {
+          "const": false
+        }
+      },
+      "required": [
+        "context4096Classification",
+        "context4096KvFloat16Bytes",
+        "context4096KvFloat32Bytes",
+        "context8192Classification",
+        "context8192KvFloat16Bytes",
+        "context8192KvFloat32Bytes",
+        "kvDtype",
+        "laterLoadAndMemoryProofRequired",
+        "parameterCount",
+        "q4FileSizeTreatedAsResidentWeight"
+      ],
+      "type": "object"
+    },
+    "modelPayloadDownloaded": {
+      "const": false
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "proportionalityDigest": {
+      "const": "ff20d2487ca894c9ae43369e0c3c8dff74e314563d6b25d80ece66fcbad7b3c6"
+    },
+    "proportionalityEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionPlanningAuthorized": {
+          "const": false
+        },
+        "empiricalScreenValue": {
+          "const": "required-not-passed"
+        },
+        "graphUncertainty": {
+          "const": "unresolved"
+        },
+        "manifestCompleteness": {
+          "const": "closed"
+        },
+        "memoryRisk": {
+          "const": "insufficient-evidence"
+        },
+        "proportionalityOutcome": {
+          "const": "withheld-pending-template-resolution"
+        },
+        "runtimeRisk": {
+          "const": "load-proof-required"
+        },
+        "storageRisk": {
+          "const": "within-profile"
+        }
+      },
+      "required": [
+        "acquisitionPlanningAuthorized",
+        "empiricalScreenValue",
+        "graphUncertainty",
+        "manifestCompleteness",
+        "memoryRisk",
+        "proportionalityOutcome",
+        "runtimeRisk",
+        "storageRisk"
+      ],
+      "type": "object"
+    },
+    "quarantineRootCreated": {
+      "const": false
+    },
+    "readinessDigest": {
+      "const": "1dfc6b292999e6e4a689541e24a57e4ff1070da8061c73b7d9af3de4fdcb4733"
+    },
+    "readinessDisposition": {
+      "const": "further-official-evidence-required"
+    },
+    "resourceDigest": {
+      "const": "feb58ce647477bd5c1d5d712468a0f04428ea8e19485b1ddb370af282b982032"
+    },
+    "repositoryPublic": {
+      "const": true
+    },
+    "requiredFiles": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "lfsSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "publishedBytes": {
+              "const": 300023
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "lfsSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "publishedBytes": {
+              "const": 2842501120
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-tokenizer-payload"
+            },
+            "lfsSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "publishedBytes": {
+              "const": 11574059
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "lfsSha256": {
+              "type": "null"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "publishedBytes": {
+              "const": 56919
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-template"
+            },
+            "lfsSha256": {
+              "type": "null"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "publishedBytes": {
+              "const": 5575
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "lfsSha256": {
+              "type": "null"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "publishedBytes": {
+              "const": 2056
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "lfsSha256": {
+              "type": "null"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "publishedBytes": {
+              "const": 289
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "lfsSha256": {
+              "type": "null"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "publishedBytes": {
+              "const": 182
+            }
+          },
+          "required": [
+            "classification",
+            "lfsSha256",
+            "localSha256Required",
+            "path",
+            "publishedBytes"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "requiredLogicalBytes": {
+      "const": 2854440223
+    },
+    "resultRootCreated": {
+      "const": false
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-04"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runtimeDigest": {
+      "const": "90610e518a276b8ede103ae435ec72828c203991fb74b92ee1cf49a14b3a7547"
+    },
+    "runtimeEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "executionProvider": {
+          "const": "CPUExecutionProvider"
+        },
+        "graphInspectionRequiredBeforePromotion": {
+          "const": true
+        },
+        "loadProofRequired": {
+          "const": true
+        },
+        "newRuntimeRequired": {
+          "const": false
+        },
+        "noRunLoadProofRequiredBeforePromotion": {
+          "const": true
+        },
+        "pinnedRuntimeVersionVerified": {
+          "const": false
+        },
+        "runtimeClass": {
+          "const": "plausible-requires-load-proof"
+        },
+        "runtimeName": {
+          "const": "ONNX Runtime"
+        },
+        "runtimeVersionTag": {
+          "const": "v1.31.1"
+        }
+      },
+      "required": [
+        "executionProvider",
+        "graphInspectionRequiredBeforePromotion",
+        "loadProofRequired",
+        "newRuntimeRequired",
+        "noRunLoadProofRequiredBeforePromotion",
+        "pinnedRuntimeVersionVerified",
+        "runtimeClass",
+        "runtimeName",
+        "runtimeVersionTag"
+      ],
+      "type": "object"
+    },
+    "runtimePayloadDownloaded": {
+      "const": false
+    },
+    "storageEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactCeilingBytes": {
+          "const": 8589934592
+        },
+        "artifactHeadroomBytes": {
+          "const": 5735494369
+        },
+        "copyFallbackProhibited": {
+          "const": true
+        },
+        "copyPeakBytes": {
+          "const": 10468849771
+        },
+        "currentFreeSpaceObserved": {
+          "const": false
+        },
+        "freeSpaceFloorBytes": {
+          "const": 7614409548
+        },
+        "historicalArtifactsChanged": {
+          "const": false
+        },
+        "metadataAndSealBytes": {
+          "const": 1216512
+        },
+        "promotedRuntimePlusArchiveBytes": {
+          "const": 41098300
+        },
+        "quarantinePeakBytes": {
+          "const": 2855656735
+        },
+        "renameTransitionPeakBytes": {
+          "const": 7614409548
+        },
+        "requiredLogicalBytes": {
+          "const": 2854440223
+        },
+        "retainedCandidateBytes": {
+          "const": 4717588977
+        },
+        "transferTemporaryBytes": {
+          "const": 0
+        },
+        "transferTemporaryStatus": {
+          "const": "streaming-into-quarantine-assumed"
+        },
+        "verifiedSteadyStateBytes": {
+          "const": 2855591199
+        }
+      },
+      "required": [
+        "artifactCeilingBytes",
+        "artifactHeadroomBytes",
+        "copyFallbackProhibited",
+        "copyPeakBytes",
+        "currentFreeSpaceObserved",
+        "freeSpaceFloorBytes",
+        "historicalArtifactsChanged",
+        "metadataAndSealBytes",
+        "promotedRuntimePlusArchiveBytes",
+        "quarantinePeakBytes",
+        "renameTransitionPeakBytes",
+        "requiredLogicalBytes",
+        "retainedCandidateBytes",
+        "transferTemporaryBytes",
+        "transferTemporaryStatus",
+        "verifiedSteadyStateBytes"
+      ],
+      "type": "object"
+    },
+    "templateDigest": {
+      "const": "2310d48e442fa2eb44b5dbdc9668968bc59ec516ab1e6ca287632d62324957a4"
+    },
+    "templateEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "canonicalTemplateByteStringSelected": {
+          "const": false
+        },
+        "deterministicRenderingRequirement": {
+          "const": "frozen-clock-or-publisher-grounded-path"
+        },
+        "embeddedTemplateBytes": {
+          "const": 5573
+        },
+        "embeddedTemplateSha256": {
+          "const": "253c00397aa9da8a7409f97e9542c5e0bec8b03c78fb9b7cf230bf40a27b4184"
+        },
+        "materialConflict": {
+          "const": true
+        },
+        "observedDifference": {
+          "const": "two-space-bytes"
+        },
+        "protocolIdentityConflict": {
+          "const": true
+        },
+        "semanticDifferenceDeclared": {
+          "const": false
+        },
+        "standaloneTemplateBytes": {
+          "const": 5575
+        },
+        "standaloneTemplateSha256": {
+          "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+        },
+        "strftimeNowOnDefaultPath": {
+          "const": true
+        },
+        "templateBlocksPlanning": {
+          "const": true
+        },
+        "templatesAgree": {
+          "const": false
+        }
+      },
+      "required": [
+        "canonicalTemplateByteStringSelected",
+        "deterministicRenderingRequirement",
+        "embeddedTemplateBytes",
+        "embeddedTemplateSha256",
+        "materialConflict",
+        "observedDifference",
+        "protocolIdentityConflict",
+        "semanticDifferenceDeclared",
+        "standaloneTemplateBytes",
+        "standaloneTemplateSha256",
+        "strftimeNowOnDefaultPath",
+        "templateBlocksPlanning",
+        "templatesAgree"
+      ],
+      "type": "object"
+    },
+    "tokenizerEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "bosToken": {
+          "type": "null"
+        },
+        "bosTokenId": {
+          "const": 128000
+        },
+        "customKernelIdentified": {
+          "const": false
+        },
+        "customOperatorIdentified": {
+          "const": false
+        },
+        "eosToken": {
+          "const": "<|im_end|>"
+        },
+        "eosTokenId": {
+          "const": 128012
+        },
+        "maxPositionEmbeddings": {
+          "const": 65536
+        },
+        "modelMaxLength": {
+          "const": 131072
+        },
+        "padConfigToken": {
+          "const": "<|finetune_right_pad_id|>"
+        },
+        "padSourcesAgree": {
+          "const": false
+        },
+        "padTokenId": {
+          "const": 128004
+        },
+        "padTokenizerToken": {
+          "const": "<|im_end|>"
+        },
+        "pythonFileCount": {
+          "const": 0
+        },
+        "responseTemplateEstablishesSchema": {
+          "const": false
+        },
+        "responseTemplatePresent": {
+          "const": true
+        },
+        "tokenizerClass": {
+          "const": "PreTrainedTokenizerFast"
+        },
+        "tokenizerPayloadDownloaded": {
+          "const": false
+        },
+        "trustRemoteCodeRequired": {
+          "const": false
+        }
+      },
+      "required": [
+        "bosToken",
+        "bosTokenId",
+        "customKernelIdentified",
+        "customOperatorIdentified",
+        "eosToken",
+        "eosTokenId",
+        "maxPositionEmbeddings",
+        "modelMaxLength",
+        "padConfigToken",
+        "padSourcesAgree",
+        "padTokenId",
+        "padTokenizerToken",
+        "pythonFileCount",
+        "responseTemplateEstablishesSchema",
+        "responseTemplatePresent",
+        "tokenizerClass",
+        "tokenizerPayloadDownloaded",
+        "trustRemoteCodeRequired"
+      ],
+      "type": "object"
+    },
+    "track12ReviewChanged": {
+      "const": false
+    },
+    "track12ReviewDigest": {
+      "const": "baf921ad14fc976d7713fb167ca8451484dac7d660e236033922b6ca44f3bd37"
+    },
+    "verdict": {
+      "const": "FURTHER OFFICIAL EVIDENCE REQUIRED"
+    },
+    "verifiedRootCreated": {
+      "const": false
+    },
+    "reviewDigest": {
+      "const": "c40fc6224b4bbffa4d9d51f4bbbdecc8ab24b8a28ac7dbf9d936d3c41b22902d"
+    }
+  }
+}
