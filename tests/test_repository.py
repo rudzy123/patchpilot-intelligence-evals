@@ -216,6 +216,14 @@ _DOCUMENTS = (
     "docs/operations/future-rendering-protocol-acquisition-prerequisites.md",
     "docs/provenance/track12c-rendering-protocol-review.md",
     "docs/provenance/track12c-implementation-review.md",
+    "docs/architecture/smollm3-controlled-acquisition.md",
+    "docs/architecture/quarantine-verification-and-sealing.md",
+    "docs/architecture/no-run-graph-and-load-proof.md",
+    "docs/operations/smollm3-acquisition-runbook.md",
+    "docs/operations/acquisition-crash-recovery.md",
+    "docs/operations/acquisition-attempt-cleanup.md",
+    "docs/provenance/track12d-acquisition-plan.md",
+    "docs/provenance/track12d-implementation-review.md",
 )
 
 
@@ -475,6 +483,16 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals patchpilot-protocol-rendering-identity-validation",
         "uv run patchpilot-evals rendering-protocol-readiness-validation",
         "uv run patchpilot-evals track12c-implementation-review-validation",
+        "uv run patchpilot-evals smollm3-acquisition-plan-validation",
+        "uv run patchpilot-evals acquisition-operator-checkpoint-validation",
+        "uv run patchpilot-evals acquisition-attempt-state-validation",
+        "uv run patchpilot-evals quarantined-inventory-validation",
+        "uv run patchpilot-evals no-run-graph-inspection-validation",
+        "uv run patchpilot-evals no-run-load-proof-validation",
+        "uv run patchpilot-evals candidate-verification-seal-validation",
+        "uv run patchpilot-evals acquisition-promotion-validation",
+        "uv run patchpilot-evals acquisition-cleanup-validation",
+        "uv run patchpilot-evals track12d-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -542,6 +560,16 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals patchpilot-protocol-rendering-identity-validation",
         "uv run patchpilot-evals rendering-protocol-readiness-validation",
         "uv run patchpilot-evals track12c-implementation-review-validation",
+        "uv run patchpilot-evals smollm3-acquisition-plan-validation",
+        "uv run patchpilot-evals acquisition-operator-checkpoint-validation",
+        "uv run patchpilot-evals acquisition-attempt-state-validation",
+        "uv run patchpilot-evals quarantined-inventory-validation",
+        "uv run patchpilot-evals no-run-graph-inspection-validation",
+        "uv run patchpilot-evals no-run-load-proof-validation",
+        "uv run patchpilot-evals candidate-verification-seal-validation",
+        "uv run patchpilot-evals acquisition-promotion-validation",
+        "uv run patchpilot-evals acquisition-cleanup-validation",
+        "uv run patchpilot-evals track12d-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -772,6 +800,16 @@ def test_help_lists_commands() -> None:
     assert "patchpilot-protocol-rendering-identity-validation" in text
     assert "rendering-protocol-readiness-validation" in text
     assert "track12c-implementation-review-validation" in text
+    assert "smollm3-acquisition-plan-validation" in text
+    assert "acquisition-operator-checkpoint-validation" in text
+    assert "acquisition-attempt-state-validation" in text
+    assert "quarantined-inventory-validation" in text
+    assert "no-run-graph-inspection-validation" in text
+    assert "no-run-load-proof-validation" in text
+    assert "candidate-verification-seal-validation" in text
+    assert "acquisition-promotion-validation" in text
+    assert "acquisition-cleanup-validation" in text
+    assert "track12d-implementation-review-validation" in text
     assert "workflow-policy-validation" in text
     assert "dependency-architecture-policy-validation" in text
 

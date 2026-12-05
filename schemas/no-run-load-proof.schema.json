@@ -1,0 +1,224 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:no-run-load-proof:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executed": {
+      "const": false
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "3fab53c9d34fd5adcf7c9b63ba1325f9f292a9015987ac881591a80823f8a3d6"
+    },
+    "loadProofPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "addressSpaceBytes": {
+          "const": 12884901888
+        },
+        "childFileSizeBytes": {
+          "const": 67108864
+        },
+        "cloudVisibility": {
+          "const": "prohibited"
+        },
+        "cpuSeconds": {
+          "const": 600
+        },
+        "customOpLibrary": {
+          "const": "prohibited"
+        },
+        "dependencyClosure": {
+          "const": "exact"
+        },
+        "executed": {
+          "const": false
+        },
+        "homeVisibility": {
+          "const": "prohibited"
+        },
+        "memoryMaxBytes": {
+          "const": 12884901888
+        },
+        "networkDenial": {
+          "const": "bubblewrap-network-namespace"
+        },
+        "openFiles": {
+          "const": 256
+        },
+        "priorResultVisibility": {
+          "const": "prohibited"
+        },
+        "profileId": {
+          "const": "linux-bwrap-systemd-v1"
+        },
+        "profileVersion": {
+          "const": "1.0.0"
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "providerPlugin": {
+          "const": "prohibited"
+        },
+        "readOnlyVerifiedMounts": {
+          "const": true
+        },
+        "run": {
+          "const": "mechanically-prohibited"
+        },
+        "runtimeVersion": {
+          "const": "v1.31.1"
+        },
+        "seccompClaimed": {
+          "const": false
+        },
+        "sessionCreation": {
+          "const": "only-after-inspection-pass"
+        },
+        "sessionCreationEstablishesInference": {
+          "const": false
+        },
+        "sessionCreationEstablishesSelection": {
+          "const": false
+        },
+        "siblingVisibility": {
+          "const": "prohibited"
+        },
+        "sshVisibility": {
+          "const": "prohibited"
+        },
+        "stderrBytes": {
+          "const": 262144
+        },
+        "stdoutBytes": {
+          "const": 8192
+        },
+        "tasksMax": {
+          "const": 32
+        },
+        "wallClockSeconds": {
+          "const": 900
+        }
+      },
+      "required": [
+        "addressSpaceBytes",
+        "childFileSizeBytes",
+        "cloudVisibility",
+        "cpuSeconds",
+        "customOpLibrary",
+        "dependencyClosure",
+        "executed",
+        "homeVisibility",
+        "memoryMaxBytes",
+        "networkDenial",
+        "openFiles",
+        "priorResultVisibility",
+        "profileId",
+        "profileVersion",
+        "provider",
+        "providerPlugin",
+        "readOnlyVerifiedMounts",
+        "run",
+        "runtimeVersion",
+        "seccompClaimed",
+        "sessionCreation",
+        "sessionCreationEstablishesInference",
+        "sessionCreationEstablishesSelection",
+        "siblingVisibility",
+        "sshVisibility",
+        "stderrBytes",
+        "stdoutBytes",
+        "tasksMax",
+        "wallClockSeconds"
+      ],
+      "type": "object"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "status": {
+      "const": "not-performed"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "empiricalScreenPassed",
+    "executed",
+    "externalRootCreated",
+    "graphLoaded",
+    "identityDigest",
+    "loadProofPolicy",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "runInvoked",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "status",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 no-Run load proof template",
+  "type": "object"
+}

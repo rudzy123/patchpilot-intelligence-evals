@@ -401,6 +401,19 @@ jobs:
           uv run patchpilot-evals rendering-protocol-readiness-validation
           uv run patchpilot-evals track12c-implementation-review-validation
 
+      - name: Validate the Track 12D acquisition plan
+        run: |
+          uv run patchpilot-evals smollm3-acquisition-plan-validation
+          uv run patchpilot-evals acquisition-operator-checkpoint-validation
+          uv run patchpilot-evals acquisition-attempt-state-validation
+          uv run patchpilot-evals quarantined-inventory-validation
+          uv run patchpilot-evals no-run-graph-inspection-validation
+          uv run patchpilot-evals no-run-load-proof-validation
+          uv run patchpilot-evals candidate-verification-seal-validation
+          uv run patchpilot-evals acquisition-promotion-validation
+          uv run patchpilot-evals acquisition-cleanup-validation
+          uv run patchpilot-evals track12d-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

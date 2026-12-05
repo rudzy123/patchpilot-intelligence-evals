@@ -279,6 +279,20 @@ TRACK12B_SCHEMA_NAMES: tuple[str, ...] = (
     "track12b-implementation-review",
 )
 
+# Track 12D acquisition-plan documents. Validators do not transfer a payload or call Run.
+TRACK12D_SCHEMA_NAMES: tuple[str, ...] = (
+    "smollm3-acquisition-plan",
+    "acquisition-operator-checkpoint",
+    "acquisition-attempt-state",
+    "quarantined-inventory",
+    "no-run-graph-inspection",
+    "no-run-load-proof",
+    "candidate-verification-seal",
+    "acquisition-promotion",
+    "acquisition-cleanup",
+    "track12d-implementation-review",
+)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -354,6 +368,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12A_SCHEMA_NAMES
     + TRACK12B_SCHEMA_NAMES
     + TRACK12C_SCHEMA_NAMES
+    + TRACK12D_SCHEMA_NAMES
 )
 
 

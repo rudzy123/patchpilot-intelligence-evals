@@ -1,0 +1,132 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-promotion:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "f07d421c091ea087b43b9174a681de16f7c4ecbfd82268cb256ff197c4187c1d"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promotionPerformed": {
+      "const": false
+    },
+    "promotionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized": {
+          "const": false
+        },
+        "copyFallback": {
+          "const": "prohibited"
+        },
+        "existingDestination": {
+          "const": "refuse"
+        },
+        "historicalDeletion": {
+          "const": "prohibited"
+        },
+        "method": {
+          "const": "same-filesystem-atomic-no-replace-rename"
+        },
+        "readOnlyAfterPromotion": {
+          "const": true
+        }
+      },
+      "required": [
+        "authorized",
+        "copyFallback",
+        "existingDestination",
+        "historicalDeletion",
+        "method",
+        "readOnlyAfterPromotion"
+      ],
+      "type": "object"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "status": {
+      "const": "not-performed"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "empiricalScreenPassed",
+    "externalRootCreated",
+    "graphLoaded",
+    "identityDigest",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "promotionPerformed",
+    "promotionPolicy",
+    "runInvoked",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "status",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 acquisition promotion template",
+  "type": "object"
+}

@@ -207,6 +207,16 @@ uv run patchpilot-evals batch-one-padding-policy-validation
 uv run patchpilot-evals patchpilot-protocol-rendering-identity-validation
 uv run patchpilot-evals rendering-protocol-readiness-validation
 uv run patchpilot-evals track12c-implementation-review-validation
+uv run patchpilot-evals smollm3-acquisition-plan-validation
+uv run patchpilot-evals acquisition-operator-checkpoint-validation
+uv run patchpilot-evals acquisition-attempt-state-validation
+uv run patchpilot-evals quarantined-inventory-validation
+uv run patchpilot-evals no-run-graph-inspection-validation
+uv run patchpilot-evals no-run-load-proof-validation
+uv run patchpilot-evals candidate-verification-seal-validation
+uv run patchpilot-evals acquisition-promotion-validation
+uv run patchpilot-evals acquisition-cleanup-validation
+uv run patchpilot-evals track12d-implementation-review-validation
 uv run patchpilot-evals workflow-policy-validation
 uv run patchpilot-evals dependency-architecture-policy-validation
 ```
@@ -328,6 +338,8 @@ On 2026-12-04 the Principal Systems Architect approved that analysis. The verdic
 Track 12C adopts a PatchPilot-controlled rendering protocol for that pinned q4 identity. The disposition is `patchpilot-rendering-protocol-adopted`. Decision-record `reviewStatus` stays `pending-principal-architect-review`. The canonical template is the exact standalone file. The fixed UTC/C clock and `/no_think` are adopted as PatchPilot policy. Repository Contracts validates the seven Track 12C decision records and does not call Run. There is no execute command. `acquisitionPlanningReadiness` is `controlled-acquisition-planning-authorized-in-principle`. That readiness does not authorize payload transfer or an acquisition plan in this session. `acquisitionAuthorized` stays false. `payloadTransferAuthorized` stays false. `empiricalScreenPassed` stays false. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. Track 12B records stay unchanged. The architecture note is [docs/architecture/patchpilot-rendering-protocol.md](docs/architecture/patchpilot-rendering-protocol.md). The session note is [docs/provenance/track12c-rendering-protocol-review.md](docs/provenance/track12c-rendering-protocol-review.md).
 
 On 2026-12-04 the Principal Systems Architect approved that protocol. The verdict is `PATCHPILOT RENDERING PROTOCOL ADOPTED`. `canonicalTemplateSelected` stays true. `clockPolicyAdopted` stays true. `reasoningModeFixed` stays true. `protocolIdentitySealed` stays true. `acquisitionPlanningReadiness` stays `controlled-acquisition-planning-authorized-in-principle`. `acquisitionPlanningAuthorized` stays false. `acquisitionPlanCreated` stays false. `planDigest` stays `not-issued`. `operatorApproval` stays `not-issued`. The approval does not authorize payload transfer, a graph load, a model session, inference, candidate selection, or production use. `acquisitionAuthorized` stays false. `payloadTransferAuthorized` stays false. `empiricalScreenPassed` stays false. `weightedScore` stays null. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. The acceptance record is [docs/provenance/track12c-implementation-review.md](docs/provenance/track12c-implementation-review.md).
+
+Track 12D seals one acquisition plan for that pinned q4 identity. On 2026-12-04 the Principal Systems Architect accepted the plan. The verdict is `ACQUISITION PLAN SEALED AWAITING OPERATOR APPROVAL`. `planStatus` stays `awaiting-operator-approval`. `acquisitionPlanCreated` stays true. `operatorApproval` stays `not-issued`. The plan digest is `908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0`. The operator-checkpoint digest is `a57b652ffcaa34d5abf8e4d54ebdd05964b20894d3f35a540dd7e4549a116240`. During graph inspection and no-Run load proof the candidate is a verified-unsealed quarantine candidate. That clarification leaves both digests unchanged. The acceptance does not authorize payload transfer, an external root, a graph load, a model session, Run, candidate selection, or production use. `payloadTransferAuthorized` stays false. `acquisitionAuthorized` stays false. `candidateExecuted` stays false. `empiricalScreenPassed` stays false. `weightedScore` stays null. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. The session note is [docs/provenance/track12d-acquisition-plan.md](docs/provenance/track12d-acquisition-plan.md). The acceptance record is [docs/provenance/track12d-implementation-review.md](docs/provenance/track12d-implementation-review.md).
 
 - [docs/architecture/candidate-landscape-refresh.md](docs/architecture/candidate-landscape-refresh.md)
 - [docs/architecture/candidate-pre-screen.md](docs/architecture/candidate-pre-screen.md)

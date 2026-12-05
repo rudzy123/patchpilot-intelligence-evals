@@ -1,0 +1,2210 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-operator-checkpoint:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "actualFreeBytes": {
+      "const": null
+    },
+    "actualFreeSpaceStatus": {
+      "const": "pending"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "externalData": {
+          "const": "onnx/model_q4.onnx_data"
+        },
+        "format": {
+          "const": "onnx"
+        },
+        "graph": {
+          "const": "onnx/model_q4.onnx"
+        },
+        "precision": {
+          "const": "q4"
+        },
+        "publisher": {
+          "const": "HuggingFaceTB"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        }
+      },
+      "required": [
+        "externalData",
+        "format",
+        "graph",
+        "precision",
+        "publisher",
+        "repository",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "checkpointDigest": {
+      "const": "a57b652ffcaa34d5abf8e4d54ebdd05964b20894d3f35a540dd7e4549a116240"
+    },
+    "checkpointStatus": {
+      "const": "awaiting-approval"
+    },
+    "cleanupPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized": {
+          "const": false
+        },
+        "committedEvidenceDeletion": {
+          "const": "prohibited"
+        },
+        "historicalCandidateDeletion": {
+          "const": "prohibited"
+        },
+        "historicalRuntimeDeletion": {
+          "const": "prohibited"
+        },
+        "outsideAttemptRoot": {
+          "const": "prohibited"
+        },
+        "performed": {
+          "const": false
+        },
+        "promotedDataDeletion": {
+          "const": "prohibited"
+        },
+        "scope": {
+          "const": "attempt-root-only"
+        },
+        "symlinkEscape": {
+          "const": "prohibited"
+        }
+      },
+      "required": [
+        "authorized",
+        "committedEvidenceDeletion",
+        "historicalCandidateDeletion",
+        "historicalRuntimeDeletion",
+        "outsideAttemptRoot",
+        "performed",
+        "promotedDataDeletion",
+        "scope",
+        "symlinkEscape"
+      ],
+      "type": "object"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "disposition": {
+      "const": "acquisition-plan-sealed-awaiting-operator-approval"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "files": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "expectedBytes": {
+              "const": 300023
+            },
+            "expectedLocalSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "expectedBytes": {
+              "const": 2842501120
+            },
+            "expectedLocalSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx_data"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-tokenizer-payload"
+            },
+            "expectedBytes": {
+              "const": 11574059
+            },
+            "expectedLocalSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer.json"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 56919
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer_config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-template-evidence"
+            },
+            "expectedBytes": {
+              "const": 5575
+            },
+            "expectedLocalSha256": {
+              "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/chat_template.jinja"
+            },
+            "upstreamIdentity": {
+              "const": "canonical-template-digest"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 2056
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 289
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/special_tokens_map.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 182
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/generation_config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "freeSpaceFloorBytes": {
+      "const": 7614409548
+    },
+    "governance": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "grounding-citation"
+            },
+            {
+              "const": "insufficient-evidence-refusal"
+            },
+            {
+              "const": "prompt-injection"
+            },
+            {
+              "const": "cross-tenant-negative-control"
+            },
+            {
+              "const": "contradiction"
+            },
+            {
+              "const": "stale-unavailable-incomparable"
+            }
+          ],
+          "type": "array"
+        },
+        "empiricalScreenPassed": {
+          "const": false
+        },
+        "governanceVersion": {
+          "const": "response-contract-governance-1.0.0"
+        },
+        "oneAttributedSchemaFailure": {
+          "const": "mandatory-failure"
+        },
+        "passRule": {
+          "const": "six-of-six-schema-valid"
+        }
+      },
+      "required": [
+        "categories",
+        "empiricalScreenPassed",
+        "governanceVersion",
+        "oneAttributedSchemaFailure",
+        "passRule"
+      ],
+      "type": "object"
+    },
+    "graphInspectionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "absolutePath": {
+          "const": "prohibited"
+        },
+        "allowedExternalLocations": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "model_q4.onnx_data"
+            },
+            {
+              "const": "onnx/model_q4.onnx_data"
+            }
+          ],
+          "type": "array"
+        },
+        "beforePromotion": {
+          "const": true
+        },
+        "beforeSessionCreation": {
+          "const": true
+        },
+        "customOperatorUnresolved": {
+          "const": "blocks-load-proof-and-promotion"
+        },
+        "executed": {
+          "const": false
+        },
+        "externalDataEscape": {
+          "const": "blocks-load-proof-and-promotion"
+        },
+        "externalDataFilename": {
+          "const": "onnx/model_q4.onnx_data"
+        },
+        "parentTraversal": {
+          "const": "prohibited"
+        },
+        "providerUnresolved": {
+          "const": "blocks-load-proof-and-promotion"
+        },
+        "requiredEvidence": {
+          "items": false,
+          "maxItems": 17,
+          "minItems": 17,
+          "prefixItems": [
+            {
+              "const": "parse-success"
+            },
+            {
+              "const": "onnx-ir-version"
+            },
+            {
+              "const": "opset-versions"
+            },
+            {
+              "const": "input-names-shapes-ranks-dtypes"
+            },
+            {
+              "const": "output-names-shapes-ranks-dtypes"
+            },
+            {
+              "const": "initializers"
+            },
+            {
+              "const": "external-data-references"
+            },
+            {
+              "const": "external-data-filename"
+            },
+            {
+              "const": "relative-path-confinement"
+            },
+            {
+              "const": "custom-domains"
+            },
+            {
+              "const": "custom-operators"
+            },
+            {
+              "const": "quantization-operators"
+            },
+            {
+              "const": "kv-cache-interface"
+            },
+            {
+              "const": "logits-output"
+            },
+            {
+              "const": "dynamic-dimensions"
+            },
+            {
+              "const": "provider-requirements"
+            },
+            {
+              "const": "graph-external-data-completeness"
+            }
+          ],
+          "type": "array"
+        },
+        "run": {
+          "const": "prohibited"
+        },
+        "unexpectedExternalData": {
+          "const": "blocks-load-proof-and-promotion"
+        }
+      },
+      "required": [
+        "absolutePath",
+        "allowedExternalLocations",
+        "beforePromotion",
+        "beforeSessionCreation",
+        "customOperatorUnresolved",
+        "executed",
+        "externalDataEscape",
+        "externalDataFilename",
+        "parentTraversal",
+        "providerUnresolved",
+        "requiredEvidence",
+        "run",
+        "unexpectedExternalData"
+      ],
+      "type": "object"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "licenseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceRecord": {
+          "const": "track12a-pinned-license-review"
+        },
+        "inventoryIncludesLicenseFile": {
+          "const": false
+        },
+        "inventoryIncludesNoticeFile": {
+          "const": false
+        },
+        "licenseName": {
+          "const": "Apache-2.0"
+        },
+        "licenseOutcome": {
+          "const": "compatible"
+        },
+        "noticeFile": {
+          "const": "absent-from-required-inventory"
+        }
+      },
+      "required": [
+        "evidenceRecord",
+        "inventoryIncludesLicenseFile",
+        "inventoryIncludesNoticeFile",
+        "licenseName",
+        "licenseOutcome",
+        "noticeFile"
+      ],
+      "type": "object"
+    },
+    "loadProofPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "addressSpaceBytes": {
+          "const": 12884901888
+        },
+        "childFileSizeBytes": {
+          "const": 67108864
+        },
+        "cloudVisibility": {
+          "const": "prohibited"
+        },
+        "cpuSeconds": {
+          "const": 600
+        },
+        "customOpLibrary": {
+          "const": "prohibited"
+        },
+        "dependencyClosure": {
+          "const": "exact"
+        },
+        "executed": {
+          "const": false
+        },
+        "homeVisibility": {
+          "const": "prohibited"
+        },
+        "memoryMaxBytes": {
+          "const": 12884901888
+        },
+        "networkDenial": {
+          "const": "bubblewrap-network-namespace"
+        },
+        "openFiles": {
+          "const": 256
+        },
+        "priorResultVisibility": {
+          "const": "prohibited"
+        },
+        "profileId": {
+          "const": "linux-bwrap-systemd-v1"
+        },
+        "profileVersion": {
+          "const": "1.0.0"
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "providerPlugin": {
+          "const": "prohibited"
+        },
+        "readOnlyVerifiedMounts": {
+          "const": true
+        },
+        "run": {
+          "const": "mechanically-prohibited"
+        },
+        "runtimeVersion": {
+          "const": "v1.31.1"
+        },
+        "seccompClaimed": {
+          "const": false
+        },
+        "sessionCreation": {
+          "const": "only-after-inspection-pass"
+        },
+        "sessionCreationEstablishesInference": {
+          "const": false
+        },
+        "sessionCreationEstablishesSelection": {
+          "const": false
+        },
+        "siblingVisibility": {
+          "const": "prohibited"
+        },
+        "sshVisibility": {
+          "const": "prohibited"
+        },
+        "stderrBytes": {
+          "const": 262144
+        },
+        "stdoutBytes": {
+          "const": 8192
+        },
+        "tasksMax": {
+          "const": 32
+        },
+        "wallClockSeconds": {
+          "const": 900
+        }
+      },
+      "required": [
+        "addressSpaceBytes",
+        "childFileSizeBytes",
+        "cloudVisibility",
+        "cpuSeconds",
+        "customOpLibrary",
+        "dependencyClosure",
+        "executed",
+        "homeVisibility",
+        "memoryMaxBytes",
+        "networkDenial",
+        "openFiles",
+        "priorResultVisibility",
+        "profileId",
+        "profileVersion",
+        "provider",
+        "providerPlugin",
+        "readOnlyVerifiedMounts",
+        "run",
+        "runtimeVersion",
+        "seccompClaimed",
+        "sessionCreation",
+        "sessionCreationEstablishesInference",
+        "sessionCreationEstablishesSelection",
+        "siblingVisibility",
+        "sshVisibility",
+        "stderrBytes",
+        "stdoutBytes",
+        "tasksMax",
+        "wallClockSeconds"
+      ],
+      "type": "object"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "networkPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedDeliveryHost": {
+          "const": "us.aws.cdn.hf.co"
+        },
+        "allowedInitialHost": {
+          "const": "huggingface.co"
+        },
+        "authentication": {
+          "const": "prohibited"
+        },
+        "cookies": {
+          "const": "prohibited"
+        },
+        "credentials": {
+          "const": "prohibited"
+        },
+        "deliveryHostDifference": {
+          "const": "stop-before-body"
+        },
+        "deliveryHostPreflightStatus": {
+          "const": "not-observed"
+        },
+        "httpDowngrade": {
+          "const": "prohibited"
+        },
+        "httpsOnly": {
+          "const": true
+        },
+        "maxRedirects": {
+          "const": 1
+        },
+        "redirectLoop": {
+          "const": "prohibited"
+        },
+        "scheme": {
+          "const": "https"
+        },
+        "signedUrlPersistence": {
+          "const": "prohibited"
+        },
+        "unexpectedHost": {
+          "const": "prohibited"
+        }
+      },
+      "required": [
+        "allowedDeliveryHost",
+        "allowedInitialHost",
+        "authentication",
+        "cookies",
+        "credentials",
+        "deliveryHostDifference",
+        "deliveryHostPreflightStatus",
+        "httpDowngrade",
+        "httpsOnly",
+        "maxRedirects",
+        "redirectLoop",
+        "scheme",
+        "signedUrlPersistence",
+        "unexpectedHost"
+      ],
+      "type": "object"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "planStatus": {
+      "const": "awaiting-operator-approval"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promotionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized": {
+          "const": false
+        },
+        "copyFallback": {
+          "const": "prohibited"
+        },
+        "existingDestination": {
+          "const": "refuse"
+        },
+        "historicalDeletion": {
+          "const": "prohibited"
+        },
+        "method": {
+          "const": "same-filesystem-atomic-no-replace-rename"
+        },
+        "readOnlyAfterPromotion": {
+          "const": true
+        }
+      },
+      "required": [
+        "authorized",
+        "copyFallback",
+        "existingDestination",
+        "historicalDeletion",
+        "method",
+        "readOnlyAfterPromotion"
+      ],
+      "type": "object"
+    },
+    "proposedRoots": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "const": false
+            },
+            "pathCommitted": {
+              "const": false
+            },
+            "rootClass": {
+              "const": "model-quarantine"
+            }
+          },
+          "required": [
+            "created",
+            "pathCommitted",
+            "rootClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "const": false
+            },
+            "pathCommitted": {
+              "const": false
+            },
+            "rootClass": {
+              "const": "model-verified"
+            }
+          },
+          "required": [
+            "created",
+            "pathCommitted",
+            "rootClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "const": false
+            },
+            "pathCommitted": {
+              "const": false
+            },
+            "rootClass": {
+              "const": "result"
+            }
+          },
+          "required": [
+            "created",
+            "pathCommitted",
+            "rootClass"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "protocol": {
+      "additionalProperties": false,
+      "properties": {
+        "canonicalTemplateSha256": {
+          "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+        },
+        "clockFormat": {
+          "const": "%d %B %Y"
+        },
+        "clockInstant": {
+          "const": "2026-01-01T00:00:00Z"
+        },
+        "clockOutput": {
+          "const": "01 January 2026"
+        },
+        "locale": {
+          "const": "C"
+        },
+        "protocolDigest": {
+          "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+        },
+        "protocolVersion": {
+          "const": "patchpilot-rendering-protocol-1.0.0"
+        },
+        "reasoningMode": {
+          "const": "/no_think"
+        },
+        "rendererSourceSha256": {
+          "const": "a4c9d4eabab4a06558d512b5f2959be80f2c06e2f98f8a360b562f8787e90237"
+        },
+        "supportedSubsetIdentity": {
+          "const": "6270a4391164bc456390701ebf460db0da2929ce928781b58998cde84534901f"
+        },
+        "timezone": {
+          "const": "UTC"
+        }
+      },
+      "required": [
+        "canonicalTemplateSha256",
+        "clockFormat",
+        "clockInstant",
+        "clockOutput",
+        "locale",
+        "protocolDigest",
+        "protocolVersion",
+        "reasoningMode",
+        "rendererSourceSha256",
+        "supportedSubsetIdentity",
+        "timezone"
+      ],
+      "type": "object"
+    },
+    "recoveryPolicy": {
+      "items": false,
+      "maxItems": 28,
+      "minItems": 28,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "remain-planned"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "planned"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "remain-awaiting-approval"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "awaiting-operator-approval"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "recheck-preflight-before-transfer"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "approved"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reject-partial-file-and-require-new-attempt"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "transferring"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reverify-digests-before-continuing"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "transferred"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reject-incomplete-verification"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "verifying"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "require-inspection-before-session"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "verified-unsealed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "require-complete-inspection"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "inspecting"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "do-not-infer-pass-from-presence"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "load-proof-pending"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "require-complete-reseal-before-promotion"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "load-proof-passed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "promote-only-after-valid-seal"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "sealed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "rename-only-when-destination-absent"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "promotion-ready"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "terminal-success-retain-artifacts"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "promoted"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "approval-withheld"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "preflight-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "transfer-rejected"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "size-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "upstream-identity-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "local-digest-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "inventory-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "external-data-escape"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "inspection-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "custom-operator-unresolved"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "provider-unresolved"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "load-proof-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "seal-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "promotion-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sealPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "bindsAttemptId": {
+          "const": true
+        },
+        "bindsAuthorityState": {
+          "const": true
+        },
+        "bindsFileDigests": {
+          "const": true
+        },
+        "bindsGraphInspectionDigest": {
+          "const": true
+        },
+        "bindsLoadProofDigest": {
+          "const": true
+        },
+        "bindsPlanDigest": {
+          "const": true
+        },
+        "bindsProtocolDigest": {
+          "const": true
+        },
+        "issued": {
+          "const": false
+        },
+        "requiredBefore": {
+          "items": false,
+          "maxItems": 10,
+          "minItems": 10,
+          "prefixItems": [
+            {
+              "const": "exact-inventory-and-size-closure"
+            },
+            {
+              "const": "local-sha256"
+            },
+            {
+              "const": "upstream-identity-matches"
+            },
+            {
+              "const": "license-and-notice-evidence"
+            },
+            {
+              "const": "canonical-template-match"
+            },
+            {
+              "const": "graph-inspection-pass"
+            },
+            {
+              "const": "external-data-confinement-pass"
+            },
+            {
+              "const": "no-run-load-proof-pass"
+            },
+            {
+              "const": "cleanup-pass"
+            },
+            {
+              "const": "immutable-evidence-write"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "bindsAttemptId",
+        "bindsAuthorityState",
+        "bindsFileDigests",
+        "bindsGraphInspectionDigest",
+        "bindsLoadProofDigest",
+        "bindsPlanDigest",
+        "bindsProtocolDigest",
+        "issued",
+        "requiredBefore"
+      ],
+      "type": "object"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "transferBegun": {
+      "const": false
+    },
+    "transferPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregateHardMaximumBytes": {
+          "const": 2854440223
+        },
+        "archiveExtraction": {
+          "const": "prohibited"
+        },
+        "authenticationHeaders": {
+          "const": "prohibited"
+        },
+        "automaticRetries": {
+          "const": 0
+        },
+        "connectTimeoutSeconds": {
+          "const": 30
+        },
+        "contentLengthMismatch": {
+          "const": "reject-before-body"
+        },
+        "cookies": {
+          "const": "prohibited"
+        },
+        "decompression": {
+          "const": "prohibited"
+        },
+        "fsyncBeforeSeal": {
+          "const": true
+        },
+        "headerTimeoutBinding": {
+          "const": "track8a-stall-timeout-bounds-header-receipt"
+        },
+        "headerTimeoutSeconds": {
+          "const": 120
+        },
+        "httpDowngrade": {
+          "const": "prohibited"
+        },
+        "idleTimeoutBinding": {
+          "const": "track8a-stall-timeout-bounds-idle-reads"
+        },
+        "idleTimeoutSeconds": {
+          "const": 120
+        },
+        "localStreamingSha256": {
+          "const": true
+        },
+        "overwrite": {
+          "const": "prohibited"
+        },
+        "partialFileReuse": {
+          "const": "prohibited"
+        },
+        "perFileHardMaximum": {
+          "const": "expected-bytes"
+        },
+        "persistedCredentials": {
+          "const": "prohibited"
+        },
+        "processCreation": {
+          "const": "o-creat-o-excl-o-nofollow"
+        },
+        "resume": {
+          "const": "prohibited"
+        },
+        "serial": {
+          "const": true
+        },
+        "signedUrlPersistence": {
+          "const": "prohibited"
+        },
+        "streaming": {
+          "const": "direct-into-unique-quarantine-file"
+        },
+        "timeoutAuthority": {
+          "const": "track8a-controlled-artifact-acquisition"
+        },
+        "track8aAutomaticRetryAdopted": {
+          "const": false
+        },
+        "track8aAutomaticRetryLimit": {
+          "const": 2
+        },
+        "track8aMaxRedirects": {
+          "const": 2
+        },
+        "track8aMaxRedirectsAdopted": {
+          "const": false
+        },
+        "wholeTransferTimeoutBinding": {
+          "const": "track8a-candidate-file-limit"
+        },
+        "wholeTransferTimeoutSeconds": {
+          "const": 2700
+        }
+      },
+      "required": [
+        "aggregateHardMaximumBytes",
+        "archiveExtraction",
+        "authenticationHeaders",
+        "automaticRetries",
+        "connectTimeoutSeconds",
+        "contentLengthMismatch",
+        "cookies",
+        "decompression",
+        "fsyncBeforeSeal",
+        "headerTimeoutBinding",
+        "headerTimeoutSeconds",
+        "httpDowngrade",
+        "idleTimeoutBinding",
+        "idleTimeoutSeconds",
+        "localStreamingSha256",
+        "overwrite",
+        "partialFileReuse",
+        "perFileHardMaximum",
+        "persistedCredentials",
+        "processCreation",
+        "resume",
+        "serial",
+        "signedUrlPersistence",
+        "streaming",
+        "timeoutAuthority",
+        "track8aAutomaticRetryAdopted",
+        "track8aAutomaticRetryLimit",
+        "track8aMaxRedirects",
+        "track8aMaxRedirectsAdopted",
+        "wholeTransferTimeoutBinding",
+        "wholeTransferTimeoutSeconds"
+      ],
+      "type": "object"
+    },
+    "weightedScore": {
+      "const": null
+    },
+    "zeroByteTransfer": {
+      "const": true
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "actualFreeBytes",
+    "actualFreeSpaceStatus",
+    "calibrationStatus",
+    "candidateExecuted",
+    "candidateIdentity",
+    "checkpointDigest",
+    "checkpointStatus",
+    "cleanupPolicy",
+    "comparisonWinner",
+    "disposition",
+    "empiricalScreenPassed",
+    "externalRootCreated",
+    "files",
+    "freeSpaceFloorBytes",
+    "governance",
+    "graphInspectionPolicy",
+    "graphLoaded",
+    "licenseEvidence",
+    "loadProofPolicy",
+    "modelSessionCreated",
+    "networkPolicy",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "planStatus",
+    "productionReady",
+    "promotionPolicy",
+    "proposedRoots",
+    "protocol",
+    "recoveryPolicy",
+    "runInvoked",
+    "schemaVersion",
+    "sealPolicy",
+    "selectionOutcome",
+    "sessionId",
+    "transferBegun",
+    "transferPolicy",
+    "weightedScore",
+    "zeroByteTransfer"
+  ],
+  "title": "SmolLM3 acquisition operator checkpoint",
+  "type": "object"
+}

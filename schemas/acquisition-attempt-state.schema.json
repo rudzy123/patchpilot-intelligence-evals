@@ -1,0 +1,1721 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-attempt-state:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "ambiguousRecovery": {
+      "const": "operator-review"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "attemptIssued": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "consumedAttemptReuse": {
+      "const": "prohibited"
+    },
+    "currentState": {
+      "const": "not-issued"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "evidenceLog": {
+      "items": false,
+      "maxItems": 0,
+      "type": "array"
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "failureStates": {
+      "items": false,
+      "maxItems": 15,
+      "minItems": 15,
+      "prefixItems": [
+        {
+          "const": "approval-withheld"
+        },
+        {
+          "const": "preflight-failed"
+        },
+        {
+          "const": "transfer-rejected"
+        },
+        {
+          "const": "size-mismatch"
+        },
+        {
+          "const": "upstream-identity-mismatch"
+        },
+        {
+          "const": "local-digest-mismatch"
+        },
+        {
+          "const": "inventory-mismatch"
+        },
+        {
+          "const": "external-data-escape"
+        },
+        {
+          "const": "inspection-failed"
+        },
+        {
+          "const": "custom-operator-unresolved"
+        },
+        {
+          "const": "provider-unresolved"
+        },
+        {
+          "const": "load-proof-failed"
+        },
+        {
+          "const": "seal-failed"
+        },
+        {
+          "const": "promotion-failed"
+        },
+        {
+          "const": "cleanup-required"
+        }
+      ],
+      "type": "array"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "120682556ce5e10f747b3bc90cb59edc37580b7dc83b7880511f2639a00a3bba"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "monotonic": {
+      "const": true
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "overwrite": {
+      "const": "prohibited"
+    },
+    "partialFile": {
+      "const": "prohibited"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "recoveryPolicy": {
+      "items": false,
+      "maxItems": 28,
+      "minItems": 28,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "remain-planned"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "planned"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "remain-awaiting-approval"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "awaiting-operator-approval"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "recheck-preflight-before-transfer"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "approved"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reject-partial-file-and-require-new-attempt"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "transferring"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reverify-digests-before-continuing"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "transferred"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reject-incomplete-verification"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "verifying"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "require-inspection-before-session"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "verified-unsealed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "require-complete-inspection"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "inspecting"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "do-not-infer-pass-from-presence"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "load-proof-pending"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "require-complete-reseal-before-promotion"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "load-proof-passed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "promote-only-after-valid-seal"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "sealed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "rename-only-when-destination-absent"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "promotion-ready"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "terminal-success-retain-artifacts"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "promoted"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "approval-withheld"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "preflight-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "transfer-rejected"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "size-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "upstream-identity-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "local-digest-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "inventory-mismatch"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "external-data-escape"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "inspection-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "custom-operator-unresolved"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "provider-unresolved"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "load-proof-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "seal-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "promotion-failed"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "preserve-evidence-and-require-operator-review"
+            },
+            "inferSuccessFromPresence": {
+              "const": false
+            },
+            "operatorReviewWhenAmbiguous": {
+              "const": true
+            },
+            "promoteFromRecovery": {
+              "const": false
+            },
+            "reuseConsumedAttempt": {
+              "const": false
+            },
+            "state": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "action",
+            "inferSuccessFromPresence",
+            "operatorReviewWhenAmbiguous",
+            "promoteFromRecovery",
+            "reuseConsumedAttempt",
+            "state"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "successStates": {
+      "items": false,
+      "maxItems": 13,
+      "minItems": 13,
+      "prefixItems": [
+        {
+          "const": "planned"
+        },
+        {
+          "const": "awaiting-operator-approval"
+        },
+        {
+          "const": "approved"
+        },
+        {
+          "const": "transferring"
+        },
+        {
+          "const": "transferred"
+        },
+        {
+          "const": "verifying"
+        },
+        {
+          "const": "verified-unsealed"
+        },
+        {
+          "const": "inspecting"
+        },
+        {
+          "const": "load-proof-pending"
+        },
+        {
+          "const": "load-proof-passed"
+        },
+        {
+          "const": "sealed"
+        },
+        {
+          "const": "promotion-ready"
+        },
+        {
+          "const": "promoted"
+        }
+      ],
+      "type": "array"
+    },
+    "transitions": {
+      "items": false,
+      "maxItems": 36,
+      "minItems": 36,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "planned"
+            },
+            "to": {
+              "const": "awaiting-operator-approval"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "awaiting-operator-approval"
+            },
+            "to": {
+              "const": "approved"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "approved"
+            },
+            "to": {
+              "const": "transferring"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "transferring"
+            },
+            "to": {
+              "const": "transferred"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "transferred"
+            },
+            "to": {
+              "const": "verifying"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verifying"
+            },
+            "to": {
+              "const": "verified-unsealed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verified-unsealed"
+            },
+            "to": {
+              "const": "inspecting"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "inspecting"
+            },
+            "to": {
+              "const": "load-proof-pending"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "load-proof-pending"
+            },
+            "to": {
+              "const": "load-proof-passed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "load-proof-passed"
+            },
+            "to": {
+              "const": "sealed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "sealed"
+            },
+            "to": {
+              "const": "promotion-ready"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "promotion-ready"
+            },
+            "to": {
+              "const": "promoted"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "awaiting-operator-approval"
+            },
+            "to": {
+              "const": "approval-withheld"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "approved"
+            },
+            "to": {
+              "const": "preflight-failed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "transferring"
+            },
+            "to": {
+              "const": "transfer-rejected"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "transferring"
+            },
+            "to": {
+              "const": "size-mismatch"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verifying"
+            },
+            "to": {
+              "const": "size-mismatch"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verifying"
+            },
+            "to": {
+              "const": "upstream-identity-mismatch"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verifying"
+            },
+            "to": {
+              "const": "local-digest-mismatch"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verifying"
+            },
+            "to": {
+              "const": "inventory-mismatch"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "inspecting"
+            },
+            "to": {
+              "const": "external-data-escape"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "inspecting"
+            },
+            "to": {
+              "const": "inspection-failed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "inspecting"
+            },
+            "to": {
+              "const": "custom-operator-unresolved"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "inspecting"
+            },
+            "to": {
+              "const": "provider-unresolved"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "load-proof-pending"
+            },
+            "to": {
+              "const": "load-proof-failed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "load-proof-passed"
+            },
+            "to": {
+              "const": "seal-failed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "promotion-ready"
+            },
+            "to": {
+              "const": "promotion-failed"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "transferring"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "transferred"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verifying"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "verified-unsealed"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "inspecting"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "load-proof-pending"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "load-proof-passed"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "sealed"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "const": "promotion-ready"
+            },
+            "to": {
+              "const": "cleanup-required"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "ambiguousRecovery",
+    "attemptId",
+    "attemptIssued",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "consumedAttemptReuse",
+    "currentState",
+    "empiricalScreenPassed",
+    "evidenceLog",
+    "externalRootCreated",
+    "failureStates",
+    "graphLoaded",
+    "identityDigest",
+    "modelSessionCreated",
+    "monotonic",
+    "operatorApproval",
+    "overwrite",
+    "partialFile",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "recoveryPolicy",
+    "runInvoked",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "successStates",
+    "transitions",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 acquisition attempt state template",
+  "type": "object"
+}

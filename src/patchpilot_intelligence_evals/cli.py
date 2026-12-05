@@ -239,6 +239,9 @@ from patchpilot_intelligence_evals.track12b_review_cli import register as regist
 from patchpilot_intelligence_evals.track12c_review_cli import VALIDATION as TRACK12C_VALIDATION
 from patchpilot_intelligence_evals.track12c_review_cli import handle as handle_track12c
 from patchpilot_intelligence_evals.track12c_review_cli import register as register_track12c
+from patchpilot_intelligence_evals.track12d_review_cli import VALIDATION as TRACK12D_VALIDATION
+from patchpilot_intelligence_evals.track12d_review_cli import handle as handle_track12d
+from patchpilot_intelligence_evals.track12d_review_cli import register as register_track12d
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -371,6 +374,7 @@ def _parser() -> argparse.ArgumentParser:
     register_track12a(commands)
     register_track12b(commands)
     register_track12c(commands)
+    register_track12d(commands)
     register_diagnostic(commands)
     return parser
 
@@ -462,6 +466,8 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12b(args.command, args))
             if args.command in TRACK12C_VALIDATION:
                 return _summary(handle_track12c(args.command, args))
+            if args.command in TRACK12D_VALIDATION:
+                return _summary(handle_track12d(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
