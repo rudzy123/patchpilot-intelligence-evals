@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:historical-integrity-policy:v1",
+  "additionalProperties": false,
+  "properties": {
+    "chmodProhibited": {
+      "const": true
+    },
+    "controls": {
+      "additionalProperties": false,
+      "properties": {
+        "cleanupScope": {
+          "const": "opened-attempt-directory-identity"
+        },
+        "evidenceIntegrity": {
+          "const": "validate-sealed-identities"
+        },
+        "historicalCandidateMounted": {
+          "const": false
+        },
+        "historicalWriteAuthority": {
+          "const": false
+        },
+        "hostPermissionRole": {
+          "const": "observation-only"
+        },
+        "payloadIntegrity": {
+          "const": "recompute-and-compare-manifests"
+        },
+        "retainedRuntimeMount": {
+          "const": "read-only-only-if-reuse-selected"
+        }
+      },
+      "required": [
+        "cleanupScope",
+        "evidenceIntegrity",
+        "historicalCandidateMounted",
+        "historicalWriteAuthority",
+        "hostPermissionRole",
+        "payloadIntegrity",
+        "retainedRuntimeMount"
+      ],
+      "type": "object"
+    },
+    "historicalMutation": {
+      "const": false
+    },
+    "hostWriteBitsArePassFail": {
+      "const": false
+    },
+    "policyDigest": {
+      "const": "161070c30798b093d4155c08b62c3432d99cdd40999c3e5179738c9b974b1268"
+    },
+    "recordKind": {
+      "const": "historical-integrity-policy"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    }
+  },
+  "required": [
+    "chmodProhibited",
+    "controls",
+    "historicalMutation",
+    "hostWriteBitsArePassFail",
+    "policyDigest",
+    "recordKind",
+    "schemaVersion"
+  ],
+  "title": "Historical artifact integrity policy",
+  "type": "object"
+}

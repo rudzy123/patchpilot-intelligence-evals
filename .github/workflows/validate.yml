@@ -419,6 +419,11 @@ jobs:
           uv run patchpilot-evals track12e-acquisition-preflight-validation
           uv run patchpilot-evals track12e-implementation-review-validation
 
+      - name: Validate the corrected SmolLM3 acquisition plan
+        run: |
+          uv run patchpilot-evals corrected-acquisition-plan-validation
+          uv run patchpilot-evals track12f-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 
