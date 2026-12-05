@@ -1,0 +1,452 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:quarantined-inventory:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "decompression": {
+      "const": "prohibited"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "expectedFileCount": {
+      "const": 8
+    },
+    "expectedLogicalBytes": {
+      "const": 2854440223
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "files": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "expectedBytes": {
+              "const": 300023
+            },
+            "expectedLocalSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "expectedBytes": {
+              "const": 2842501120
+            },
+            "expectedLocalSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx_data"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-tokenizer-payload"
+            },
+            "expectedBytes": {
+              "const": 11574059
+            },
+            "expectedLocalSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer.json"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 56919
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer_config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-template-evidence"
+            },
+            "expectedBytes": {
+              "const": 5575
+            },
+            "expectedLocalSha256": {
+              "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/chat_template.jinja"
+            },
+            "upstreamIdentity": {
+              "const": "canonical-template-digest"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 2056
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 289
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/special_tokens_map.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 182
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "localSha256Required": {
+              "const": true
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "sourceUrl": {
+              "const": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/generation_config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "localSha256Required",
+            "path",
+            "sourceUrl",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "037a607f58eb52ae5d0b49ac106b3eec96f56cc3f8ca284323322d6f7bc53c1a"
+    },
+    "linkPolicy": {
+      "const": "reject"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "observedFileCount": {
+      "const": 0
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "overwrite": {
+      "const": "prohibited"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "status": {
+      "const": "not-transferred"
+    },
+    "unexpectedFile": {
+      "const": "reject"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "decompression",
+    "empiricalScreenPassed",
+    "expectedFileCount",
+    "expectedLogicalBytes",
+    "externalRootCreated",
+    "files",
+    "graphLoaded",
+    "identityDigest",
+    "linkPolicy",
+    "modelSessionCreated",
+    "observedFileCount",
+    "operatorApproval",
+    "overwrite",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "runInvoked",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "status",
+    "unexpectedFile",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 quarantined inventory template",
+  "type": "object"
+}

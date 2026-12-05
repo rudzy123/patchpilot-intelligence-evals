@@ -1,0 +1,227 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:no-run-graph-inspection:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "decision": {
+      "const": "not-run"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "graphInspectionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "absolutePath": {
+          "const": "prohibited"
+        },
+        "allowedExternalLocations": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "model_q4.onnx_data"
+            },
+            {
+              "const": "onnx/model_q4.onnx_data"
+            }
+          ],
+          "type": "array"
+        },
+        "beforePromotion": {
+          "const": true
+        },
+        "beforeSessionCreation": {
+          "const": true
+        },
+        "customOperatorUnresolved": {
+          "const": "blocks-load-proof-and-promotion"
+        },
+        "executed": {
+          "const": false
+        },
+        "externalDataEscape": {
+          "const": "blocks-load-proof-and-promotion"
+        },
+        "externalDataFilename": {
+          "const": "onnx/model_q4.onnx_data"
+        },
+        "parentTraversal": {
+          "const": "prohibited"
+        },
+        "providerUnresolved": {
+          "const": "blocks-load-proof-and-promotion"
+        },
+        "requiredEvidence": {
+          "items": false,
+          "maxItems": 17,
+          "minItems": 17,
+          "prefixItems": [
+            {
+              "const": "parse-success"
+            },
+            {
+              "const": "onnx-ir-version"
+            },
+            {
+              "const": "opset-versions"
+            },
+            {
+              "const": "input-names-shapes-ranks-dtypes"
+            },
+            {
+              "const": "output-names-shapes-ranks-dtypes"
+            },
+            {
+              "const": "initializers"
+            },
+            {
+              "const": "external-data-references"
+            },
+            {
+              "const": "external-data-filename"
+            },
+            {
+              "const": "relative-path-confinement"
+            },
+            {
+              "const": "custom-domains"
+            },
+            {
+              "const": "custom-operators"
+            },
+            {
+              "const": "quantization-operators"
+            },
+            {
+              "const": "kv-cache-interface"
+            },
+            {
+              "const": "logits-output"
+            },
+            {
+              "const": "dynamic-dimensions"
+            },
+            {
+              "const": "provider-requirements"
+            },
+            {
+              "const": "graph-external-data-completeness"
+            }
+          ],
+          "type": "array"
+        },
+        "run": {
+          "const": "prohibited"
+        },
+        "unexpectedExternalData": {
+          "const": "blocks-load-proof-and-promotion"
+        }
+      },
+      "required": [
+        "absolutePath",
+        "allowedExternalLocations",
+        "beforePromotion",
+        "beforeSessionCreation",
+        "customOperatorUnresolved",
+        "executed",
+        "externalDataEscape",
+        "externalDataFilename",
+        "parentTraversal",
+        "providerUnresolved",
+        "requiredEvidence",
+        "run",
+        "unexpectedExternalData"
+      ],
+      "type": "object"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "358b7668f352ef30350b838fcdd34816a904517e3a2f962343d6086e9318a885"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "status": {
+      "const": "not-performed"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "decision",
+    "empiricalScreenPassed",
+    "externalRootCreated",
+    "graphInspectionPolicy",
+    "graphLoaded",
+    "identityDigest",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "runInvoked",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "status",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 no-Run graph inspection template",
+  "type": "object"
+}

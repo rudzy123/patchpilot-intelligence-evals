@@ -1,0 +1,138 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:candidate-verification-seal:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "ec17d29f8de8630a2d553d3d13feaf1b1c6092f181277e2262d93f1dc13e77d1"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "requiredBefore": {
+      "items": false,
+      "maxItems": 10,
+      "minItems": 10,
+      "prefixItems": [
+        {
+          "const": "exact-inventory-and-size-closure"
+        },
+        {
+          "const": "local-sha256"
+        },
+        {
+          "const": "upstream-identity-matches"
+        },
+        {
+          "const": "license-and-notice-evidence"
+        },
+        {
+          "const": "canonical-template-match"
+        },
+        {
+          "const": "graph-inspection-pass"
+        },
+        {
+          "const": "external-data-confinement-pass"
+        },
+        {
+          "const": "no-run-load-proof-pass"
+        },
+        {
+          "const": "cleanup-pass"
+        },
+        {
+          "const": "immutable-evidence-write"
+        }
+      ],
+      "type": "array"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sealDigest": {
+      "const": "not-issued"
+    },
+    "sealStatus": {
+      "const": "not-issued"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12d"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "empiricalScreenPassed",
+    "externalRootCreated",
+    "graphLoaded",
+    "identityDigest",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "requiredBefore",
+    "runInvoked",
+    "schemaVersion",
+    "sealDigest",
+    "sealStatus",
+    "selectionOutcome",
+    "sessionId",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 candidate verification seal template",
+  "type": "object"
+}

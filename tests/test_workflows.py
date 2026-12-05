@@ -547,6 +547,16 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "patchpilot-protocol-rendering-identity-validation",
         "rendering-protocol-readiness-validation",
         "track12c-implementation-review-validation",
+        "smollm3-acquisition-plan-validation",
+        "acquisition-operator-checkpoint-validation",
+        "acquisition-attempt-state-validation",
+        "quarantined-inventory-validation",
+        "no-run-graph-inspection-validation",
+        "no-run-load-proof-validation",
+        "candidate-verification-seal-validation",
+        "acquisition-promotion-validation",
+        "acquisition-cleanup-validation",
+        "track12d-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -712,6 +722,15 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12c-implementation-review-validation"
     )
     assert contracts.index("track12c-implementation-review-validation") < contracts.index(
+        "smollm3-acquisition-plan-validation"
+    )
+    assert contracts.index("smollm3-acquisition-plan-validation") < contracts.index(
+        "acquisition-cleanup-validation"
+    )
+    assert contracts.index("acquisition-cleanup-validation") < contracts.index(
+        "track12d-implementation-review-validation"
+    )
+    assert contracts.index("track12d-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(
