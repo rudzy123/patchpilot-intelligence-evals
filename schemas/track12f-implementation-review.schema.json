@@ -1,0 +1,1899 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12f-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acceptedResiduals": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "residualId": {
+              "const": "historical-source-constants"
+            },
+            "statement": {
+              "const": "Historical source constants remain only in sealed historical modules."
+            }
+          },
+          "required": [
+            "residualId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "residualId": {
+              "const": "workflow-index-not-rewritten"
+            },
+            "statement": {
+              "const": "The workflow-governance index was not rewritten. The committed index stays not-applied."
+            }
+          },
+          "required": [
+            "residualId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "residualId": {
+              "const": "per-file-retention-classification-unavailable"
+            },
+            "statement": {
+              "const": "Per-file retention classification was unavailable."
+            }
+          },
+          "required": [
+            "residualId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "residualId": {
+              "const": "lfs-etag-is-not-inventory-sha256"
+            },
+            "statement": {
+              "const": "The LFS response ETag is a linked CDN object identity and is not the inventory upstream SHA-256."
+            }
+          },
+          "required": [
+            "residualId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "residualId": {
+              "const": "git-query-value-not-persisted"
+            },
+            "statement": {
+              "const": "The Git query value was not persisted."
+            }
+          },
+          "required": [
+            "residualId",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "arbitrarySubdomainSuffixMatching": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records the corrected SmolLM3 acquisition plan and checkpoint as sealed and awaiting operator approval. It does not authorize operator approval, payload transfer, an attempt id, an external root, acquisition of a runtime, a graph load, a model session, Run, candidate selection, calibration, or production use."
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "onnx"
+        },
+        "inventoryDigest": {
+          "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+        },
+        "inventoryFileCount": {
+          "const": 8
+        },
+        "logicalBytes": {
+          "const": 2854440223
+        },
+        "precision": {
+          "const": "q4"
+        },
+        "protocolDigest": {
+          "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+        },
+        "protocolVersion": {
+          "const": "patchpilot-rendering-protocol-1.0.0"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "responseGovernanceVersion": {
+          "const": "response-contract-governance-1.0.0"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        }
+      },
+      "required": [
+        "format",
+        "inventoryDigest",
+        "inventoryFileCount",
+        "logicalBytes",
+        "precision",
+        "protocolDigest",
+        "protocolVersion",
+        "repository",
+        "responseGovernanceVersion",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "checkpointDigest": {
+      "const": "bbdcc137af2b461d401276d4379100d3d994c0ec7ab1355858b26e14034fd557"
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "disposition": {
+      "const": "corrected-acquisition-plan-sealed-awaiting-operator-approval"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "failureCodes": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "const": "redirect-loop"
+        },
+        {
+          "const": "redirect-limit"
+        },
+        {
+          "const": "route-class-mismatch"
+        },
+        {
+          "const": "unexpected-host"
+        },
+        {
+          "const": "scheme-downgrade"
+        },
+        {
+          "const": "path-identity-mismatch"
+        },
+        {
+          "const": "content-length-mismatch"
+        },
+        {
+          "const": "terminal-status"
+        }
+      ],
+      "type": "array"
+    },
+    "freshRuntimeAcquired": {
+      "const": false
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "getRevalidatesBeforeBody": {
+      "const": true
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "governingDigestsMatched": {
+      "const": true
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalIntegrity": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionWriteAuthority": {
+          "const": false
+        },
+        "cleanupConfinedToOpenedAttemptDirectory": {
+          "const": true
+        },
+        "cleanupIncludesHistoricalRoots": {
+          "const": false
+        },
+        "evidenceManifestUnchanged": {
+          "const": true
+        },
+        "historicalCandidateMounted": {
+          "const": false
+        },
+        "historicalMutation": {
+          "const": false
+        },
+        "historicalRuntimeMounted": {
+          "const": false
+        },
+        "hostWriteBitsRole": {
+          "const": "observation-only"
+        },
+        "parentTraversalRejected": {
+          "const": true
+        },
+        "payloadManifestUnchanged": {
+          "const": true
+        },
+        "policyDigest": {
+          "const": "161070c30798b093d4155c08b62c3432d99cdd40999c3e5179738c9b974b1268"
+        },
+        "symlinkEscapeRejected": {
+          "const": true
+        }
+      },
+      "required": [
+        "acquisitionWriteAuthority",
+        "cleanupConfinedToOpenedAttemptDirectory",
+        "cleanupIncludesHistoricalRoots",
+        "evidenceManifestUnchanged",
+        "historicalCandidateMounted",
+        "historicalMutation",
+        "historicalRuntimeMounted",
+        "hostWriteBitsRole",
+        "parentTraversalRejected",
+        "payloadManifestUnchanged",
+        "policyDigest",
+        "symlinkEscapeRejected"
+      ],
+      "type": "object"
+    },
+    "historicalIntegrityPolicyDigest": {
+      "const": "161070c30798b093d4155c08b62c3432d99cdd40999c3e5179738c9b974b1268"
+    },
+    "historicalPlanDispositionDigest": {
+      "const": "5e83a198d5bc39572f32259bae158b6ca4c8389f0dae40dd90f17b1aa97a3664"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "inventoryDigest": {
+      "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+    },
+    "inventoryFileCount": {
+      "const": 8
+    },
+    "locallyObservedArtifactDigests": {
+      "items": false,
+      "maxItems": 0,
+      "type": "array"
+    },
+    "logicalBytes": {
+      "const": 2854440223
+    },
+    "loopDefinition": {
+      "const": "recurrence of the same normalized request identity within one file's chain"
+    },
+    "loopRule": {
+      "const": "revisit-of-normalized-request-identity"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "normalization": {
+      "additionalProperties": false,
+      "properties": {
+        "compareQueryInMemory": {
+          "const": true
+        },
+        "dotSegmentFreePath": {
+          "const": true
+        },
+        "durableQueryData": {
+          "const": "queryShape"
+        },
+        "effectivePort": {
+          "const": true
+        },
+        "fragmentRemoved": {
+          "const": true
+        },
+        "lowercaseSchemeAndHost": {
+          "const": true
+        },
+        "version": {
+          "const": "route-normalization-1.0.0"
+        }
+      },
+      "required": [
+        "compareQueryInMemory",
+        "dotSegmentFreePath",
+        "durableQueryData",
+        "effectivePort",
+        "fragmentRemoved",
+        "lowercaseSchemeAndHost",
+        "version"
+      ],
+      "type": "object"
+    },
+    "normalizationVersion": {
+      "const": "route-normalization-1.0.0"
+    },
+    "oldPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "cannotAuthorize": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "preflight"
+            },
+            {
+              "const": "attempt"
+            },
+            {
+              "const": "route"
+            },
+            {
+              "const": "transfer"
+            }
+          ],
+          "type": "array"
+        },
+        "dispositionDigest": {
+          "const": "5e83a198d5bc39572f32259bae158b6ca4c8389f0dae40dd90f17b1aa97a3664"
+        },
+        "historicalPlanFileStatus": {
+          "const": "awaiting-operator-approval"
+        },
+        "historicalRecordModified": {
+          "const": false
+        },
+        "planDigest": {
+          "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+        },
+        "remainsValidEvidence": {
+          "const": true
+        },
+        "replacementRewritesHistoricalPlan": {
+          "const": false
+        },
+        "reusable": {
+          "const": false
+        },
+        "status": {
+          "const": "consumed"
+        }
+      },
+      "required": [
+        "cannotAuthorize",
+        "dispositionDigest",
+        "historicalPlanFileStatus",
+        "historicalRecordModified",
+        "planDigest",
+        "remainsValidEvidence",
+        "replacementRewritesHistoricalPlan",
+        "reusable",
+        "status"
+      ],
+      "type": "object"
+    },
+    "oldPlanDispositionDigest": {
+      "const": "5e83a198d5bc39572f32259bae158b6ca4c8389f0dae40dd90f17b1aa97a3664"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "parameterization": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateIdentitySource": {
+          "const": "sealed-historical-plan"
+        },
+        "commitPinsInModuleConstants": {
+          "const": false
+        },
+        "deliveryHostsInModuleConstants": {
+          "const": false
+        },
+        "historicalModulesRemainSealed": {
+          "const": true
+        },
+        "hostConstantsAbsentFromNewModules": {
+          "const": true
+        },
+        "inventorySource": {
+          "const": "sealed-historical-plan"
+        },
+        "outputRecordSource": {
+          "const": "validated-record-path"
+        },
+        "rootPolicySource": {
+          "const": "sealed-historical-plan"
+        },
+        "routeClassSource": {
+          "const": "sealed-route-evidence"
+        },
+        "runtimeBindingSource": {
+          "const": "sealed-review-record"
+        }
+      },
+      "required": [
+        "candidateIdentitySource",
+        "commitPinsInModuleConstants",
+        "deliveryHostsInModuleConstants",
+        "historicalModulesRemainSealed",
+        "hostConstantsAbsentFromNewModules",
+        "inventorySource",
+        "outputRecordSource",
+        "rootPolicySource",
+        "routeClassSource",
+        "runtimeBindingSource"
+      ],
+      "type": "object"
+    },
+    "payloadBodyBytesAccepted": {
+      "const": 0
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "5ca967d251c984cab78bc7924c9df63b600d3b0e733944215678ca686a0aafe0"
+    },
+    "planSchema": {
+      "const": "corrected-acquisition-plan"
+    },
+    "planVersion": {
+      "const": "1.0.0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+    },
+    "protocolVersion": {
+      "const": "patchpilot-rendering-protocol-1.0.0"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "replacementPlanDigest": {
+      "const": "5ca967d251c984cab78bc7924c9df63b600d3b0e733944215678ca686a0aafe0"
+    },
+    "responseGovernanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retentionEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "blocksReplacementPlan": {
+          "const": false
+        },
+        "cleanupTimer": {
+          "const": "active"
+        },
+        "earliestIdentifiedAgeEligibility": {
+          "const": "2026-12-16"
+        },
+        "eligibilityRemeasuredInThisReview": {
+          "const": false
+        },
+        "eligibleFileCount": {
+          "const": 24
+        },
+        "historicalRuntimeReused": {
+          "const": false
+        },
+        "hostPolicyChanged": {
+          "const": false
+        },
+        "lastTrigger": {
+          "const": "2026-12-05 08:20:14 CST"
+        },
+        "nextTrigger": {
+          "const": "2026-12-06 08:20:14 CST"
+        },
+        "perFileClassification": {
+          "const": "unavailable"
+        },
+        "reasonPlanIsNotBlocked": {
+          "const": "historical-runtime-reuse-is-false"
+        },
+        "retainedArtifactTouched": {
+          "const": false
+        },
+        "retainedFileCount": {
+          "const": 40
+        },
+        "tmpfilesRule": {
+          "const": "q /var/tmp 1777 root root 30d"
+        }
+      },
+      "required": [
+        "blocksReplacementPlan",
+        "cleanupTimer",
+        "earliestIdentifiedAgeEligibility",
+        "eligibilityRemeasuredInThisReview",
+        "eligibleFileCount",
+        "historicalRuntimeReused",
+        "hostPolicyChanged",
+        "lastTrigger",
+        "nextTrigger",
+        "perFileClassification",
+        "reasonPlanIsNotBlocked",
+        "retainedArtifactTouched",
+        "retainedFileCount",
+        "tmpfilesRule"
+      ],
+      "type": "object"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-05"
+    },
+    "reviewDigest": {
+      "const": "27d11f04833bf9fd4c8f7c06604001bbfdb818f28e98b22844914a2b8bb97cc6"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "routeClassDriftStopsBeforeBody": {
+      "const": true
+    },
+    "routeClasses": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "maxRedirects": {
+              "const": 1
+            },
+            "name": {
+              "const": "lfs-payload"
+            },
+            "namespace": {
+              "const": "686d355da82c4fc93d31c5d2"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "pathPrefix": {
+              "const": "xet-bridge-us"
+            },
+            "paths": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "onnx/model_q4.onnx"
+                },
+                {
+                  "const": "onnx/model_q4.onnx_data"
+                },
+                {
+                  "const": "tokenizer.json"
+                }
+              ],
+              "type": "array"
+            },
+            "redirectStatus": {
+              "const": 302
+            },
+            "sameHostRedirect": {
+              "const": false
+            },
+            "suffixMatch": {
+              "const": false
+            },
+            "terminalHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "terminalPathRule": {
+              "const": "prefix-namespace-object"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "maxRedirects",
+            "name",
+            "namespace",
+            "originHost",
+            "pathPrefix",
+            "paths",
+            "redirectStatus",
+            "sameHostRedirect",
+            "suffixMatch",
+            "terminalHost",
+            "terminalPathRule",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "maxRedirects": {
+              "const": 1
+            },
+            "name": {
+              "const": "git-metadata"
+            },
+            "namespace": {
+              "const": null
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "pathPrefix": {
+              "const": "api/resolve-cache/models"
+            },
+            "paths": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "tokenizer_config.json"
+                },
+                {
+                  "const": "chat_template.jinja"
+                },
+                {
+                  "const": "config.json"
+                },
+                {
+                  "const": "special_tokens_map.json"
+                },
+                {
+                  "const": "generation_config.json"
+                }
+              ],
+              "type": "array"
+            },
+            "redirectStatus": {
+              "const": 307
+            },
+            "sameHostRedirect": {
+              "const": true
+            },
+            "suffixMatch": {
+              "const": false
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPathRule": {
+              "const": "prefix-repository-revision-artifact"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "maxRedirects",
+            "name",
+            "namespace",
+            "originHost",
+            "pathPrefix",
+            "paths",
+            "redirectStatus",
+            "sameHostRedirect",
+            "suffixMatch",
+            "terminalHost",
+            "terminalPathRule",
+            "terminalStatus"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "routeEvidenceDigest": {
+      "const": "6a530229aac48fba9ad0dccca566194ea914c1d8ad4f9596863d2e0468981204"
+    },
+    "routeFiles": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 300023
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "sha256-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "linked-cdn-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "b08d60cf225fa47f670925502960610f283518bf4afab0cf9903e52608c2b17a"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "lfs-payload"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 302
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "terminalPath": {
+              "const": "/xet-bridge-us/686d355da82c4fc93d31c5d2/b08d60cf225fa47f670925502960610f283518bf4afab0cf9903e52608c2b17a"
+            },
+            "terminalQueryShape": {
+              "const": "signed-redacted"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 2842501120
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "sha256-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "linked-cdn-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "71e1f22ae5c4a7c43ad81aa5297c669e6a7b5c22fee988f7f81b87b511c0b6d2"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx_data"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "lfs-payload"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 302
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "terminalPath": {
+              "const": "/xet-bridge-us/686d355da82c4fc93d31c5d2/71e1f22ae5c4a7c43ad81aa5297c669e6a7b5c22fee988f7f81b87b511c0b6d2"
+            },
+            "terminalQueryShape": {
+              "const": "signed-redacted"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 11574059
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "sha256-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "linked-cdn-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "34538cb968238aa1919186ee7d38e97bb4af7e007ff84e68f983223a8bcf7a9f"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer.json"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "lfs-payload"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 302
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "terminalPath": {
+              "const": "/xet-bridge-us/686d355da82c4fc93d31c5d2/34538cb968238aa1919186ee7d38e97bb4af7e007ff84e68f983223a8bcf7a9f"
+            },
+            "terminalQueryShape": {
+              "const": "signed-redacted"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 56919
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "git-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "git-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "4c19f07d0aa954f1bbd6e9392f4e9fb333b5f15d"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer_config.json"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 307
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPath": {
+              "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/tokenizer_config.json"
+            },
+            "terminalQueryShape": {
+              "const": "non-credential-etag-binding"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 5575
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "git-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "git-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "b0a0ad812c47966a947564e8cb0607374d36286c"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/chat_template.jinja"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 307
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPath": {
+              "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/chat_template.jinja"
+            },
+            "terminalQueryShape": {
+              "const": "non-credential-etag-binding"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 2056
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "git-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "git-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "412b7c049201251bd098e52f0b18b5883871c4bc"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/config.json"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 307
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPath": {
+              "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/config.json"
+            },
+            "terminalQueryShape": {
+              "const": "non-credential-etag-binding"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 289
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "git-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "git-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "190d5624dbbc1ad56f2f34c9d58e03fef7e5328b"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/special_tokens_map.json"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 307
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPath": {
+              "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/special_tokens_map.json"
+            },
+            "terminalQueryShape": {
+              "const": "non-credential-etag-binding"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 182
+            },
+            "etagEqualsInventoryUpstreamSha256": {
+              "const": false
+            },
+            "linkedIdentityKind": {
+              "const": "git-etag"
+            },
+            "linkedIdentityRole": {
+              "const": "git-object-identity"
+            },
+            "linkedIdentityValue": {
+              "const": "5339609fb994a8644fe865353cf0f1d3ee0130c8"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "originPath": {
+              "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/generation_config.json"
+            },
+            "originQueryShape": {
+              "const": "absent"
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "queryValueStored": {
+              "const": false
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            },
+            "statusSequence": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 307
+                },
+                {
+                  "const": 200
+                }
+              ],
+              "type": "array"
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPath": {
+              "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/generation_config.json"
+            },
+            "terminalQueryShape": {
+              "const": "non-credential-etag-binding"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "bodyBytesAccepted",
+            "contentLength",
+            "etagEqualsInventoryUpstreamSha256",
+            "linkedIdentityKind",
+            "linkedIdentityRole",
+            "linkedIdentityValue",
+            "originHost",
+            "originPath",
+            "originQueryShape",
+            "path",
+            "queryValueStored",
+            "routeClass",
+            "statusSequence",
+            "terminalHost",
+            "terminalPath",
+            "terminalQueryShape",
+            "terminalStatus"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "routeObservationAuthorizesTransfer": {
+      "const": false
+    },
+    "routeObservationMethod": {
+      "const": "HEAD"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeDurability": {
+      "additionalProperties": false,
+      "properties": {
+        "acquiredInThisSession": {
+          "const": false
+        },
+        "byteIdentityRemeasured": {
+          "const": false
+        },
+        "closureDigest": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "decision": {
+          "const": "fresh-digest-identical-runtime-required"
+        },
+        "decisionDigest": {
+          "const": "51ccf271307209a29cfffd88b0036dbd74372d30ab9ba1ca392e71005bbc133a"
+        },
+        "freshAcquisitionBoundary": {
+          "const": "later-controlled-acquisition"
+        },
+        "historicalAttemptId": {
+          "const": "rp-c2fe1c88f694fc1e"
+        },
+        "historicalPackageAndClosureMatch": {
+          "const": true
+        },
+        "historicalRuntimeReused": {
+          "const": false
+        },
+        "laterSessionAcquiresExactDigestIdenticalRuntime": {
+          "const": true
+        },
+        "requiredRuntime": {
+          "const": "ONNX Runtime v1.31.1"
+        },
+        "runtimeVersion": {
+          "const": "v1.31.1"
+        },
+        "selectedForReuse": {
+          "const": false
+        },
+        "substituteAuthorized": {
+          "const": false
+        }
+      },
+      "required": [
+        "acquiredInThisSession",
+        "byteIdentityRemeasured",
+        "closureDigest",
+        "decision",
+        "decisionDigest",
+        "freshAcquisitionBoundary",
+        "historicalAttemptId",
+        "historicalPackageAndClosureMatch",
+        "historicalRuntimeReused",
+        "laterSessionAcquiresExactDigestIdenticalRuntime",
+        "requiredRuntime",
+        "runtimeVersion",
+        "selectedForReuse",
+        "substituteAuthorized"
+      ],
+      "type": "object"
+    },
+    "runtimeDurabilityDigest": {
+      "const": "51ccf271307209a29cfffd88b0036dbd74372d30ab9ba1ca392e71005bbc133a"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12f"
+    },
+    "stateMachine": {
+      "additionalProperties": false,
+      "properties": {
+        "historicalPreflightFailedReused": {
+          "const": false
+        },
+        "historicalStateNamesReinterpreted": {
+          "const": false
+        },
+        "postApproval": {
+          "items": false,
+          "maxItems": 11,
+          "minItems": 11,
+          "prefixItems": [
+            {
+              "const": "approved"
+            },
+            {
+              "const": "transferring"
+            },
+            {
+              "const": "transferred"
+            },
+            {
+              "const": "verifying"
+            },
+            {
+              "const": "verified-unsealed"
+            },
+            {
+              "const": "inspecting"
+            },
+            {
+              "const": "load-proof-pending"
+            },
+            {
+              "const": "load-proof-passed"
+            },
+            {
+              "const": "sealed"
+            },
+            {
+              "const": "promotion-ready"
+            },
+            {
+              "const": "promoted"
+            }
+          ],
+          "type": "array"
+        },
+        "preApproval": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "planned"
+            },
+            {
+              "const": "awaiting-operator-approval"
+            }
+          ],
+          "type": "array"
+        },
+        "preApprovalTerminals": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "approval-withheld"
+            },
+            {
+              "const": "preflight-failed-before-approval"
+            },
+            {
+              "const": "retention-precondition-failed"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "historicalPreflightFailedReused",
+        "historicalStateNamesReinterpreted",
+        "postApproval",
+        "preApproval",
+        "preApprovalTerminals"
+      ],
+      "type": "object"
+    },
+    "verdict": {
+      "const": "CORRECTED ACQUISITION PLAN SEALED AWAITING OPERATOR APPROVAL"
+    },
+    "weightedScore": {
+      "const": null
+    },
+    "workflowGovernance": {
+      "additionalProperties": false,
+      "properties": {
+        "committedIndexStatus": {
+          "const": "not-applied"
+        },
+        "enforcement": {
+          "const": "active"
+        },
+        "historicalRecordsRewritten": {
+          "const": false
+        },
+        "indexUpdated": {
+          "const": false
+        },
+        "intendedSlashFormNames": {
+          "items": false,
+          "maxItems": 5,
+          "minItems": 5,
+          "prefixItems": [
+            {
+              "const": "Validation / Quality"
+            },
+            {
+              "const": "Validation / Tests"
+            },
+            {
+              "const": "Validation / Repository Contracts"
+            },
+            {
+              "const": "CodeQL / Analyze"
+            },
+            {
+              "const": "Dependency Review / Dependency Review"
+            }
+          ],
+          "type": "array"
+        },
+        "name": {
+          "const": "Require validation"
+        },
+        "observedContexts": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "Quality"
+            },
+            {
+              "const": "Tests"
+            },
+            {
+              "const": "Repository Contracts"
+            },
+            {
+              "const": "Analyze"
+            },
+            {
+              "const": "Dependency Review"
+            },
+            {
+              "const": "CodeQL"
+            }
+          ],
+          "type": "array"
+        },
+        "observedContextsMatchIntendedSlashFormNames": {
+          "const": false
+        },
+        "requiredChecksWeakened": {
+          "const": false
+        },
+        "residualBlocksPlan": {
+          "const": false
+        },
+        "rulesetId": {
+          "const": 26864084
+        },
+        "rulesetMutatedByThisReview": {
+          "const": false
+        },
+        "updated": {
+          "const": "2026-11-11T16:37:48.525-06:00"
+        }
+      },
+      "required": [
+        "committedIndexStatus",
+        "enforcement",
+        "historicalRecordsRewritten",
+        "indexUpdated",
+        "intendedSlashFormNames",
+        "name",
+        "observedContexts",
+        "observedContextsMatchIntendedSlashFormNames",
+        "requiredChecksWeakened",
+        "residualBlocksPlan",
+        "rulesetId",
+        "rulesetMutatedByThisReview",
+        "updated"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "acceptedResiduals",
+    "acquisitionAuthorized",
+    "acquisitionStatus",
+    "applicability",
+    "arbitrarySubdomainSuffixMatching",
+    "attemptId",
+    "authorizedScope",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateExecuted",
+    "candidateIdentity",
+    "candidateRejected",
+    "checkpointDigest",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "disposition",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalRootCreated",
+    "failureCodes",
+    "freshRuntimeAcquired",
+    "furtherExecutionAuthorized",
+    "getRevalidatesBeforeBody",
+    "governanceVersion",
+    "governingDigestsMatched",
+    "graphLoaded",
+    "historicalIntegrity",
+    "historicalIntegrityPolicyDigest",
+    "historicalPlanDispositionDigest",
+    "installationAuthorized",
+    "inventoryDigest",
+    "inventoryFileCount",
+    "locallyObservedArtifactDigests",
+    "logicalBytes",
+    "loopDefinition",
+    "loopRule",
+    "modelSessionCreated",
+    "normalization",
+    "normalizationVersion",
+    "oldPlan",
+    "oldPlanDispositionDigest",
+    "operatorApproval",
+    "parameterization",
+    "payloadBodyBytesAccepted",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "planSchema",
+    "planVersion",
+    "productionReady",
+    "protocolDigest",
+    "protocolVersion",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "replacementPlanDigest",
+    "responseGovernanceVersion",
+    "resultRootState",
+    "retentionEvidence",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "routeClassDriftStopsBeforeBody",
+    "routeClasses",
+    "routeEvidenceDigest",
+    "routeFiles",
+    "routeObservationAuthorizesTransfer",
+    "routeObservationMethod",
+    "runInvoked",
+    "runtimeDurability",
+    "runtimeDurabilityDigest",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "stateMachine",
+    "verdict",
+    "weightedScore",
+    "workflowGovernance"
+  ],
+  "title": "Track 12F implementation review",
+  "type": "object"
+}

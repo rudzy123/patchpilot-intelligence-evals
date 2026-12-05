@@ -299,6 +299,15 @@ TRACK12E_SCHEMA_NAMES: tuple[str, ...] = (
     "track12e-implementation-review",
 )
 
+# Track 12F corrected acquisition plan. Validators do not transfer a payload or call Run.
+TRACK12F_SCHEMA_NAMES: tuple[str, ...] = (
+    "acquisition-route-evidence",
+    "corrected-acquisition-plan",
+    "corrected-operator-checkpoint",
+    "historical-integrity-policy",
+    "track12f-implementation-review",
+)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -376,6 +385,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12C_SCHEMA_NAMES
     + TRACK12D_SCHEMA_NAMES
     + TRACK12E_SCHEMA_NAMES
+    + TRACK12F_SCHEMA_NAMES
 )
 
 

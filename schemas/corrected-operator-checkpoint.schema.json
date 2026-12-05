@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:corrected-operator-checkpoint:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "actualFreeSpace": {
+      "const": "pending"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "checkpointDigest": {
+      "const": "bbdcc137af2b461d401276d4379100d3d994c0ec7ab1355858b26e14034fd557"
+    },
+    "checkpointStatus": {
+      "const": "awaiting-operator-approval"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalIntegrityDigest": {
+      "const": "161070c30798b093d4155c08b62c3432d99cdd40999c3e5179738c9b974b1268"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "oldPlanReusable": {
+      "const": false
+    },
+    "oldPlanStatus": {
+      "const": "consumed"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "5ca967d251c984cab78bc7924c9df63b600d3b0e733944215678ca686a0aafe0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "proposedRoots": {
+      "const": "pending"
+    },
+    "recordKind": {
+      "const": "corrected-operator-checkpoint"
+    },
+    "routeClassTable": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "maxRedirects": {
+              "const": 1
+            },
+            "name": {
+              "const": "lfs-payload"
+            },
+            "namespace": {
+              "const": "686d355da82c4fc93d31c5d2"
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "pathPrefix": {
+              "const": "xet-bridge-us"
+            },
+            "paths": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "onnx/model_q4.onnx"
+                },
+                {
+                  "const": "onnx/model_q4.onnx_data"
+                },
+                {
+                  "const": "tokenizer.json"
+                }
+              ],
+              "type": "array"
+            },
+            "redirectStatus": {
+              "const": 302
+            },
+            "sameHostRedirect": {
+              "const": false
+            },
+            "suffixMatch": {
+              "const": false
+            },
+            "terminalHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "terminalPathRule": {
+              "const": "prefix-namespace-object"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "maxRedirects",
+            "name",
+            "namespace",
+            "originHost",
+            "pathPrefix",
+            "paths",
+            "redirectStatus",
+            "sameHostRedirect",
+            "suffixMatch",
+            "terminalHost",
+            "terminalPathRule",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "maxRedirects": {
+              "const": 1
+            },
+            "name": {
+              "const": "git-metadata"
+            },
+            "namespace": {
+              "const": null
+            },
+            "originHost": {
+              "const": "huggingface.co"
+            },
+            "pathPrefix": {
+              "const": "api/resolve-cache/models"
+            },
+            "paths": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "tokenizer_config.json"
+                },
+                {
+                  "const": "chat_template.jinja"
+                },
+                {
+                  "const": "config.json"
+                },
+                {
+                  "const": "special_tokens_map.json"
+                },
+                {
+                  "const": "generation_config.json"
+                }
+              ],
+              "type": "array"
+            },
+            "redirectStatus": {
+              "const": 307
+            },
+            "sameHostRedirect": {
+              "const": true
+            },
+            "suffixMatch": {
+              "const": false
+            },
+            "terminalHost": {
+              "const": "huggingface.co"
+            },
+            "terminalPathRule": {
+              "const": "prefix-repository-revision-artifact"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "maxRedirects",
+            "name",
+            "namespace",
+            "originHost",
+            "pathPrefix",
+            "paths",
+            "redirectStatus",
+            "sameHostRedirect",
+            "suffixMatch",
+            "terminalHost",
+            "terminalPathRule",
+            "terminalStatus"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "routeEvidenceDigest": {
+      "const": "6a530229aac48fba9ad0dccca566194ea914c1d8ad4f9596863d2e0468981204"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeDecision": {
+      "const": "fresh-digest-identical-runtime-required"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12f"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "actualFreeSpace",
+    "attemptId",
+    "calibrationStatus",
+    "candidateExecuted",
+    "checkpointDigest",
+    "checkpointStatus",
+    "comparisonWinner",
+    "empiricalScreenPassed",
+    "graphLoaded",
+    "historicalIntegrityDigest",
+    "modelSessionCreated",
+    "oldPlanReusable",
+    "oldPlanStatus",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "proposedRoots",
+    "recordKind",
+    "routeClassTable",
+    "routeEvidenceDigest",
+    "runInvoked",
+    "runtimeDecision",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "weightedScore"
+  ],
+  "title": "Corrected acquisition operator checkpoint",
+  "type": "object"
+}

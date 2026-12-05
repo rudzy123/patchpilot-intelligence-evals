@@ -54,6 +54,18 @@ from patchpilot_intelligence_evals.corpus_continuation_cli import (
 )
 from patchpilot_intelligence_evals.corpus_continuation_cli import handle as handle_continuation
 from patchpilot_intelligence_evals.corpus_continuation_cli import register as register_continuation
+from patchpilot_intelligence_evals.corrected_acquisition_plan import (
+    VALIDATION as TRACK12F_VALIDATION,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_plan import (
+    CorrectedPlanError,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_plan import (
+    handle as handle_track12f,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_plan import (
+    register as register_track12f,
+)
 from patchpilot_intelligence_evals.dependency_architecture_policy import (
     DependencyPolicyError,
     validate_dependency_policy,
@@ -247,6 +259,14 @@ from patchpilot_intelligence_evals.track12e_review_cli import EXECUTE as TRACK12
 from patchpilot_intelligence_evals.track12e_review_cli import VALIDATION as TRACK12E_VALIDATION
 from patchpilot_intelligence_evals.track12e_review_cli import handle as handle_track12e
 from patchpilot_intelligence_evals.track12e_review_cli import register as register_track12e
+from patchpilot_intelligence_evals.track12f_implementation_review import (
+    ReviewError as Track12FReviewError,
+)
+from patchpilot_intelligence_evals.track12f_review_cli import (
+    VALIDATION as TRACK12F_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12f_review_cli import handle as handle_track12f_review
+from patchpilot_intelligence_evals.track12f_review_cli import register as register_track12f_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -381,6 +401,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12c(commands)
     register_track12d(commands)
     register_track12e(commands)
+    register_track12f(commands)
+    register_track12f_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -480,6 +502,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12d(args.command, args))
             if args.command in TRACK12E_VALIDATION:
                 return _summary(handle_track12e(args.command, args))
+            if args.command in TRACK12F_VALIDATION:
+                return _summary(handle_track12f(args.command, args))
+            if args.command in TRACK12F_REVIEW_VALIDATION:
+                return _summary(handle_track12f_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1348,6 +1374,8 @@ def main(argv: list[str] | None = None) -> int:
         LoadProofError,
         CloseoutError,
         PreflightError,
+        CorrectedPlanError,
+        Track12FReviewError,
         PrerequisiteError,
         MeasurementError,
     ):
