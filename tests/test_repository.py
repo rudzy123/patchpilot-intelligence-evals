@@ -224,6 +224,11 @@ _DOCUMENTS = (
     "docs/operations/acquisition-attempt-cleanup.md",
     "docs/provenance/track12d-acquisition-plan.md",
     "docs/provenance/track12d-implementation-review.md",
+    "docs/architecture/operator-controlled-candidate-acquisition.md",
+    "docs/operations/smollm3-controlled-acquisition.md",
+    "docs/operations/track12e-failure-recovery.md",
+    "docs/provenance/track12e-acquisition-evidence.md",
+    "docs/provenance/track12e-implementation-review.md",
 )
 
 
@@ -493,6 +498,8 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals acquisition-promotion-validation",
         "uv run patchpilot-evals acquisition-cleanup-validation",
         "uv run patchpilot-evals track12d-implementation-review-validation",
+        "uv run patchpilot-evals track12e-acquisition-preflight-validation",
+        "uv run patchpilot-evals track12e-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -570,6 +577,8 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals acquisition-promotion-validation",
         "uv run patchpilot-evals acquisition-cleanup-validation",
         "uv run patchpilot-evals track12d-implementation-review-validation",
+        "uv run patchpilot-evals track12e-acquisition-preflight-validation",
+        "uv run patchpilot-evals track12e-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -810,6 +819,9 @@ def test_help_lists_commands() -> None:
     assert "acquisition-promotion-validation" in text
     assert "acquisition-cleanup-validation" in text
     assert "track12d-implementation-review-validation" in text
+    assert "track12e-acquisition-preflight-validation" in text
+    assert "track12e-implementation-review-validation" in text
+    assert "track12e-host-preflight" in text
     assert "workflow-policy-validation" in text
     assert "dependency-architecture-policy-validation" in text
 

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-preflight:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": true
+    },
+    "attemptConsumed": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityCommit": {
+      "const": "8e2f72373f18d6f5a7ba8d6d05aff781f7c63431"
+    },
+    "authorityParent": {
+      "const": "4aa2e74e5f93c833ee888dbbfdb6fb09ce7e65c1"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "cleanupAuthorized": {
+      "const": false
+    },
+    "cleanupScope": {
+      "const": "attempt-root-only"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "connectTimeoutSeconds": {
+      "const": 30
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "freeSpaceFloorBytes": {
+      "const": 7614409548
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "headerTimeoutSeconds": {
+      "const": 120
+    },
+    "hostEvidenceClass": {
+      "const": "local-execution-evidence"
+    },
+    "hostEvidenceCommitted": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "d8db012873d9de95efdc93615ee1e7b42e02c2df474c7f5f3a0cf26388e8320c"
+    },
+    "idleTimeoutSeconds": {
+      "const": 120
+    },
+    "inventoryDigest": {
+      "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+    },
+    "inventoryFileCount": {
+      "const": 8
+    },
+    "logicalBytes": {
+      "const": 2854440223
+    },
+    "maxRedirects": {
+      "const": 1
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBodyBytesAccepted": {
+      "const": 0
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+    },
+    "recordKind": {
+      "const": "canonical-preflight-authority"
+    },
+    "reviewDigest": {
+      "const": "c5a58a2739180c79c3896bac2a05ca07defa5a3563a49f5272e7b0b7d2737199"
+    },
+    "rootCreated": {
+      "const": false
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sealedDeliveryHost": {
+      "const": "us.aws.cdn.hf.co"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12e"
+    },
+    "track12dCheckpointDigest": {
+      "const": "a57b652ffcaa34d5abf8e4d54ebdd05964b20894d3f35a540dd7e4549a116240"
+    },
+    "weightedScore": {
+      "const": null
+    },
+    "wholeTransferTimeoutSeconds": {
+      "const": 2700
+    },
+    "zeroRetries": {
+      "const": true
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "attemptConsumed",
+    "attemptId",
+    "authorityCommit",
+    "authorityParent",
+    "calibrationStatus",
+    "candidateExecuted",
+    "cleanupAuthorized",
+    "cleanupScope",
+    "comparisonWinner",
+    "connectTimeoutSeconds",
+    "empiricalScreenPassed",
+    "externalRootCreated",
+    "freeSpaceFloorBytes",
+    "graphLoaded",
+    "headerTimeoutSeconds",
+    "hostEvidenceClass",
+    "hostEvidenceCommitted",
+    "identityDigest",
+    "idleTimeoutSeconds",
+    "inventoryDigest",
+    "inventoryFileCount",
+    "logicalBytes",
+    "maxRedirects",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBodyBytesAccepted",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "protocolDigest",
+    "recordKind",
+    "reviewDigest",
+    "rootCreated",
+    "runInvoked",
+    "schemaVersion",
+    "sealedDeliveryHost",
+    "selectionOutcome",
+    "sessionId",
+    "track12dCheckpointDigest",
+    "weightedScore",
+    "wholeTransferTimeoutSeconds",
+    "zeroRetries"
+  ],
+  "title": "Track 12E canonical acquisition preflight authority",
+  "type": "object"
+}

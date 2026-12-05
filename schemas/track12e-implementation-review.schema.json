@@ -1,0 +1,1299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12e-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionDisposition": {
+      "const": "preflight-failed"
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "actualFreeBytes": {
+      "const": 1409849470976
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "architecturalResidual": {
+      "additionalProperties": false,
+      "properties": {
+        "currentRequirement": {
+          "const": "conflates-payload-immutability-metadata-immutability-and-directory-tree-writeability"
+        },
+        "historicalFileChange": {
+          "const": "prohibited"
+        },
+        "laterSession": {
+          "const": "evaluate-process-level-read-only-mount-while-validating-payload-and-seal-immutability"
+        },
+        "policyCorrectionInTrack12e": {
+          "const": false
+        }
+      },
+      "required": [
+        "currentRequirement",
+        "historicalFileChange",
+        "laterSession",
+        "policyCorrectionInTrack12e"
+      ],
+      "type": "object"
+    },
+    "attemptConsumed": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "attemptIdIssued": {
+      "const": false
+    },
+    "authorizedScope": {
+      "const": "This acceptance records the Track 12E preflight failure as a valid fail-closed result. It does not authorize operator approval, payload transfer, an attempt id, an external root, a graph load, a model session, Run, a route-policy change, a replacement plan, candidate selection, calibration, or production use."
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "currentState": {
+      "const": "preflight-failed"
+    },
+    "deliveryEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptRanges": {
+          "const": "bytes"
+        },
+        "acceptedBodyBytes": {
+          "const": 0
+        },
+        "authentication": {
+          "const": "absent"
+        },
+        "contentLengthsMatched": {
+          "const": true
+        },
+        "cookies": {
+          "const": "absent"
+        },
+        "httpsOnly": {
+          "const": true
+        },
+        "method": {
+          "const": "HEAD"
+        },
+        "persistedSignedUrl": {
+          "const": false
+        },
+        "redirectsPerFile": {
+          "const": 1
+        }
+      },
+      "required": [
+        "acceptRanges",
+        "acceptedBodyBytes",
+        "authentication",
+        "contentLengthsMatched",
+        "cookies",
+        "httpsOnly",
+        "method",
+        "persistedSignedUrl",
+        "redirectsPerFile"
+      ],
+      "type": "object"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "failureCodes": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "const": "delivery-host"
+        },
+        {
+          "const": "redirect-loop"
+        },
+        {
+          "const": "historical-root-writable"
+        }
+      ],
+      "type": "array"
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "governingDigestsMatched": {
+      "const": true
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRootEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpointDirectoryWriteEntries": {
+          "const": 13
+        },
+        "checkpointMetadataWriteEntries": {
+          "const": 6
+        },
+        "checkpointPayloadWriteEntries": {
+          "const": 2
+        },
+        "checkpointPayloadWriteEntriesAreRejectionRecords": {
+          "const": true
+        },
+        "historicalRoots": {
+          "const": "outside-cleanup-authority"
+        },
+        "mutationPerformed": {
+          "const": false
+        },
+        "permissionsChanged": {
+          "const": false
+        },
+        "preflightClassification": {
+          "const": "historical-root-writable"
+        },
+        "retainedPayloadFilesHaveWriteBit": {
+          "const": false
+        },
+        "writableDirectories": {
+          "const": 13
+        },
+        "writableJournalsSealsOrReceipts": {
+          "const": 6
+        },
+        "writableRejectionRecords": {
+          "const": 2
+        }
+      },
+      "required": [
+        "checkpointDirectoryWriteEntries",
+        "checkpointMetadataWriteEntries",
+        "checkpointPayloadWriteEntries",
+        "checkpointPayloadWriteEntriesAreRejectionRecords",
+        "historicalRoots",
+        "mutationPerformed",
+        "permissionsChanged",
+        "preflightClassification",
+        "retainedPayloadFilesHaveWriteBit",
+        "writableDirectories",
+        "writableJournalsSealsOrReceipts",
+        "writableRejectionRecords"
+      ],
+      "type": "object"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "inventory": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "expectedBytes": {
+              "const": 300023
+            },
+            "expectedLocalSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-runtime-payload"
+            },
+            "expectedBytes": {
+              "const": 2842501120
+            },
+            "expectedLocalSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-tokenizer-payload"
+            },
+            "expectedBytes": {
+              "const": 11574059
+            },
+            "expectedLocalSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            },
+            "upstreamSha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 56919
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-template-evidence"
+            },
+            "expectedBytes": {
+              "const": 5575
+            },
+            "expectedLocalSha256": {
+              "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "upstreamIdentity": {
+              "const": "canonical-template-digest"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 2056
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 289
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "const": "required-configuration"
+            },
+            "expectedBytes": {
+              "const": 182
+            },
+            "expectedLocalSha256": {
+              "const": null
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            },
+            "upstreamSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "classification",
+            "expectedBytes",
+            "expectedLocalSha256",
+            "path",
+            "upstreamIdentity",
+            "upstreamSha256"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "inventoryDigest": {
+      "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+    },
+    "inventoryFileCount": {
+      "const": 8
+    },
+    "localCheckpointDigest": {
+      "const": "2d712d15ef091510f885b4f93d6c10225d5f9aa04aa7fd979d2be6b483b80550"
+    },
+    "locallyObservedArtifactDigests": {
+      "items": false,
+      "maxItems": 0,
+      "type": "array"
+    },
+    "logicalBytes": {
+      "const": 2854440223
+    },
+    "metadataFiles": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "const": "tokenizer_config.json"
+        },
+        {
+          "const": "chat_template.jinja"
+        },
+        {
+          "const": "config.json"
+        },
+        {
+          "const": "special_tokens_map.json"
+        },
+        {
+          "const": "generation_config.json"
+        }
+      ],
+      "type": "array"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBodyBytesAccepted": {
+      "const": 0
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+    },
+    "postApprovalPhase": {
+      "const": "not-applicable"
+    },
+    "preflightStatus": {
+      "const": "failed"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "replacementAttemptAuthorized": {
+      "const": false
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "retryAuthorized": {
+      "const": false
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-05"
+    },
+    "reviewDigest": {
+      "const": "104fb65939e57d31c3c8326b1e6df534974cf173ec5a5e49aafac11dd1f6fe92"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "routeEvidence": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "accepted"
+            },
+            "authorizerCode": {
+              "const": "ok"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 300023
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 302
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "lfs"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "accepted"
+            },
+            "authorizerCode": {
+              "const": "ok"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 2842501120
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 302
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "lfs"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "accepted"
+            },
+            "authorizerCode": {
+              "const": "ok"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 11574059
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "us.aws.cdn.hf.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 302
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "lfs"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "rejected"
+            },
+            "authorizerCode": {
+              "const": "redirect-loop"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 56919
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "huggingface.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 307
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "rejected"
+            },
+            "authorizerCode": {
+              "const": "redirect-loop"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 5575
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "huggingface.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 307
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "rejected"
+            },
+            "authorizerCode": {
+              "const": "redirect-loop"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 2056
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "huggingface.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 307
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "rejected"
+            },
+            "authorizerCode": {
+              "const": "redirect-loop"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 289
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "huggingface.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 307
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptRanges": {
+              "const": "bytes"
+            },
+            "authorizer": {
+              "const": "rejected"
+            },
+            "authorizerCode": {
+              "const": "redirect-loop"
+            },
+            "bodyBytesAccepted": {
+              "const": 0
+            },
+            "contentLength": {
+              "const": 182
+            },
+            "contentLengthMatches": {
+              "const": true
+            },
+            "deliveryHost": {
+              "const": "huggingface.co"
+            },
+            "deliveryStatus": {
+              "const": 200
+            },
+            "initialStatus": {
+              "const": 307
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "redirectCount": {
+              "const": 1
+            },
+            "routeClass": {
+              "const": "git-metadata"
+            }
+          },
+          "required": [
+            "acceptRanges",
+            "authorizer",
+            "authorizerCode",
+            "bodyBytesAccepted",
+            "contentLength",
+            "contentLengthMatches",
+            "deliveryHost",
+            "deliveryStatus",
+            "initialStatus",
+            "path",
+            "redirectCount",
+            "routeClass"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "routeInterpretation": {
+      "additionalProperties": false,
+      "properties": {
+        "generalHttpSameHost307Then200": {
+          "const": "not-automatically-a-redirect-loop"
+        },
+        "laterSession": {
+          "const": "define-route-classes-and-loop-detection-prospectively"
+        },
+        "silentAuthorizerChange": {
+          "const": "prohibited"
+        },
+        "silentPlanChange": {
+          "const": "prohibited"
+        },
+        "track12dPolicy": {
+          "const": "expected-delivery-route-does-not-authorize-observed-route"
+        },
+        "track12eStop": {
+          "const": "correct"
+        }
+      },
+      "required": [
+        "generalHttpSameHost307Then200",
+        "laterSession",
+        "silentAuthorizerChange",
+        "silentPlanChange",
+        "track12dPolicy",
+        "track12eStop"
+      ],
+      "type": "object"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateAttemptId": {
+          "const": "cd-20b7ceee37a62cba"
+        },
+        "closureDigest": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "closureMatched": {
+          "const": true
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "providerPlugin": {
+          "const": "absent"
+        },
+        "runInvoked": {
+          "const": false
+        },
+        "runtime": {
+          "const": "ONNX Runtime v1.31.1"
+        },
+        "runtimeAttemptId": {
+          "const": "rp-c2fe1c88f694fc1e"
+        },
+        "runtimeVersion": {
+          "const": "v1.31.1"
+        },
+        "sessionCreated": {
+          "const": false
+        }
+      },
+      "required": [
+        "candidateAttemptId",
+        "closureDigest",
+        "closureMatched",
+        "provider",
+        "providerPlugin",
+        "runInvoked",
+        "runtime",
+        "runtimeAttemptId",
+        "runtimeVersion",
+        "sessionCreated"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12e"
+    },
+    "storageEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "actualFreeBytes": {
+          "const": 1409849470976
+        },
+        "deviceIdentity": {
+          "const": "observed-locally-not-canonical-authority"
+        },
+        "freeSpaceStatus": {
+          "const": "meets-floor"
+        },
+        "outsideGit": {
+          "const": true
+        },
+        "outsideSiblingRepositories": {
+          "const": true
+        },
+        "pathChainSymlinkFree": {
+          "const": true
+        },
+        "proposedRootsIssued": {
+          "const": false
+        },
+        "requiredFloorBytes": {
+          "const": 7614409548
+        },
+        "rootsCreated": {
+          "const": false
+        },
+        "sameDevice": {
+          "const": true
+        }
+      },
+      "required": [
+        "actualFreeBytes",
+        "deviceIdentity",
+        "freeSpaceStatus",
+        "outsideGit",
+        "outsideSiblingRepositories",
+        "pathChainSymlinkFree",
+        "proposedRootsIssued",
+        "requiredFloorBytes",
+        "rootsCreated",
+        "sameDevice"
+      ],
+      "type": "object"
+    },
+    "tasksFourThroughEightExecuted": {
+      "const": false
+    },
+    "track12dCheckpointDigest": {
+      "const": "a57b652ffcaa34d5abf8e4d54ebdd05964b20894d3f35a540dd7e4549a116240"
+    },
+    "track12dReviewDigest": {
+      "const": "c5a58a2739180c79c3896bac2a05ca07defa5a3563a49f5272e7b0b7d2737199"
+    },
+    "verdict": {
+      "const": "PREFLIGHT FAILED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionDisposition",
+    "acquisitionStatus",
+    "actualFreeBytes",
+    "applicability",
+    "architecturalResidual",
+    "attemptConsumed",
+    "attemptId",
+    "attemptIdIssued",
+    "authorizedScope",
+    "authorizedUseCase",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateExecuted",
+    "candidateRejected",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "currentState",
+    "deliveryEvidence",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalRootCreated",
+    "failureCodes",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "governingDigestsMatched",
+    "graphLoaded",
+    "historicalRootEvidence",
+    "installationAuthorized",
+    "inventory",
+    "inventoryDigest",
+    "inventoryFileCount",
+    "localCheckpointDigest",
+    "locallyObservedArtifactDigests",
+    "logicalBytes",
+    "metadataFiles",
+    "modelSessionCreated",
+    "operatorApproval",
+    "payloadBodyBytesAccepted",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "postApprovalPhase",
+    "preflightStatus",
+    "productionReady",
+    "protocolDigest",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "replacementAttemptAuthorized",
+    "replacementPlanDigest",
+    "resultRootState",
+    "retryAuthorized",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "routeEvidence",
+    "routeInterpretation",
+    "runInvoked",
+    "runtimeEvidence",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "storageEvidence",
+    "tasksFourThroughEightExecuted",
+    "track12dCheckpointDigest",
+    "track12dReviewDigest",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12E implementation review",
+  "type": "object"
+}
