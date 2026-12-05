@@ -1,0 +1,1770 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12g-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionDisposition": {
+      "const": "preflight-failed-before-approval"
+    },
+    "acquisitionStatus": {
+      "const": "not-acquired"
+    },
+    "actualFreeBytes": {
+      "const": 1410059931648
+    },
+    "ancillaryRouteObservations": {
+      "additionalProperties": false,
+      "properties": {
+        "curlUserAgent": {
+          "const": "curl/8.5.0"
+        },
+        "curlUserAgentRetry": {
+          "const": "same-404-results"
+        },
+        "githubRootStatus": {
+          "const": 200
+        },
+        "recordedInCheckpoint": {
+          "const": false
+        },
+        "source": {
+          "const": "execution-record-accepted-by-this-review"
+        }
+      },
+      "required": [
+        "curlUserAgent",
+        "curlUserAgentRetry",
+        "githubRootStatus",
+        "recordedInCheckpoint",
+        "source"
+      ],
+      "type": "object"
+    },
+    "applicability": {
+      "const": "prospective-after-track-11a-merge"
+    },
+    "attemptConsumed": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityAncestry": {
+      "additionalProperties": false,
+      "properties": {
+        "authorityCommit": {
+          "const": "35719dff8f8e606c26652f10f5be654e3f07b14e"
+        },
+        "authorityParent": {
+          "const": "f99917c2a563a2c41d31dde8df4382c128f2524e"
+        },
+        "correctedCheckpointDigest": {
+          "const": "bbdcc137af2b461d401276d4379100d3d994c0ec7ab1355858b26e14034fd557"
+        },
+        "historicalIntegrityDigest": {
+          "const": "161070c30798b093d4155c08b62c3432d99cdd40999c3e5179738c9b974b1268"
+        },
+        "inventoryDigest": {
+          "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+        },
+        "oldPlanDigest": {
+          "const": "908b7e1082cd66225167d008256869dddfa16547566cd17963e6dfc4c6745aa0"
+        },
+        "oldPlanReusable": {
+          "const": false
+        },
+        "oldPlanStatus": {
+          "const": "consumed"
+        },
+        "originMain": {
+          "const": "f99917c2a563a2c41d31dde8df4382c128f2524e"
+        },
+        "planDigest": {
+          "const": "5ca967d251c984cab78bc7924c9df63b600d3b0e733944215678ca686a0aafe0"
+        },
+        "preflightIdentityDigest": {
+          "const": "bc36d5cd57651a9b4d9114cfc8d7760f3420cdfee29ecbdfb4a5f576d17a07a0"
+        },
+        "protocolDigest": {
+          "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        },
+        "routeEvidenceDigest": {
+          "const": "6a530229aac48fba9ad0dccca566194ea914c1d8ad4f9596863d2e0468981204"
+        },
+        "runtimeDurabilityDigest": {
+          "const": "51ccf271307209a29cfffd88b0036dbd74372d30ab9ba1ca392e71005bbc133a"
+        },
+        "track12fReviewDigest": {
+          "const": "27d11f04833bf9fd4c8f7c06604001bbfdb818f28e98b22844914a2b8bb97cc6"
+        }
+      },
+      "required": [
+        "authorityCommit",
+        "authorityParent",
+        "correctedCheckpointDigest",
+        "historicalIntegrityDigest",
+        "inventoryDigest",
+        "oldPlanDigest",
+        "oldPlanReusable",
+        "oldPlanStatus",
+        "originMain",
+        "planDigest",
+        "preflightIdentityDigest",
+        "protocolDigest",
+        "repository",
+        "revision",
+        "routeEvidenceDigest",
+        "runtimeDurabilityDigest",
+        "track12fReviewDigest"
+      ],
+      "type": "object"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records the Track 12G preflight failure as a valid fail-closed result. It does not authorize operator approval, payload transfer, an attempt id, an external root, runtime acquisition, a graph load, a model session, Run, a route correction, a replacement plan, candidate selection, calibration, or production use."
+    },
+    "authorizedUseCase": {
+      "const": "finding-explanation-assistant"
+    },
+    "automaticRetryAuthorized": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateDisposition": {
+      "const": "candidate-rejection-withheld"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateRejected": {
+      "const": false
+    },
+    "candidateRoutes": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptedBodyBytes": {
+          "const": 0
+        },
+        "contentLengthsExact": {
+          "const": true
+        },
+        "failureCount": {
+          "const": 0
+        },
+        "files": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 300023
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "b08d60cf225fa47f670925502960610f283518bf4afab0cf9903e52608c2b17a"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "onnx/model_q4.onnx"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "lfs-payload"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 302
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "us.aws.cdn.hf.co"
+                    },
+                    "path": {
+                      "const": "/xet-bridge-us/686d355da82c4fc93d31c5d2/b08d60cf225fa47f670925502960610f283518bf4afab0cf9903e52608c2b17a"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "signed-redacted"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "us.aws.cdn.hf.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 2842501120
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "71e1f22ae5c4a7c43ad81aa5297c669e6a7b5c22fee988f7f81b87b511c0b6d2"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/onnx/model_q4.onnx_data"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "onnx/model_q4.onnx_data"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "lfs-payload"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 302
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "us.aws.cdn.hf.co"
+                    },
+                    "path": {
+                      "const": "/xet-bridge-us/686d355da82c4fc93d31c5d2/71e1f22ae5c4a7c43ad81aa5297c669e6a7b5c22fee988f7f81b87b511c0b6d2"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "signed-redacted"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "us.aws.cdn.hf.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 11574059
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "34538cb968238aa1919186ee7d38e97bb4af7e007ff84e68f983223a8bcf7a9f"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "tokenizer.json"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "lfs-payload"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 302
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "us.aws.cdn.hf.co"
+                    },
+                    "path": {
+                      "const": "/xet-bridge-us/686d355da82c4fc93d31c5d2/34538cb968238aa1919186ee7d38e97bb4af7e007ff84e68f983223a8bcf7a9f"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "signed-redacted"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "us.aws.cdn.hf.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 56919
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "4c19f07d0aa954f1bbd6e9392f4e9fb333b5f15d"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/tokenizer_config.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "tokenizer_config.json"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "git-metadata"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 307
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/tokenizer_config.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "non-credential-etag-binding"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "huggingface.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 5575
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "b0a0ad812c47966a947564e8cb0607374d36286c"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/chat_template.jinja"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "chat_template.jinja"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "git-metadata"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 307
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/chat_template.jinja"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "non-credential-etag-binding"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "huggingface.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 2056
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "412b7c049201251bd098e52f0b18b5883871c4bc"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/config.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "config.json"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "git-metadata"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 307
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/config.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "non-credential-etag-binding"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "huggingface.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 289
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "190d5624dbbc1ad56f2f34c9d58e03fef7e5328b"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/special_tokens_map.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "special_tokens_map.json"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "git-metadata"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 307
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/special_tokens_map.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "non-credential-etag-binding"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "huggingface.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptRanges": {
+                  "const": "bytes"
+                },
+                "bodyBytesAccepted": {
+                  "const": 0
+                },
+                "contentLength": {
+                  "const": 182
+                },
+                "contentLengthMatches": {
+                  "const": true
+                },
+                "failureCodes": {
+                  "items": false,
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "identityMatches": {
+                  "const": true
+                },
+                "linkedIdentity": {
+                  "const": "5339609fb994a8644fe865353cf0f1d3ee0130c8"
+                },
+                "origin": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/HuggingFaceTB/SmolLM3-3B-ONNX/resolve/583cadea149c60c0a737786f61ace5775e165d99/generation_config.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "absent"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "path": {
+                  "const": "generation_config.json"
+                },
+                "result": {
+                  "const": "ok"
+                },
+                "routeClass": {
+                  "const": "git-metadata"
+                },
+                "signedQueryPersisted": {
+                  "const": false
+                },
+                "statusSequence": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": 307
+                    },
+                    {
+                      "const": 200
+                    }
+                  ],
+                  "type": "array"
+                },
+                "terminal": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "const": "huggingface.co"
+                    },
+                    "path": {
+                      "const": "/api/resolve-cache/models/HuggingFaceTB/SmolLM3-3B-ONNX/583cadea149c60c0a737786f61ace5775e165d99/generation_config.json"
+                    },
+                    "port": {
+                      "const": 443
+                    },
+                    "queryShape": {
+                      "const": "non-credential-etag-binding"
+                    },
+                    "scheme": {
+                      "const": "https"
+                    }
+                  },
+                  "required": [
+                    "host",
+                    "path",
+                    "port",
+                    "queryShape",
+                    "scheme"
+                  ],
+                  "type": "object"
+                },
+                "terminalHost": {
+                  "const": "huggingface.co"
+                }
+              },
+              "required": [
+                "acceptRanges",
+                "bodyBytesAccepted",
+                "contentLength",
+                "contentLengthMatches",
+                "failureCodes",
+                "identityMatches",
+                "linkedIdentity",
+                "origin",
+                "path",
+                "result",
+                "routeClass",
+                "signedQueryPersisted",
+                "statusSequence",
+                "terminal",
+                "terminalHost"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "gitMetadataCount": {
+          "const": 5
+        },
+        "identitiesExact": {
+          "const": true
+        },
+        "lfsPayloadCount": {
+          "const": 3
+        },
+        "routeRecordSource": {
+          "const": "canonical-preflight-bound-route-evidence"
+        },
+        "signedQueryPersisted": {
+          "const": false
+        },
+        "status": {
+          "const": "passed"
+        }
+      },
+      "required": [
+        "acceptedBodyBytes",
+        "contentLengthsExact",
+        "failureCount",
+        "files",
+        "gitMetadataCount",
+        "identitiesExact",
+        "lfsPayloadCount",
+        "routeRecordSource",
+        "signedQueryPersisted",
+        "status"
+      ],
+      "type": "object"
+    },
+    "cleanupAuthorizationStatus": {
+      "const": "not-authorized"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "containsAcquisitionInstructions": {
+      "const": false
+    },
+    "containsExecutionInstructions": {
+      "const": false
+    },
+    "conversionStatus": {
+      "const": "not-performed"
+    },
+    "currentExecutionAuthority": {
+      "const": false
+    },
+    "currentState": {
+      "const": "preflight-failed-before-approval"
+    },
+    "decidingGate": {
+      "const": "fresh-runtime-route-unavailable"
+    },
+    "effectiveRepositoryState": {
+      "const": "not-merged"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executionAuthorized": {
+      "const": false
+    },
+    "executionStatus": {
+      "const": "not-executed"
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "failureCodes": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "route-class-mismatch"
+        },
+        {
+          "const": "terminal-status"
+        }
+      ],
+      "type": "array"
+    },
+    "freshRuntimeAcquired": {
+      "const": false
+    },
+    "furtherExecutionAuthorized": {
+      "const": false
+    },
+    "governanceVersion": {
+      "const": "response-contract-governance-1.0.0"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalIntegrity": {
+      "additionalProperties": false,
+      "properties": {
+        "cleanupIncludesHistoricalRoots": {
+          "const": false
+        },
+        "evidenceManifestDigest": {
+          "const": "772db7997acf3baf989304534259b290be34cc881af5787032d22c23ddc5a9b0"
+        },
+        "evidenceSeals": {
+          "const": "matched"
+        },
+        "historicalCandidateMounted": {
+          "const": false
+        },
+        "historicalRuntimeReused": {
+          "const": false
+        },
+        "historicalWriteAuthority": {
+          "const": false
+        },
+        "mutationPerformed": {
+          "const": false
+        },
+        "payloadManifest": {
+          "const": "matched"
+        },
+        "payloadManifestDigest": {
+          "const": "82bfcbbd039195f8e92980c55233c7a34033eb300ea1703c44972f34b6c794cd"
+        }
+      },
+      "required": [
+        "cleanupIncludesHistoricalRoots",
+        "evidenceManifestDigest",
+        "evidenceSeals",
+        "historicalCandidateMounted",
+        "historicalRuntimeReused",
+        "historicalWriteAuthority",
+        "mutationPerformed",
+        "payloadManifest",
+        "payloadManifestDigest"
+      ],
+      "type": "object"
+    },
+    "installationAuthorized": {
+      "const": false
+    },
+    "localCheckpointDigest": {
+      "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+    },
+    "locallyObservedArtifactDigests": {
+      "items": false,
+      "maxItems": 0,
+      "type": "array"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "operatorCheckpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "approvable": {
+          "const": false
+        },
+        "canReceiveOperatorApproval": {
+          "const": false
+        },
+        "digest": {
+          "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+        },
+        "existsAsFailedEvidence": {
+          "const": true
+        }
+      },
+      "required": [
+        "approvable",
+        "canReceiveOperatorApproval",
+        "digest",
+        "existsAsFailedEvidence"
+      ],
+      "type": "object"
+    },
+    "payloadBodyBytesAccepted": {
+      "const": 0
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "5ca967d251c984cab78bc7924c9df63b600d3b0e733944215678ca686a0aafe0"
+    },
+    "postApprovalPhase": {
+      "const": "not-applicable"
+    },
+    "preflightIdentityDigest": {
+      "const": "bc36d5cd57651a9b4d9114cfc8d7760f3420cdfee29ecbdfb4a5f576d17a07a0"
+    },
+    "preflightRerunAuthorized": {
+      "const": false
+    },
+    "preflightStatus": {
+      "const": "failed"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "qualifyingCandidate": {
+      "const": false
+    },
+    "qualifyingCandidateCount": {
+      "const": 0
+    },
+    "realModelExecuted": {
+      "const": false
+    },
+    "replacementAttemptAuthorized": {
+      "const": false
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "resultRootState": {
+      "const": "not-created"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-05"
+    },
+    "reviewDigest": {
+      "const": "34501d823618c8f6cdf053008a39334fbf43968e47c68c885e7f50f67ba41a79"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "rootsCreated": {
+      "const": false
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "archiveSha256": {
+          "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "dependencyClosure": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "freshRuntimeAcquired": {
+          "const": false
+        },
+        "historicalRuntimeReused": {
+          "const": false
+        },
+        "library": {
+          "const": "libonnxruntime.so.1.31.1"
+        },
+        "librarySha256": {
+          "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "version": {
+          "const": "v1.31.1"
+        }
+      },
+      "required": [
+        "archiveSha256",
+        "dependencyClosure",
+        "freshRuntimeAcquired",
+        "historicalRuntimeReused",
+        "library",
+        "librarySha256",
+        "provider",
+        "version"
+      ],
+      "type": "object"
+    },
+    "runtimeRouteEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "archiveByteDigestVerified": {
+          "const": false
+        },
+        "archiveOrigin": {
+          "const": "github.com"
+        },
+        "bodyBytesAccepted": {
+          "const": 0
+        },
+        "expectedArchiveBytes": {
+          "const": 11413655
+        },
+        "expectedOriginHost": {
+          "const": "github.com"
+        },
+        "expectedOriginStatus": {
+          "const": 302
+        },
+        "expectedTerminalHost": {
+          "const": "release-assets.githubusercontent.com"
+        },
+        "expectedTerminalStatus": {
+          "const": 200
+        },
+        "metadataResult": {
+          "const": "terminal-status"
+        },
+        "observedArchiveHeadStatus": {
+          "const": 404
+        },
+        "observedContentLength": {
+          "const": 9
+        },
+        "observedTerminalRoute": {
+          "const": "absent"
+        },
+        "releasePageHeadStatus": {
+          "const": 404
+        },
+        "routeResult": {
+          "const": "route-class-mismatch"
+        }
+      },
+      "required": [
+        "archiveByteDigestVerified",
+        "archiveOrigin",
+        "bodyBytesAccepted",
+        "expectedArchiveBytes",
+        "expectedOriginHost",
+        "expectedOriginStatus",
+        "expectedTerminalHost",
+        "expectedTerminalStatus",
+        "metadataResult",
+        "observedArchiveHeadStatus",
+        "observedContentLength",
+        "observedTerminalRoute",
+        "releasePageHeadStatus",
+        "routeResult"
+      ],
+      "type": "object"
+    },
+    "runtimeRouteInterpretation": {
+      "additionalProperties": false,
+      "properties": {
+        "alternateSource": {
+          "const": "not-authorized"
+        },
+        "bodyAcceptingRequest": {
+          "const": "not-authorized"
+        },
+        "headResult": {
+          "const": "does-not-prove-permanent-absence"
+        },
+        "historicalRuntimeReuse": {
+          "const": "not-authorized"
+        },
+        "routeConclusion": {
+          "const": "sealed-zero-body-route-not-established"
+        },
+        "runtimeVersionChange": {
+          "const": "not-authorized"
+        },
+        "stop": {
+          "const": "before-attempt-issuance-and-transfer"
+        }
+      },
+      "required": [
+        "alternateSource",
+        "bodyAcceptingRequest",
+        "headResult",
+        "historicalRuntimeReuse",
+        "routeConclusion",
+        "runtimeVersionChange",
+        "stop"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12g"
+    },
+    "storageEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "actualFreeBytes": {
+          "const": 1410059931648
+        },
+        "correctedCandidateFloorBytes": {
+          "const": 7614409548
+        },
+        "filesystemType": {
+          "const": "ext4"
+        },
+        "fourRootSameDeviceProof": {
+          "const": "not-performed"
+        },
+        "freeSpaceStatus": {
+          "const": "meets-floor"
+        },
+        "freshRuntimeStagingBytes": {
+          "const": 41098300
+        },
+        "outsideGit": {
+          "const": true
+        },
+        "outsideSiblingRepositories": {
+          "const": true
+        },
+        "proposedRootsIssued": {
+          "const": false
+        },
+        "requiredFreeBytes": {
+          "const": 7655573384
+        },
+        "reserveBytes": {
+          "const": 65536
+        },
+        "rootsCreated": {
+          "const": false
+        },
+        "sameDevice": {
+          "const": true
+        },
+        "sameDeviceScope": {
+          "const": "parent-level-observation"
+        },
+        "symlinkFree": {
+          "const": true
+        }
+      },
+      "required": [
+        "actualFreeBytes",
+        "correctedCandidateFloorBytes",
+        "filesystemType",
+        "fourRootSameDeviceProof",
+        "freeSpaceStatus",
+        "freshRuntimeStagingBytes",
+        "outsideGit",
+        "outsideSiblingRepositories",
+        "proposedRootsIssued",
+        "requiredFreeBytes",
+        "reserveBytes",
+        "rootsCreated",
+        "sameDevice",
+        "sameDeviceScope",
+        "symlinkFree"
+      ],
+      "type": "object"
+    },
+    "tasksFourThroughEightExecuted": {
+      "const": false
+    },
+    "verdict": {
+      "const": "PREFLIGHT FAILED BEFORE APPROVAL"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionDisposition",
+    "acquisitionStatus",
+    "actualFreeBytes",
+    "ancillaryRouteObservations",
+    "applicability",
+    "attemptConsumed",
+    "attemptId",
+    "authorityAncestry",
+    "authorizedScope",
+    "authorizedUseCase",
+    "automaticRetryAuthorized",
+    "calibrationStatus",
+    "candidateDisposition",
+    "candidateExecuted",
+    "candidateRejected",
+    "candidateRoutes",
+    "cleanupAuthorizationStatus",
+    "comparisonWinner",
+    "containsAcquisitionInstructions",
+    "containsExecutionInstructions",
+    "conversionStatus",
+    "currentExecutionAuthority",
+    "currentState",
+    "decidingGate",
+    "effectiveRepositoryState",
+    "empiricalScreenPassed",
+    "executionAuthorized",
+    "executionStatus",
+    "externalRootCreated",
+    "failureCodes",
+    "freshRuntimeAcquired",
+    "furtherExecutionAuthorized",
+    "governanceVersion",
+    "graphLoaded",
+    "historicalIntegrity",
+    "installationAuthorized",
+    "localCheckpointDigest",
+    "locallyObservedArtifactDigests",
+    "modelSessionCreated",
+    "operatorApproval",
+    "operatorCheckpoint",
+    "payloadBodyBytesAccepted",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "postApprovalPhase",
+    "preflightIdentityDigest",
+    "preflightRerunAuthorized",
+    "preflightStatus",
+    "productionReady",
+    "qualifyingCandidate",
+    "qualifyingCandidateCount",
+    "realModelExecuted",
+    "replacementAttemptAuthorized",
+    "replacementPlanDigest",
+    "resultRootState",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "rootsCreated",
+    "runInvoked",
+    "runtimeIdentity",
+    "runtimeRouteEvidence",
+    "runtimeRouteInterpretation",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "storageEvidence",
+    "tasksFourThroughEightExecuted",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12G implementation review",
+  "type": "object"
+}

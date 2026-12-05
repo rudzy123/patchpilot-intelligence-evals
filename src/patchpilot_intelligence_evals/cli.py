@@ -66,6 +66,21 @@ from patchpilot_intelligence_evals.corrected_acquisition_plan import (
 from patchpilot_intelligence_evals.corrected_acquisition_plan import (
     register as register_track12f,
 )
+from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
+    EXECUTE as TRACK12G_EXECUTE,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
+    VALIDATION as TRACK12G_VALIDATION,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
+    CorrectedPreflightError,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
+    handle as handle_track12g,
+)
+from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
+    register as register_track12g,
+)
 from patchpilot_intelligence_evals.dependency_architecture_policy import (
     DependencyPolicyError,
     validate_dependency_policy,
@@ -267,6 +282,14 @@ from patchpilot_intelligence_evals.track12f_review_cli import (
 )
 from patchpilot_intelligence_evals.track12f_review_cli import handle as handle_track12f_review
 from patchpilot_intelligence_evals.track12f_review_cli import register as register_track12f_review
+from patchpilot_intelligence_evals.track12g_implementation_review import (
+    ReviewError as Track12GReviewError,
+)
+from patchpilot_intelligence_evals.track12g_review_cli import (
+    VALIDATION as TRACK12G_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12g_review_cli import handle as handle_track12g_review
+from patchpilot_intelligence_evals.track12g_review_cli import register as register_track12g_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -403,6 +426,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12e(commands)
     register_track12f(commands)
     register_track12f_review(commands)
+    register_track12g(commands)
+    register_track12g_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -475,6 +500,10 @@ def main(argv: list[str] | None = None) -> int:
             payload = handle_track12e(args.command, args)
             _summary(payload)
             return 0 if payload.get("status") == "ok" else 1
+        if args.command in TRACK12G_EXECUTE:
+            payload = handle_track12g(args.command, args)
+            _summary(payload)
+            return 0 if payload.get("status") == "ok" else 1
         with network_guard():
             if args.command in MEASUREMENT_VALIDATION:
                 return _summary(handle_measurement(args.command, args))
@@ -506,6 +535,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12f(args.command, args))
             if args.command in TRACK12F_REVIEW_VALIDATION:
                 return _summary(handle_track12f_review(args.command, args))
+            if args.command in TRACK12G_VALIDATION:
+                return _summary(handle_track12g(args.command, args))
+            if args.command in TRACK12G_REVIEW_VALIDATION:
+                return _summary(handle_track12g_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1376,6 +1409,8 @@ def main(argv: list[str] | None = None) -> int:
         PreflightError,
         CorrectedPlanError,
         Track12FReviewError,
+        Track12GReviewError,
+        CorrectedPreflightError,
         PrerequisiteError,
         MeasurementError,
     ):

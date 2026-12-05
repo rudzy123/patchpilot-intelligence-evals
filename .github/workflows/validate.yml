@@ -423,6 +423,11 @@ jobs:
         run: |
           uv run patchpilot-evals corrected-acquisition-plan-validation
           uv run patchpilot-evals track12f-implementation-review-validation
+          uv run patchpilot-evals corrected-acquisition-preflight-validation
+
+      - name: Validate the Track 12G preflight review
+        run: |
+          uv run patchpilot-evals track12g-implementation-review-validation
 
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
