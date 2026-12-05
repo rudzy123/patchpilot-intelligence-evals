@@ -14,6 +14,7 @@ from patchpilot_intelligence_evals.acquisition_authorization import (
 )
 from patchpilot_intelligence_evals.acquisition_closeout import CloseoutError
 from patchpilot_intelligence_evals.acquisition_plan import PlanError
+from patchpilot_intelligence_evals.acquisition_preflight import PreflightError
 from patchpilot_intelligence_evals.acquisition_runner import TransferError
 from patchpilot_intelligence_evals.artifact_budget import BudgetError, load_artifact_budget
 from patchpilot_intelligence_evals.artifact_cache import CacheError, load_cache_policy
@@ -242,6 +243,10 @@ from patchpilot_intelligence_evals.track12c_review_cli import register as regist
 from patchpilot_intelligence_evals.track12d_review_cli import VALIDATION as TRACK12D_VALIDATION
 from patchpilot_intelligence_evals.track12d_review_cli import handle as handle_track12d
 from patchpilot_intelligence_evals.track12d_review_cli import register as register_track12d
+from patchpilot_intelligence_evals.track12e_review_cli import EXECUTE as TRACK12E_EXECUTE
+from patchpilot_intelligence_evals.track12e_review_cli import VALIDATION as TRACK12E_VALIDATION
+from patchpilot_intelligence_evals.track12e_review_cli import handle as handle_track12e
+from patchpilot_intelligence_evals.track12e_review_cli import register as register_track12e
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -375,6 +380,7 @@ def _parser() -> argparse.ArgumentParser:
     register_track12b(commands)
     register_track12c(commands)
     register_track12d(commands)
+    register_track12e(commands)
     register_diagnostic(commands)
     return parser
 
@@ -443,6 +449,10 @@ def main(argv: list[str] | None = None) -> int:
             payload = handle_diagnostic(args.command, args)
             _summary(payload)
             return 0 if payload.get("status") == "ok" else 1
+        if args.command in TRACK12E_EXECUTE:
+            payload = handle_track12e(args.command, args)
+            _summary(payload)
+            return 0 if payload.get("status") == "ok" else 1
         with network_guard():
             if args.command in MEASUREMENT_VALIDATION:
                 return _summary(handle_measurement(args.command, args))
@@ -468,6 +478,8 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12c(args.command, args))
             if args.command in TRACK12D_VALIDATION:
                 return _summary(handle_track12d(args.command, args))
+            if args.command in TRACK12E_VALIDATION:
+                return _summary(handle_track12e(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1335,6 +1347,7 @@ def main(argv: list[str] | None = None) -> int:
         ArtifactValidationError,
         LoadProofError,
         CloseoutError,
+        PreflightError,
         PrerequisiteError,
         MeasurementError,
     ):
