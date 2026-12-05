@@ -308,6 +308,12 @@ TRACK12F_SCHEMA_NAMES: tuple[str, ...] = (
     "track12f-implementation-review",
 )
 
+# Track 12G preflight authority. The host command is outside CI and does not call Run.
+TRACK12G_SCHEMA_NAMES: tuple[str, ...] = (
+    "corrected-acquisition-preflight",
+    "track12g-implementation-review",
+)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -386,6 +392,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12D_SCHEMA_NAMES
     + TRACK12E_SCHEMA_NAMES
     + TRACK12F_SCHEMA_NAMES
+    + TRACK12G_SCHEMA_NAMES
 )
 
 

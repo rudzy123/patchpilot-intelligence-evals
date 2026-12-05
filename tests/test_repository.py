@@ -234,6 +234,11 @@ _DOCUMENTS = (
     "docs/operations/smollm3-corrected-acquisition-plan.md",
     "docs/provenance/track12f-corrected-plan.md",
     "docs/provenance/track12f-implementation-review.md",
+    "docs/architecture/corrected-operator-controlled-acquisition.md",
+    "docs/operations/smollm3-track12g-acquisition.md",
+    "docs/operations/track12g-failure-recovery.md",
+    "docs/provenance/track12g-acquisition-evidence.md",
+    "docs/provenance/track12g-implementation-review.md",
 )
 
 
@@ -507,6 +512,8 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals track12e-implementation-review-validation",
         "uv run patchpilot-evals corrected-acquisition-plan-validation",
         "uv run patchpilot-evals track12f-implementation-review-validation",
+        "uv run patchpilot-evals corrected-acquisition-preflight-validation",
+        "uv run patchpilot-evals track12g-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -588,6 +595,8 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals track12e-implementation-review-validation",
         "uv run patchpilot-evals corrected-acquisition-plan-validation",
         "uv run patchpilot-evals track12f-implementation-review-validation",
+        "uv run patchpilot-evals corrected-acquisition-preflight-validation",
+        "uv run patchpilot-evals track12g-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -832,6 +841,9 @@ def test_help_lists_commands() -> None:
     assert "track12e-implementation-review-validation" in text
     assert "corrected-acquisition-plan-validation" in text
     assert "track12f-implementation-review-validation" in text
+    assert "corrected-acquisition-preflight-validation" in text
+    assert "track12g-implementation-review-validation" in text
+    assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text
     assert "workflow-policy-validation" in text
     assert "dependency-architecture-policy-validation" in text
