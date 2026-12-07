@@ -223,6 +223,10 @@ uv run patchpilot-evals corrected-acquisition-plan-validation
 uv run patchpilot-evals track12f-implementation-review-validation
 uv run patchpilot-evals corrected-acquisition-preflight-validation
 uv run patchpilot-evals track12g-implementation-review-validation
+uv run patchpilot-evals runtime-release-metadata-validation
+uv run patchpilot-evals runtime-source-authority-validation
+uv run patchpilot-evals runtime-checkpoint-disposition-validation
+uv run patchpilot-evals track12h-implementation-review-validation
 uv run patchpilot-evals workflow-policy-validation
 uv run patchpilot-evals dependency-architecture-policy-validation
 ```
@@ -354,6 +358,8 @@ Track 12F seals one replacement acquisition plan for the same pinned q4 identity
 On 2026-12-05 the Principal Systems Architect accepted that corrected plan. The verdict is `CORRECTED ACQUISITION PLAN SEALED AWAITING OPERATOR APPROVAL`. The disposition stays `corrected-acquisition-plan-sealed-awaiting-operator-approval`. `operatorApproval` stays `not-issued`. `attemptId` stays `not-issued`. `payloadTransferAuthorized` stays false. The acceptance does not authorize payload transfer, an external root, runtime acquisition, a graph load, a model session, or Run. The acceptance record is [docs/provenance/track12f-implementation-review.md](docs/provenance/track12f-implementation-review.md).
 
 On 2026-12-05 the Principal Systems Architect accepted the Track 12G operator-host preflight as a fail-closed result. The verdict is `PREFLIGHT FAILED BEFORE APPROVAL`. `preflightStatus` stays `failed`. `currentState` stays `preflight-failed-before-approval`. The deciding gate is `fresh-runtime-route-unavailable`. The local checkpoint digest is `0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433`. The failure codes are `route-class-mismatch` and `terminal-status`. `operatorApproval` stays `not-issued`. `payloadTransferAuthorized` stays false. `acquisitionAuthorized` stays false. `attemptId` stays `not-issued`. No payload byte was transferred, no root was created, and Tasks 4 through 8 did not execute. The acceptance does not authorize a retry or a rerun of that preflight. `candidateExecuted` stays false. `empiricalScreenPassed` stays false. `weightedScore` stays null. `selectionOutcome` stays `no-selection`. `calibrationStatus` stays `not-approved`. `comparisonWinner` stays null. `productionReady` stays false. The acceptance record is [docs/provenance/track12g-implementation-review.md](docs/provenance/track12g-implementation-review.md).
+
+On 2026-12-05 the Principal Systems Architect accepted the Track 12H runtime-source result. The verdict is `RUNTIME ASSET OFFICIALLY UNAVAILABLE`. The disposition is `runtime-asset-officially-unavailable`. `runtimeSourceAuthoritySealed` stays false. `authorityVersion` stays `not-issued`. `replacementPlanDigest` stays `not-issued`. The release-by-tag request for `microsoft/onnxruntime` tag `v1.31.1` returned 404. No archive byte was accepted. The Track 12G checkpoint `0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433` stays non-approvable and non-reusable. The historical Track 12G record stays unchanged. `operatorApproval` stays `not-issued`. `attemptId` stays `not-issued`. `payloadTransferAuthorized` stays false. `acquisitionAuthorized` stays false. `selectionOutcome` stays `no-selection`. `productionReady` stays false. The acceptance does not authorize a mirror, an alternate repository, a runtime substitute, or historical runtime reuse. Repository Contracts validates the release metadata, source authority, checkpoint disposition, and implementation review and does not call Run. The acceptance record is [docs/provenance/track12h-implementation-review.md](docs/provenance/track12h-implementation-review.md).
 
 - [docs/architecture/candidate-landscape-refresh.md](docs/architecture/candidate-landscape-refresh.md)
 - [docs/architecture/candidate-pre-screen.md](docs/architecture/candidate-pre-screen.md)

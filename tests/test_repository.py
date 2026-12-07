@@ -239,6 +239,10 @@ _DOCUMENTS = (
     "docs/operations/track12g-failure-recovery.md",
     "docs/provenance/track12g-acquisition-evidence.md",
     "docs/provenance/track12g-implementation-review.md",
+    "docs/architecture/github-release-asset-authority.md",
+    "docs/operations/onnxruntime-source-preflight.md",
+    "docs/provenance/track12h-runtime-source-authority.md",
+    "docs/provenance/track12h-implementation-review.md",
 )
 
 
@@ -514,6 +518,10 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals track12f-implementation-review-validation",
         "uv run patchpilot-evals corrected-acquisition-preflight-validation",
         "uv run patchpilot-evals track12g-implementation-review-validation",
+        "uv run patchpilot-evals runtime-release-metadata-validation",
+        "uv run patchpilot-evals runtime-source-authority-validation",
+        "uv run patchpilot-evals runtime-checkpoint-disposition-validation",
+        "uv run patchpilot-evals track12h-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -597,6 +605,10 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals track12f-implementation-review-validation",
         "uv run patchpilot-evals corrected-acquisition-preflight-validation",
         "uv run patchpilot-evals track12g-implementation-review-validation",
+        "uv run patchpilot-evals runtime-release-metadata-validation",
+        "uv run patchpilot-evals runtime-source-authority-validation",
+        "uv run patchpilot-evals runtime-checkpoint-disposition-validation",
+        "uv run patchpilot-evals track12h-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -843,6 +855,10 @@ def test_help_lists_commands() -> None:
     assert "track12f-implementation-review-validation" in text
     assert "corrected-acquisition-preflight-validation" in text
     assert "track12g-implementation-review-validation" in text
+    assert "runtime-release-metadata-validation" in text
+    assert "runtime-source-authority-validation" in text
+    assert "runtime-checkpoint-disposition-validation" in text
+    assert "track12h-implementation-review-validation" in text
     assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text
     assert "workflow-policy-validation" in text
