@@ -429,6 +429,13 @@ jobs:
         run: |
           uv run patchpilot-evals track12g-implementation-review-validation
 
+      - name: Validate ONNX Runtime source authority
+        run: |
+          uv run patchpilot-evals runtime-release-metadata-validation
+          uv run patchpilot-evals runtime-source-authority-validation
+          uv run patchpilot-evals runtime-checkpoint-disposition-validation
+          uv run patchpilot-evals track12h-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

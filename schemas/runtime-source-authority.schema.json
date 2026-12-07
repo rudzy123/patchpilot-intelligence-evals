@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:runtime-source-authority:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "archiveBodyBytesAccepted": {
+      "const": 0
+    },
+    "assetMetadataDigest": {
+      "const": "not-issued"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityVersion": {
+      "const": "not-issued"
+    },
+    "boundedRange": {
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "const": "bytes=0-0"
+        },
+        "liveRequestPermitted": {
+          "const": false
+        },
+        "maximumAcceptedBodyBytes": {
+          "const": 1
+        },
+        "performed": {
+          "const": false
+        },
+        "reason": {
+          "const": "release-not-found-and-method-not-precommitted"
+        },
+        "status": {
+          "const": "not-performed"
+        }
+      },
+      "required": [
+        "header",
+        "liveRequestPermitted",
+        "maximumAcceptedBodyBytes",
+        "performed",
+        "reason",
+        "status"
+      ],
+      "type": "object"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidatePayloadBytesAccepted": {
+      "const": 0
+    },
+    "checkpointDispositionDigest": {
+      "const": "ba4124e07cd85b40614508117bb860c39ac8e29f43cca6c78deb90e7e911413b"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "disposition": {
+      "const": "runtime-asset-officially-unavailable"
+    },
+    "documentedOctetStreamStatuses": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": 200
+        },
+        {
+          "const": 302
+        }
+      ],
+      "type": "array"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRuntimeReused": {
+      "const": false
+    },
+    "localSha256StillMandatory": {
+      "const": true
+    },
+    "metadataBindsAsset": {
+      "const": false
+    },
+    "metadataDigest": {
+      "const": "12410631c3db72f26c393ca55ee9efab58c182d5deec54c45e472293982dcf39"
+    },
+    "methods": {
+      "additionalProperties": false,
+      "properties": {
+        "assetMetadataGet": {
+          "additionalProperties": false,
+          "properties": {
+            "authority": {
+              "const": "metadata-only"
+            },
+            "performed": {
+              "const": false
+            },
+            "result": {
+              "const": "not-requested"
+            }
+          },
+          "required": [
+            "authority",
+            "performed",
+            "result"
+          ],
+          "type": "object"
+        },
+        "boundedRange": {
+          "additionalProperties": false,
+          "properties": {
+            "authority": {
+              "const": "not-performed"
+            },
+            "performed": {
+              "const": false
+            },
+            "result": {
+              "const": "withheld"
+            }
+          },
+          "required": [
+            "authority",
+            "performed",
+            "result"
+          ],
+          "type": "object"
+        },
+        "browserHead": {
+          "additionalProperties": false,
+          "properties": {
+            "authority": {
+              "const": "observational-only"
+            },
+            "establishesAbsence": {
+              "const": false
+            },
+            "historicalStatus": {
+              "const": 404
+            },
+            "performedThisSession": {
+              "const": false
+            }
+          },
+          "required": [
+            "authority",
+            "establishesAbsence",
+            "historicalStatus",
+            "performedThisSession"
+          ],
+          "type": "object"
+        },
+        "octetStream": {
+          "additionalProperties": false,
+          "properties": {
+            "authority": {
+              "const": "future-transfer"
+            },
+            "documentedStatuses": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 200
+                },
+                {
+                  "const": 302
+                }
+              ],
+              "type": "array"
+            },
+            "performed": {
+              "const": false
+            }
+          },
+          "required": [
+            "authority",
+            "documentedStatuses",
+            "performed"
+          ],
+          "type": "object"
+        },
+        "releaseMetadataGet": {
+          "additionalProperties": false,
+          "properties": {
+            "authority": {
+              "const": "metadata-only"
+            },
+            "performed": {
+              "const": true
+            },
+            "result": {
+              "const": "not-found"
+            }
+          },
+          "required": [
+            "authority",
+            "performed",
+            "result"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "assetMetadataGet",
+        "boundedRange",
+        "browserHead",
+        "octetStream",
+        "releaseMetadataGet"
+      ],
+      "type": "object"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "officialDigestMatchesSealedSha256": {
+      "const": "not-comparable"
+    },
+    "officialDigestStatus": {
+      "const": "not-published"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "recordKind": {
+      "const": "runtime-source-authority"
+    },
+    "releaseFound": {
+      "const": false
+    },
+    "replacementPlanAuthorized": {
+      "const": false
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "routePolicyDigest": {
+      "const": "643c0f3e9f6ee3a01c9f0b5bd02bca0827d8698ac1dc06a5f506f236b5630f75"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeSourceAuthoritySealed": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12h"
+    },
+    "signedQueryPersisted": {
+      "const": false
+    },
+    "sourceAuthorityDigest": {
+      "const": "18b83182066ab756c428043960c6eeaadc37339cfd0a7932d9fde154a11347ca"
+    },
+    "transferAuthorized": {
+      "const": false
+    },
+    "verdict": {
+      "const": "RUNTIME ASSET OFFICIALLY UNAVAILABLE"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "archiveBodyBytesAccepted",
+    "assetMetadataDigest",
+    "attemptId",
+    "authorityVersion",
+    "boundedRange",
+    "calibrationStatus",
+    "candidateExecuted",
+    "candidatePayloadBytesAccepted",
+    "checkpointDispositionDigest",
+    "comparisonWinner",
+    "disposition",
+    "documentedOctetStreamStatuses",
+    "empiricalScreenPassed",
+    "graphLoaded",
+    "historicalRuntimeReused",
+    "localSha256StillMandatory",
+    "metadataBindsAsset",
+    "metadataDigest",
+    "methods",
+    "modelSessionCreated",
+    "officialDigestMatchesSealedSha256",
+    "officialDigestStatus",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "recordKind",
+    "releaseFound",
+    "replacementPlanAuthorized",
+    "replacementPlanDigest",
+    "reviewStatus",
+    "routePolicyDigest",
+    "runInvoked",
+    "runtimeSourceAuthoritySealed",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "signedQueryPersisted",
+    "sourceAuthorityDigest",
+    "transferAuthorized",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "ONNX Runtime source authority",
+  "type": "object"
+}

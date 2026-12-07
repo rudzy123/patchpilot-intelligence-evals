@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:runtime-checkpoint-disposition:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "approvable": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "attemptIssued": {
+      "const": false
+    },
+    "checkpointDigest": {
+      "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+    },
+    "currentState": {
+      "const": "preflight-failed-before-approval"
+    },
+    "disposition": {
+      "const": "non-approvable-non-reusable"
+    },
+    "dispositionDigest": {
+      "const": "ba4124e07cd85b40614508117bb860c39ac8e29f43cca6c78deb90e7e911413b"
+    },
+    "historicalRecord": {
+      "const": "candidates/authorization/track12g-implementation-review.json"
+    },
+    "historicalRecordModified": {
+      "const": false
+    },
+    "historicalReviewDigest": {
+      "const": "34501d823618c8f6cdf053008a39334fbf43968e47c68c885e7f50f67ba41a79"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "preflightStatus": {
+      "const": "failed"
+    },
+    "recordKind": {
+      "const": "runtime-checkpoint-disposition"
+    },
+    "reusable": {
+      "const": false
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12h"
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "approvable",
+    "attemptId",
+    "attemptIssued",
+    "checkpointDigest",
+    "currentState",
+    "disposition",
+    "dispositionDigest",
+    "historicalRecord",
+    "historicalRecordModified",
+    "historicalReviewDigest",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "preflightStatus",
+    "recordKind",
+    "reusable",
+    "reviewStatus",
+    "schemaVersion",
+    "sessionId"
+  ],
+  "title": "Track 12G checkpoint disposition",
+  "type": "object"
+}

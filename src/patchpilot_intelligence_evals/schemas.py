@@ -314,6 +314,14 @@ TRACK12G_SCHEMA_NAMES: tuple[str, ...] = (
     "track12g-implementation-review",
 )
 
+# Track 12H runtime-source authority. Validators read sealed records and do not call Run.
+TRACK12H_SCHEMA_NAMES: tuple[str, ...] = (
+    "runtime-release-metadata",
+    "runtime-source-authority",
+    "runtime-checkpoint-disposition",
+    "track12h-implementation-review",
+)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -393,6 +401,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12E_SCHEMA_NAMES
     + TRACK12F_SCHEMA_NAMES
     + TRACK12G_SCHEMA_NAMES
+    + TRACK12H_SCHEMA_NAMES
 )
 
 

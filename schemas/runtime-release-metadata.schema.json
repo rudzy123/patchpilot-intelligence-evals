@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:runtime-release-metadata:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acceptHeader": {
+      "const": "application/vnd.github+json"
+    },
+    "apiVersion": {
+      "const": "2026-03-10"
+    },
+    "apiVersionAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "alsoSupported": {
+          "const": "2022-11-28"
+        },
+        "alsoSupportedThrough": {
+          "const": "2028-03-10"
+        },
+        "documentationUrl": {
+          "const": "https://docs.github.com/en/rest/about-the-rest-api/api-versions"
+        },
+        "requested": {
+          "const": "2026-03-10"
+        },
+        "selected": {
+          "const": "2026-03-10"
+        }
+      },
+      "required": [
+        "alsoSupported",
+        "alsoSupportedThrough",
+        "documentationUrl",
+        "requested",
+        "selected"
+      ],
+      "type": "object"
+    },
+    "archiveBodyBytesAccepted": {
+      "const": 0
+    },
+    "assetCount": {
+      "const": "not-returned"
+    },
+    "assetListDigest": {
+      "const": "not-issued"
+    },
+    "assetMetadataRequested": {
+      "const": false
+    },
+    "authenticationUsed": {
+      "const": false
+    },
+    "boundIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "archiveBytes": {
+          "const": 11413655
+        },
+        "archiveName": {
+          "const": "onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "archiveSha256": {
+          "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "dependencyClosure": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "library": {
+          "const": "libonnxruntime.so.1.31.1"
+        },
+        "librarySha256": {
+          "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "reconfirmedByReleaseMetadata": {
+          "const": false
+        },
+        "version": {
+          "const": "v1.31.1"
+        }
+      },
+      "required": [
+        "archiveBytes",
+        "archiveName",
+        "archiveSha256",
+        "dependencyClosure",
+        "library",
+        "librarySha256",
+        "provider",
+        "reconfirmedByReleaseMetadata",
+        "version"
+      ],
+      "type": "object"
+    },
+    "candidatePayloadBytesAccepted": {
+      "const": 0
+    },
+    "createdAt": {
+      "const": "not-returned"
+    },
+    "documentationUrl": {
+      "const": "https://docs.github.com/rest/releases/releases#get-a-release-by-tag-name"
+    },
+    "draft": {
+      "const": "not-returned"
+    },
+    "earlierSupportedVersionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "httpStatus": {
+          "const": 404
+        },
+        "observedAt": {
+          "const": "2026-12-05T20:50:45Z"
+        },
+        "requestedApiVersion": {
+          "const": "2022-11-28"
+        },
+        "responseSha256": {
+          "const": "010563d2cfb8f1e87f700936ce59ee3a33364da46e3db41b0049227918ece74d"
+        },
+        "role": {
+          "const": "correlation-only"
+        },
+        "selectedApiVersion": {
+          "const": "2022-11-28"
+        }
+      },
+      "required": [
+        "httpStatus",
+        "observedAt",
+        "requestedApiVersion",
+        "responseSha256",
+        "role",
+        "selectedApiVersion"
+      ],
+      "type": "object"
+    },
+    "htmlCorroboration": {
+      "additionalProperties": false,
+      "properties": {
+        "htmlBodyPersisted": {
+          "const": false
+        },
+        "releasePageBytes": {
+          "const": 224251
+        },
+        "releasePageSha256": {
+          "const": "b266817fda72eb6da3808c042bf7944e38eb08c8f021ec3b9af911daa02aa2b3"
+        },
+        "releasePageStatus": {
+          "const": 404
+        },
+        "releasePageTitle": {
+          "const": "Page not found · GitHub · GitHub"
+        },
+        "releasePageUrl": {
+          "const": "https://github.com/microsoft/onnxruntime/releases/tag/v1.31.1"
+        },
+        "repositoryPageBytes": {
+          "const": 223949
+        },
+        "repositoryPageSha256": {
+          "const": "e75547ebcce85345fe588486022ba4cf210afce82696a5af952d55f16f903b43"
+        },
+        "repositoryPageStatus": {
+          "const": 404
+        },
+        "repositoryPageTitle": {
+          "const": "Page not found · GitHub · GitHub"
+        },
+        "repositoryPageUrl": {
+          "const": "https://github.com/microsoft/onnxruntime"
+        },
+        "role": {
+          "const": "corroboration-only"
+        }
+      },
+      "required": [
+        "htmlBodyPersisted",
+        "releasePageBytes",
+        "releasePageSha256",
+        "releasePageStatus",
+        "releasePageTitle",
+        "releasePageUrl",
+        "repositoryPageBytes",
+        "repositoryPageSha256",
+        "repositoryPageStatus",
+        "repositoryPageTitle",
+        "repositoryPageUrl",
+        "role"
+      ],
+      "type": "object"
+    },
+    "htmlUrl": {
+      "const": "not-returned"
+    },
+    "httpStatus": {
+      "const": 404
+    },
+    "metadataDigest": {
+      "const": "12410631c3db72f26c393ca55ee9efab58c182d5deec54c45e472293982dcf39"
+    },
+    "metadataResponseBytes": {
+      "const": 133
+    },
+    "observedAt": {
+      "const": "2026-12-05T20:55:32Z"
+    },
+    "owner": {
+      "const": "microsoft"
+    },
+    "prerelease": {
+      "const": "not-returned"
+    },
+    "publishedAt": {
+      "const": "not-returned"
+    },
+    "recordKind": {
+      "const": "runtime-release-metadata"
+    },
+    "redirectObserved": {
+      "const": false
+    },
+    "releaseApiUrl": {
+      "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/tags/v1.31.1"
+    },
+    "releaseFound": {
+      "const": false
+    },
+    "releaseId": {
+      "const": "not-returned"
+    },
+    "releaseNodeId": {
+      "const": "not-returned"
+    },
+    "repository": {
+      "const": "onnxruntime"
+    },
+    "repositoryEndpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "documentationUrl": {
+          "const": "https://docs.github.com/rest/repos/repos#get-a-repository"
+        },
+        "httpStatus": {
+          "const": 404
+        },
+        "responseBody": {
+          "const": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}"
+        },
+        "responseBytes": {
+          "const": 118
+        },
+        "responseMessage": {
+          "const": "Not Found"
+        },
+        "responseSha256": {
+          "const": "4f50e254a719a6b1b06b529bdaa08980e4acf0878aad0090cba7771f6ebdf0b9"
+        },
+        "role": {
+          "const": "same-host-repository-metadata"
+        },
+        "selectedApiVersion": {
+          "const": "2026-03-10"
+        },
+        "url": {
+          "const": "https://api.github.com/repos/microsoft/onnxruntime"
+        }
+      },
+      "required": [
+        "documentationUrl",
+        "httpStatus",
+        "responseBody",
+        "responseBytes",
+        "responseMessage",
+        "responseSha256",
+        "role",
+        "selectedApiVersion",
+        "url"
+      ],
+      "type": "object"
+    },
+    "responseBody": {
+      "const": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/releases/releases#get-a-release-by-tag-name\",\"status\":\"404\"}"
+    },
+    "responseContentType": {
+      "const": "application/json; charset=utf-8"
+    },
+    "responseMessage": {
+      "const": "Not Found"
+    },
+    "responseSha256": {
+      "const": "010563d2cfb8f1e87f700936ce59ee3a33364da46e3db41b0049227918ece74d"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectedApiVersion": {
+      "const": "2026-03-10"
+    },
+    "selectedAssetUnique": {
+      "const": false
+    },
+    "sessionId": {
+      "const": "intelligence-track-12h"
+    },
+    "tagName": {
+      "const": "v1.31.1"
+    },
+    "targetCommitish": {
+      "const": "not-returned"
+    },
+    "updatedAt": {
+      "const": "not-returned"
+    }
+  },
+  "required": [
+    "acceptHeader",
+    "apiVersion",
+    "apiVersionAuthority",
+    "archiveBodyBytesAccepted",
+    "assetCount",
+    "assetListDigest",
+    "assetMetadataRequested",
+    "authenticationUsed",
+    "boundIdentity",
+    "candidatePayloadBytesAccepted",
+    "createdAt",
+    "documentationUrl",
+    "draft",
+    "earlierSupportedVersionRequest",
+    "htmlCorroboration",
+    "htmlUrl",
+    "httpStatus",
+    "metadataDigest",
+    "metadataResponseBytes",
+    "observedAt",
+    "owner",
+    "prerelease",
+    "publishedAt",
+    "recordKind",
+    "redirectObserved",
+    "releaseApiUrl",
+    "releaseFound",
+    "releaseId",
+    "releaseNodeId",
+    "repository",
+    "repositoryEndpoint",
+    "responseBody",
+    "responseContentType",
+    "responseMessage",
+    "responseSha256",
+    "reviewStatus",
+    "schemaVersion",
+    "selectedApiVersion",
+    "selectedAssetUnique",
+    "sessionId",
+    "tagName",
+    "targetCommitish",
+    "updatedAt"
+  ],
+  "title": "ONNX Runtime release metadata",
+  "type": "object"
+}
