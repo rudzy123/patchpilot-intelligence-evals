@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -111,7 +112,7 @@ class ReviewError(ValueError):
         self.code = code
 
 
-def assemble_track12g_implementation_review() -> dict[str, Any]:
+def _assemble_track12g_body() -> dict[str, Any]:
     """Return the acceptance body. The caller adds reviewDigest."""
     canonical = load_canonical_preflight()
     evidence = load_route_evidence()
@@ -169,7 +170,7 @@ def assemble_track12g_implementation_review() -> dict[str, Any]:
     return document
 
 
-def build_track12g_implementation_review() -> dict[str, Any]:
+def _build_track12g_body() -> dict[str, Any]:
     """Seal the accepted review. The digest is computed, not supplied."""
     document = seal_track12g_implementation_review()
     try:
@@ -802,3 +803,31 @@ def _require_checkpoint_storage(storage: object) -> None:
         raise ReviewError("storage")
     if storage.get("reserveBytes") != RESERVE_BYTES:
         raise ReviewError("storage")
+
+
+def _document_copy(encoded: str) -> dict[str, Any]:
+    """Return a fresh document so a caller cannot mutate the cached body."""
+    loaded = json.loads(encoded)
+    if not isinstance(loaded, dict):
+        raise ReviewError("review-drift")
+    return loaded
+
+
+@lru_cache(maxsize=1)
+def _assemble_track12g_json() -> str:
+    return canonical_dumps(_assemble_track12g_body())
+
+
+@lru_cache(maxsize=1)
+def _build_track12g_json() -> str:
+    return canonical_dumps(_build_track12g_body())
+
+
+def assemble_track12g_implementation_review() -> dict[str, Any]:
+    """Return the acceptance body. The caller adds reviewDigest."""
+    return _document_copy(_assemble_track12g_json())
+
+
+def build_track12g_implementation_review() -> dict[str, Any]:
+    """Seal the accepted review. The digest is computed, not supplied."""
+    return _document_copy(_build_track12g_json())

@@ -8,6 +8,7 @@ create a session, or call Run.
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -185,7 +186,7 @@ class ReviewError(ValueError):
         self.code = code
 
 
-def assemble_track12f_implementation_review() -> dict[str, Any]:
+def _assemble_track12f_body() -> dict[str, Any]:
     """Return the acceptance body. The caller adds reviewDigest."""
     plan = load_corrected_plan()
     checkpoint = load_corrected_checkpoint()
@@ -261,7 +262,7 @@ def assemble_track12f_implementation_review() -> dict[str, Any]:
     return document
 
 
-def build_track12f_implementation_review() -> dict[str, Any]:
+def _build_track12f_body() -> dict[str, Any]:
     """Seal the accepted review. The digest is computed, not supplied."""
     document = seal_track12f_implementation_review()
     try:
@@ -769,3 +770,31 @@ def _reject_sensitive(document: dict[str, Any]) -> None:
 
 def _copy(value: object) -> Any:
     return json.loads(json.dumps(value))
+
+
+def _document_copy(encoded: str) -> dict[str, Any]:
+    """Return a fresh document so a caller cannot mutate the cached body."""
+    loaded = json.loads(encoded)
+    if not isinstance(loaded, dict):
+        raise ReviewError("review-drift")
+    return loaded
+
+
+@lru_cache(maxsize=1)
+def _assemble_track12f_json() -> str:
+    return canonical_dumps(_assemble_track12f_body())
+
+
+@lru_cache(maxsize=1)
+def _build_track12f_json() -> str:
+    return canonical_dumps(_build_track12f_body())
+
+
+def assemble_track12f_implementation_review() -> dict[str, Any]:
+    """Return the acceptance body. The caller adds reviewDigest."""
+    return _document_copy(_assemble_track12f_json())
+
+
+def build_track12f_implementation_review() -> dict[str, Any]:
+    """Seal the accepted review. The digest is computed, not supplied."""
+    return _document_copy(_build_track12f_json())
