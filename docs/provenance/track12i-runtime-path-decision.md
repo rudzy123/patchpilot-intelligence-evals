@@ -1,0 +1,13 @@
+# Track 12I runtime path decision
+
+This note records the Track 12I comparison. It is not an acceptance record. The acceptance is [track12i-implementation-review.md](track12i-implementation-review.md). Review status on that acceptance is `accepted-by-principal-systems-architect`. Its `reviewDigest` is `aa42c4714a2f6c9a038885c1aaabe2aeda0d5a4902f2ab74fe3129761b9a3d18`, produced by `review_digest`. The landscape and path-decision records keep `reviewStatus` `pending-principal-architect-review`. The architecture note is [smollm3-runtime-path-decision.md](../architecture/smollm3-runtime-path-decision.md). The execution record is [intelligence-track-12i.md](../execution-records/intelligence-track-12i.md). The specification is [intelligence-track-12i.md](../specs/intelligence-track-12i.md).
+
+The landscape is [smollm3-runtime-landscape.json](../../candidates/authorization/smollm3-runtime-landscape.json). Its schema is [runtime-landscape.schema.json](../../schemas/runtime-landscape.schema.json). Its `landscapeDigest` is `41275af2e2cb334ede33371841f63385ebb4dd8ecde04c62d652b2d7eb9700b1`.
+
+The decision is [smollm3-runtime-path-decision.json](../../candidates/authorization/smollm3-runtime-path-decision.json). Its schema is [runtime-path-decision.schema.json](../../schemas/runtime-path-decision.schema.json). Its `decisionDigest` is `82e6997a287ff181c39fe08bc2dfbadc5f4c01b7d4b8065c823cb94af9e75090`. Its `comparisonDigest` is `dbba30fd7ab81d8651cbfb9f4f364677f90be9d25b92f23718b209dcb758a01e`.
+
+The decision is `wait-for-exact-runtime-restoration`. The verdict text is `WAIT FOR EXACT RUNTIME RESTORATION`. `restorationObserved` is true. `furtherWaitingRequired` is false. `selectedRuntime` is `not-selected`. The one considered replacement is `v1.32.0`, and it is not selected.
+
+Official response bodies were not retained. No archive byte was accepted. No bounded-range request was performed. No attempt, operator approval, acquisition plan, graph load, model session, or `Run` was created. Track 12D through Track 12H records were not modified. `selectionOutcome` stays `no-selection`. `weightedScore` stays null. `productionReady` stays false.
+
+Repository Contracts validates `runtime-landscape-validation`, `runtime-path-decision-validation`, and `track12i-implementation-review-validation`. Those commands do not call Run. `WAIT FOR EXACT RUNTIME RESTORATION` is the sealed decision-token name. `furtherWaitingRequired` false means the next step is official source-authority confirmation, not passive waiting. Acquisition and no-Run proof are prerequisites to reaching the six-run screen.

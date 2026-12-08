@@ -322,6 +322,13 @@ TRACK12H_SCHEMA_NAMES: tuple[str, ...] = (
     "track12h-implementation-review",
 )
 
+# Track 12I path decision. Validators read sealed records and do not call Run.
+TRACK12I_SCHEMA_NAMES: tuple[str, ...] = (
+    "runtime-landscape",
+    "runtime-path-decision",
+    "track12i-implementation-review",
+)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -402,6 +409,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12F_SCHEMA_NAMES
     + TRACK12G_SCHEMA_NAMES
     + TRACK12H_SCHEMA_NAMES
+    + TRACK12I_SCHEMA_NAMES
 )
 
 
