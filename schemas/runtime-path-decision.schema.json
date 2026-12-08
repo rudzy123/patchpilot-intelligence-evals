@@ -1,0 +1,1155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:runtime-path-decision:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionPlanCreated": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "baseline": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpointApprovable": {
+          "const": false
+        },
+        "checkpointDigest": {
+          "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+        },
+        "checkpointReusable": {
+          "const": false
+        },
+        "dispositionDigest": {
+          "const": "ba4124e07cd85b40614508117bb860c39ac8e29f43cca6c78deb90e7e911413b"
+        },
+        "metadataDigest": {
+          "const": "12410631c3db72f26c393ca55ee9efab58c182d5deec54c45e472293982dcf39"
+        },
+        "reviewDigest": {
+          "const": "eadc58878d7bdbc1580a32d4f7d7088377010bcacc958c3637b7caa18ef502fd"
+        },
+        "routePolicyDigest": {
+          "const": "643c0f3e9f6ee3a01c9f0b5bd02bca0827d8698ac1dc06a5f506f236b5630f75"
+        },
+        "runtimeSourceAuthoritySealed": {
+          "const": false
+        },
+        "sourceAuthorityDigest": {
+          "const": "18b83182066ab756c428043960c6eeaadc37339cfd0a7932d9fde154a11347ca"
+        },
+        "track12hRecordRecomputed": {
+          "const": true
+        },
+        "verdict": {
+          "const": "RUNTIME ASSET OFFICIALLY UNAVAILABLE"
+        }
+      },
+      "required": [
+        "checkpointApprovable",
+        "checkpointDigest",
+        "checkpointReusable",
+        "dispositionDigest",
+        "metadataDigest",
+        "reviewDigest",
+        "routePolicyDigest",
+        "runtimeSourceAuthoritySealed",
+        "sourceAuthorityDigest",
+        "track12hRecordRecomputed",
+        "verdict"
+      ],
+      "type": "object"
+    },
+    "boundedRangeRequestPerformed": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "customOperatorIdentified": {
+          "const": false
+        },
+        "externalDataPath": {
+          "const": "onnx/model_q4.onnx_data"
+        },
+        "externalDataPathStatus": {
+          "const": "unresolved"
+        },
+        "externalDataSiblingPresent": {
+          "const": true
+        },
+        "graphIdentityDigest": {
+          "const": "2b052d7ec371d1d49b73a114af91f857eba3c664ed859855bd39ec3becdd9de6"
+        },
+        "graphLoaded": {
+          "const": false
+        },
+        "graphPath": {
+          "const": "onnx/model_q4.onnx"
+        },
+        "opsetStatus": {
+          "const": "unresolved"
+        },
+        "pinnedRuntimeVersionVerified": {
+          "const": false
+        },
+        "precision": {
+          "const": "q4"
+        },
+        "publisher": {
+          "const": "HuggingFaceTB"
+        },
+        "quantizationOperatorStatus": {
+          "const": "unresolved"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        },
+        "runtimeClass": {
+          "const": "plausible-requires-load-proof"
+        },
+        "runtimeIdentityDigest": {
+          "const": "90610e518a276b8ede103ae435ec72828c203991fb74b92ee1cf49a14b3a7547"
+        },
+        "runtimeVersionTag": {
+          "const": "v1.31.1"
+        },
+        "useExternalDataFormat": {
+          "const": true
+        }
+      },
+      "required": [
+        "customOperatorIdentified",
+        "externalDataPath",
+        "externalDataPathStatus",
+        "externalDataSiblingPresent",
+        "graphIdentityDigest",
+        "graphLoaded",
+        "graphPath",
+        "opsetStatus",
+        "pinnedRuntimeVersionVerified",
+        "precision",
+        "publisher",
+        "quantizationOperatorStatus",
+        "repository",
+        "revision",
+        "runtimeClass",
+        "runtimeIdentityDigest",
+        "runtimeVersionTag",
+        "useExternalDataFormat"
+      ],
+      "type": "object"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "criterionOrder": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "time-to-six-run-schema-evidence"
+            },
+            {
+              "const": "official-artifact-availability"
+            },
+            {
+              "const": "compatibility-confidence"
+            },
+            {
+              "const": "reuse-of-smollm3-evidence"
+            },
+            {
+              "const": "security-boundary-stability"
+            },
+            {
+              "const": "qualification-cost"
+            }
+          ],
+          "type": "array"
+        },
+        "mandatoryFailureOverride": {
+          "const": false
+        },
+        "scores": {
+          "additionalProperties": false,
+          "properties": {
+            "qualify-new-runtime-for-smollm3": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": 8
+                },
+                "official-artifact-availability": {
+                  "const": 16
+                },
+                "qualification-cost": {
+                  "const": 4
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": 11
+                },
+                "security-boundary-stability": {
+                  "const": 4
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": 11
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "reopen-candidate-discovery": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": 3
+                },
+                "official-artifact-availability": {
+                  "const": 2
+                },
+                "qualification-cost": {
+                  "const": 1
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": 4
+                },
+                "security-boundary-stability": {
+                  "const": 2
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "wait-for-exact-runtime-restoration": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": 14
+                },
+                "official-artifact-availability": {
+                  "const": 20
+                },
+                "qualification-cost": {
+                  "const": 8
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": 15
+                },
+                "security-boundary-stability": {
+                  "const": 10
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": 18
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "qualify-new-runtime-for-smollm3",
+            "reopen-candidate-discovery",
+            "wait-for-exact-runtime-restoration"
+          ],
+          "type": "object"
+        },
+        "tieRule": {
+          "const": "Higher total wins. Equal totals break on official-artifact-availability, then compatibility-confidence, then preserved-exact before new-runtime before discovery. A mandatory failure removes a path before scoring."
+        },
+        "totals": {
+          "additionalProperties": false,
+          "properties": {
+            "qualify-new-runtime-for-smollm3": {
+              "const": 54
+            },
+            "reopen-candidate-discovery": {
+              "const": 16
+            },
+            "wait-for-exact-runtime-restoration": {
+              "const": 85
+            }
+          },
+          "required": [
+            "qualify-new-runtime-for-smollm3",
+            "reopen-candidate-discovery",
+            "wait-for-exact-runtime-restoration"
+          ],
+          "type": "object"
+        },
+        "weights": {
+          "additionalProperties": false,
+          "properties": {
+            "compatibility-confidence": {
+              "const": 20
+            },
+            "official-artifact-availability": {
+              "const": 20
+            },
+            "qualification-cost": {
+              "const": 10
+            },
+            "reuse-of-smollm3-evidence": {
+              "const": 15
+            },
+            "security-boundary-stability": {
+              "const": 10
+            },
+            "time-to-six-run-schema-evidence": {
+              "const": 25
+            }
+          },
+          "required": [
+            "compatibility-confidence",
+            "official-artifact-availability",
+            "qualification-cost",
+            "reuse-of-smollm3-evidence",
+            "security-boundary-stability",
+            "time-to-six-run-schema-evidence"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "criterionOrder",
+        "mandatoryFailureOverride",
+        "scores",
+        "tieRule",
+        "totals",
+        "weights"
+      ],
+      "type": "object"
+    },
+    "comparisonDigest": {
+      "const": "dbba30fd7ab81d8651cbfb9f4f364677f90be9d25b92f23718b209dcb758a01e"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "decision": {
+      "const": "wait-for-exact-runtime-restoration"
+    },
+    "decisionDigest": {
+      "const": "82e6997a287ff181c39fe08bc2dfbadc5f4c01b7d4b8065c823cb94af9e75090"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "furtherWaitingRequired": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRecordsModified": {
+      "const": false
+    },
+    "landscapeDigest": {
+      "const": "41275af2e2cb334ede33371841f63385ebb4dd8ecde04c62d652b2d7eb9700b1"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "mutabilityDisposition": {
+      "const": "release-object-is-not-marked-immutable-path-requires-digest-match"
+    },
+    "nextSession": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptanceCriteria": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "const": "release-by-tag-200"
+            },
+            {
+              "const": "tag-commit-6af1a932e2286d5c58166085d24c68783033edee"
+            },
+            {
+              "const": "cpu-archive-name-size-and-digest-match"
+            },
+            {
+              "const": "asset-uploaded-not-draft-not-prerelease"
+            },
+            {
+              "const": "zero-payload-and-no-range-request"
+            },
+            {
+              "const": "track-12h-records-unchanged"
+            },
+            {
+              "const": "failed-checkpoint-remains-non-approvable"
+            }
+          ],
+          "type": "array"
+        },
+        "authorityBoundary": {
+          "const": "metadata-confirmation-only-no-plan-no-transfer-no-load-no-run"
+        },
+        "deferredUntilSixRunScreen": {
+          "items": false,
+          "maxItems": 10,
+          "minItems": 10,
+          "prefixItems": [
+            {
+              "const": "replacement-acquisition-plan"
+            },
+            {
+              "const": "operator-approval"
+            },
+            {
+              "const": "attempt-id"
+            },
+            {
+              "const": "payload-transfer"
+            },
+            {
+              "const": "graph-inspection"
+            },
+            {
+              "const": "no-run-load-proof"
+            },
+            {
+              "const": "six-run-response-contract-screen"
+            },
+            {
+              "const": "candidate-selection"
+            },
+            {
+              "const": "calibration"
+            },
+            {
+              "const": "production-use"
+            }
+          ],
+          "type": "array"
+        },
+        "mission": {
+          "const": "Confirm the restored ONNX Runtime v1.31.1 release identity and seal source authority without transfer."
+        },
+        "operatorCheckpoints": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "no-operator-approval-in-the-confirmation"
+            },
+            {
+              "const": "stop-if-any-identity-field-diverges"
+            },
+            {
+              "const": "stop-if-the-cpu-archive-is-absent-or-duplicated"
+            }
+          ],
+          "type": "array"
+        },
+        "sessionId": {
+          "const": "future-v1311-source-authority-confirmation"
+        }
+      },
+      "required": [
+        "acceptanceCriteria",
+        "authorityBoundary",
+        "deferredUntilSixRunScreen",
+        "mission",
+        "operatorCheckpoints",
+        "sessionId"
+      ],
+      "type": "object"
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "paths": {
+      "additionalProperties": false,
+      "properties": {
+        "qualify-new-runtime-for-smollm3": {
+          "additionalProperties": false,
+          "properties": {
+            "assetAvailableNow": {
+              "const": true
+            },
+            "checks": {
+              "additionalProperties": false,
+              "properties": {
+                "artifactUnidentified": {
+                  "const": false
+                },
+                "providerOutsideCpu": {
+                  "const": false
+                },
+                "replacesCandidateWithoutDiscovery": {
+                  "const": false
+                },
+                "requiresMutableArtifact": {
+                  "const": false
+                },
+                "requiresUnsupportedCustomOperators": {
+                  "const": false
+                },
+                "reusesFailedCheckpoint": {
+                  "const": false
+                },
+                "reusesHistoricalRuntime": {
+                  "const": false
+                },
+                "skipsGraphInspectionOrNoRun": {
+                  "const": false
+                },
+                "transfersPayloadDuringSession": {
+                  "const": false
+                },
+                "unboundedBuildFromSource": {
+                  "const": false
+                },
+                "usesUnofficialMirror": {
+                  "const": false
+                }
+              },
+              "required": [
+                "artifactUnidentified",
+                "providerOutsideCpu",
+                "replacesCandidateWithoutDiscovery",
+                "requiresMutableArtifact",
+                "requiresUnsupportedCustomOperators",
+                "reusesFailedCheckpoint",
+                "reusesHistoricalRuntime",
+                "skipsGraphInspectionOrNoRun",
+                "transfersPayloadDuringSession",
+                "unboundedBuildFromSource",
+                "usesUnofficialMirror"
+              ],
+              "type": "object"
+            },
+            "compatibilityClassification": {
+              "const": "newer-policy-only-load-unobserved"
+            },
+            "criterionEnums": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": "newer-policy-only-load-unobserved"
+                },
+                "official-artifact-availability": {
+                  "const": "official-digest-present-uploaded"
+                },
+                "qualification-cost": {
+                  "const": "new-runtime-qualification"
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": "candidate-without-runtime-contract"
+                },
+                "security-boundary-stability": {
+                  "const": "new-runtime-boundary"
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": "qualify-different-official-runtime"
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "criterionScores": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": 8
+                },
+                "official-artifact-availability": {
+                  "const": 16
+                },
+                "qualification-cost": {
+                  "const": 4
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": 11
+                },
+                "security-boundary-stability": {
+                  "const": 4
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": 11
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "decision": {
+              "const": "qualify-new-runtime-for-smollm3"
+            },
+            "eligible": {
+              "const": true
+            },
+            "mandatoryFailures": {
+              "items": false,
+              "maxItems": 0,
+              "type": "array"
+            },
+            "pathScore": {
+              "const": 54
+            },
+            "proposedRuntime": {
+              "const": "v1.32.0"
+            },
+            "qualificationScope": {
+              "const": "new-contract-graph-inspection-and-no-run-load"
+            },
+            "securityBoundaryChange": {
+              "const": "adapter-soname-and-dependency-closure"
+            }
+          },
+          "required": [
+            "assetAvailableNow",
+            "checks",
+            "compatibilityClassification",
+            "criterionEnums",
+            "criterionScores",
+            "decision",
+            "eligible",
+            "mandatoryFailures",
+            "pathScore",
+            "proposedRuntime",
+            "qualificationScope",
+            "securityBoundaryChange"
+          ],
+          "type": "object"
+        },
+        "reopen-candidate-discovery": {
+          "additionalProperties": false,
+          "properties": {
+            "checks": {
+              "additionalProperties": false,
+              "properties": {
+                "artifactUnidentified": {
+                  "const": false
+                },
+                "providerOutsideCpu": {
+                  "const": false
+                },
+                "replacesCandidateWithoutDiscovery": {
+                  "const": false
+                },
+                "requiresMutableArtifact": {
+                  "const": false
+                },
+                "requiresUnsupportedCustomOperators": {
+                  "const": false
+                },
+                "reusesFailedCheckpoint": {
+                  "const": false
+                },
+                "reusesHistoricalRuntime": {
+                  "const": false
+                },
+                "skipsGraphInspectionOrNoRun": {
+                  "const": false
+                },
+                "transfersPayloadDuringSession": {
+                  "const": false
+                },
+                "unboundedBuildFromSource": {
+                  "const": false
+                },
+                "usesUnofficialMirror": {
+                  "const": false
+                }
+              },
+              "required": [
+                "artifactUnidentified",
+                "providerOutsideCpu",
+                "replacesCandidateWithoutDiscovery",
+                "requiresMutableArtifact",
+                "requiresUnsupportedCustomOperators",
+                "reusesFailedCheckpoint",
+                "reusesHistoricalRuntime",
+                "skipsGraphInspectionOrNoRun",
+                "transfersPayloadDuringSession",
+                "unboundedBuildFromSource",
+                "usesUnofficialMirror"
+              ],
+              "type": "object"
+            },
+            "criterionEnums": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": "no-pairing"
+                },
+                "official-artifact-availability": {
+                  "const": "no-current-artifact"
+                },
+                "qualification-cost": {
+                  "const": "full-discovery"
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": "infrastructure-only"
+                },
+                "security-boundary-stability": {
+                  "const": "unknown-future-pairing"
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": "reopen-discovery"
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "criterionScores": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": 3
+                },
+                "official-artifact-availability": {
+                  "const": 2
+                },
+                "qualification-cost": {
+                  "const": 1
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": 4
+                },
+                "security-boundary-stability": {
+                  "const": 2
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "decision": {
+              "const": "reopen-candidate-discovery"
+            },
+            "discardedEvidence": {
+              "const": "smollm3-inventory-template-protocol-and-plans"
+            },
+            "discoveryPerformed": {
+              "const": false
+            },
+            "discoveryScope": {
+              "const": "new-session-no-named-successor-no-download"
+            },
+            "eligible": {
+              "const": true
+            },
+            "mandatoryFailures": {
+              "items": false,
+              "maxItems": 0,
+              "type": "array"
+            },
+            "pathScore": {
+              "const": 16
+            },
+            "reusableInfrastructure": {
+              "const": "harness-contract-isolation-and-corpus"
+            },
+            "timeToCandidateEvidence": {
+              "const": "discovery-before-any-acquisition"
+            }
+          },
+          "required": [
+            "checks",
+            "criterionEnums",
+            "criterionScores",
+            "decision",
+            "discardedEvidence",
+            "discoveryPerformed",
+            "discoveryScope",
+            "eligible",
+            "mandatoryFailures",
+            "pathScore",
+            "reusableInfrastructure",
+            "timeToCandidateEvidence"
+          ],
+          "type": "object"
+        },
+        "wait-for-exact-runtime-restoration": {
+          "additionalProperties": false,
+          "properties": {
+            "checks": {
+              "additionalProperties": false,
+              "properties": {
+                "artifactUnidentified": {
+                  "const": false
+                },
+                "providerOutsideCpu": {
+                  "const": false
+                },
+                "replacesCandidateWithoutDiscovery": {
+                  "const": false
+                },
+                "requiresMutableArtifact": {
+                  "const": false
+                },
+                "requiresUnsupportedCustomOperators": {
+                  "const": false
+                },
+                "reusesFailedCheckpoint": {
+                  "const": false
+                },
+                "reusesHistoricalRuntime": {
+                  "const": false
+                },
+                "skipsGraphInspectionOrNoRun": {
+                  "const": false
+                },
+                "transfersPayloadDuringSession": {
+                  "const": false
+                },
+                "unboundedBuildFromSource": {
+                  "const": false
+                },
+                "usesUnofficialMirror": {
+                  "const": false
+                }
+              },
+              "required": [
+                "artifactUnidentified",
+                "providerOutsideCpu",
+                "replacesCandidateWithoutDiscovery",
+                "requiresMutableArtifact",
+                "requiresUnsupportedCustomOperators",
+                "reusesFailedCheckpoint",
+                "reusesHistoricalRuntime",
+                "skipsGraphInspectionOrNoRun",
+                "transfersPayloadDuringSession",
+                "unboundedBuildFromSource",
+                "usesUnofficialMirror"
+              ],
+              "type": "object"
+            },
+            "criterionEnums": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": "same-pin-plausible-load-unobserved"
+                },
+                "official-artifact-availability": {
+                  "const": "exact-digest-match-uploaded"
+                },
+                "qualification-cost": {
+                  "const": "reseal-existing-contract"
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": "candidate-and-runtime-contract"
+                },
+                "security-boundary-stability": {
+                  "const": "same-archive-digest"
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": "restored-exact-contract"
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "criterionScores": {
+              "additionalProperties": false,
+              "properties": {
+                "compatibility-confidence": {
+                  "const": 14
+                },
+                "official-artifact-availability": {
+                  "const": 20
+                },
+                "qualification-cost": {
+                  "const": 8
+                },
+                "reuse-of-smollm3-evidence": {
+                  "const": 15
+                },
+                "security-boundary-stability": {
+                  "const": 10
+                },
+                "time-to-six-run-schema-evidence": {
+                  "const": 18
+                }
+              },
+              "required": [
+                "compatibility-confidence",
+                "official-artifact-availability",
+                "qualification-cost",
+                "reuse-of-smollm3-evidence",
+                "security-boundary-stability",
+                "time-to-six-run-schema-evidence"
+              ],
+              "type": "object"
+            },
+            "decision": {
+              "const": "wait-for-exact-runtime-restoration"
+            },
+            "delayRisk": {
+              "const": "release-mutable-but-asset-present"
+            },
+            "eligible": {
+              "const": true
+            },
+            "furtherWaitingRequired": {
+              "const": false
+            },
+            "identityStability": {
+              "const": "commit-name-size-digest-match"
+            },
+            "mandatoryFailures": {
+              "items": false,
+              "maxItems": 0,
+              "type": "array"
+            },
+            "pathScore": {
+              "const": 85
+            },
+            "recheckTrigger": {
+              "const": "stop-unless-tag-commit-name-size-and-digest-match"
+            },
+            "restorationObserved": {
+              "const": true
+            }
+          },
+          "required": [
+            "checks",
+            "criterionEnums",
+            "criterionScores",
+            "decision",
+            "delayRisk",
+            "eligible",
+            "furtherWaitingRequired",
+            "identityStability",
+            "mandatoryFailures",
+            "pathScore",
+            "recheckTrigger",
+            "restorationObserved"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "qualify-new-runtime-for-smollm3",
+        "reopen-candidate-discovery",
+        "wait-for-exact-runtime-restoration"
+      ],
+      "type": "object"
+    },
+    "payloadBytesAccepted": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "preservedRuntime": {
+      "const": "v1.31.1"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "rationale": {
+      "const": "The 2026-12-08 release-by-tag response for v1.31.1 is HTTP 200. The git tag points at commit 6af1a932e2286d5c58166085d24c68783033edee. Asset onnxruntime-linux-x64-1.31.1.tgz is uploaded, 11413655 bytes, and its official digest matches the sealed archive digest. Track 12H remains the 404 observation and is not rewritten. Preserving that exact runtime is the shortest safe path. v1.32.0 is an exact official alternative, and its newer opset note is not graph-specific load proof. Reopening discovery discards the pinned SmolLM3 evidence. The restoration trigger has fired, so the next session confirms source authority instead of opening another wait."
+    },
+    "recordKind": {
+      "const": "runtime-path-decision"
+    },
+    "replacementRuntimes": {
+      "items": false,
+      "maxItems": 1,
+      "minItems": 1,
+      "prefixItems": [
+        {
+          "const": "v1.32.0"
+        }
+      ],
+      "type": "array"
+    },
+    "responseBodiesRetained": {
+      "const": false
+    },
+    "restorationObserved": {
+      "const": true
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeQualificationAuthorized": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectedRuntime": {
+      "const": "not-selected"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12i"
+    },
+    "statedCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionDeadEndRisk": {
+          "const": "route-preflight-can-still-fail-identity-matches"
+        },
+        "evidenceReuse": {
+          "const": "candidate-and-runtime-contract-retained"
+        },
+        "officialSourceDurability": {
+          "const": "asset-digest-matches-release-not-immutable"
+        },
+        "qualificationEffort": {
+          "const": "reseal-then-existing-no-run-sequence"
+        },
+        "securityBoundaryChange": {
+          "const": "none-for-selected-path"
+        },
+        "shortestSafePathToSixRunScreen": {
+          "const": "preserve-v1.31.1"
+        },
+        "timeToCandidateEvidence": {
+          "const": "restored-exact-runtime-is-shortest"
+        }
+      },
+      "required": [
+        "acquisitionDeadEndRisk",
+        "evidenceReuse",
+        "officialSourceDurability",
+        "qualificationEffort",
+        "securityBoundaryChange",
+        "shortestSafePathToSixRunScreen",
+        "timeToCandidateEvidence"
+      ],
+      "type": "object"
+    },
+    "verdict": {
+      "const": "WAIT FOR EXACT RUNTIME RESTORATION"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionPlanCreated",
+    "attemptId",
+    "baseline",
+    "boundedRangeRequestPerformed",
+    "calibrationStatus",
+    "candidateEvidence",
+    "candidateExecuted",
+    "comparison",
+    "comparisonDigest",
+    "comparisonWinner",
+    "decision",
+    "decisionDigest",
+    "empiricalScreenPassed",
+    "furtherWaitingRequired",
+    "graphLoaded",
+    "historicalRecordsModified",
+    "landscapeDigest",
+    "modelSessionCreated",
+    "mutabilityDisposition",
+    "nextSession",
+    "operatorApproval",
+    "paths",
+    "payloadBytesAccepted",
+    "payloadTransferAuthorized",
+    "preservedRuntime",
+    "productionReady",
+    "rationale",
+    "recordKind",
+    "replacementRuntimes",
+    "responseBodiesRetained",
+    "restorationObserved",
+    "reviewStatus",
+    "runInvoked",
+    "runtimeQualificationAuthorized",
+    "schemaVersion",
+    "selectedRuntime",
+    "selectionOutcome",
+    "sessionId",
+    "statedCriteria",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 runtime path decision",
+  "type": "object"
+}

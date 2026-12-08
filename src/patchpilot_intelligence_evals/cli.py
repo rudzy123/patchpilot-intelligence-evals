@@ -173,6 +173,12 @@ from patchpilot_intelligence_evals.runtime_authorization import (
     load_authorization,
 )
 from patchpilot_intelligence_evals.runtime_cache import RuntimeCacheError, load_runtime_policy
+from patchpilot_intelligence_evals.runtime_path_decision import (
+    VALIDATION as TRACK12I_VALIDATION,
+)
+from patchpilot_intelligence_evals.runtime_path_decision import DecisionError
+from patchpilot_intelligence_evals.runtime_path_decision import handle as handle_track12i
+from patchpilot_intelligence_evals.runtime_path_decision import register as register_track12i
 from patchpilot_intelligence_evals.runtime_security import (
     RuntimeSecurityError,
 )
@@ -306,6 +312,14 @@ from patchpilot_intelligence_evals.track12h_review_cli import (
 )
 from patchpilot_intelligence_evals.track12h_review_cli import handle as handle_track12h_review
 from patchpilot_intelligence_evals.track12h_review_cli import register as register_track12h_review
+from patchpilot_intelligence_evals.track12i_implementation_review import (
+    ReviewError as Track12IReviewError,
+)
+from patchpilot_intelligence_evals.track12i_review_cli import (
+    VALIDATION as TRACK12I_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12i_review_cli import handle as handle_track12i_review
+from patchpilot_intelligence_evals.track12i_review_cli import register as register_track12i_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -446,6 +460,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12g_review(commands)
     register_track12h(commands)
     register_track12h_review(commands)
+    register_track12i(commands)
+    register_track12i_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -561,6 +577,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12h(args.command, args))
             if args.command in TRACK12H_REVIEW_VALIDATION:
                 return _summary(handle_track12h_review(args.command, args))
+            if args.command in TRACK12I_VALIDATION:
+                return _summary(handle_track12i(args.command, args))
+            if args.command in TRACK12I_REVIEW_VALIDATION:
+                return _summary(handle_track12i_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1434,6 +1454,8 @@ def main(argv: list[str] | None = None) -> int:
         Track12GReviewError,
         Track12HReviewError,
         SourceAuthorityError,
+        DecisionError,
+        Track12IReviewError,
         CorrectedPreflightError,
         PrerequisiteError,
         MeasurementError,

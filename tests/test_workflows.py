@@ -567,6 +567,9 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "runtime-source-authority-validation",
         "runtime-checkpoint-disposition-validation",
         "track12h-implementation-review-validation",
+        "runtime-landscape-validation",
+        "runtime-path-decision-validation",
+        "track12i-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -771,6 +774,15 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12h-implementation-review-validation"
     )
     assert contracts.index("track12h-implementation-review-validation") < contracts.index(
+        "runtime-landscape-validation"
+    )
+    assert contracts.index("runtime-landscape-validation") < contracts.index(
+        "runtime-path-decision-validation"
+    )
+    assert contracts.index("runtime-path-decision-validation") < contracts.index(
+        "track12i-implementation-review-validation"
+    )
+    assert contracts.index("track12i-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(

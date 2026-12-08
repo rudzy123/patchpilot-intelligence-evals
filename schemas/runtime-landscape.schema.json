@@ -1,0 +1,1391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:runtime-landscape:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "apiVersion": {
+      "const": "2026-03-10"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "boundedRangeRequestPerformed": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "customOperatorIdentified": {
+          "const": false
+        },
+        "externalDataPath": {
+          "const": "onnx/model_q4.onnx_data"
+        },
+        "externalDataPathStatus": {
+          "const": "unresolved"
+        },
+        "externalDataSiblingPresent": {
+          "const": true
+        },
+        "graphIdentityDigest": {
+          "const": "2b052d7ec371d1d49b73a114af91f857eba3c664ed859855bd39ec3becdd9de6"
+        },
+        "graphLoaded": {
+          "const": false
+        },
+        "graphPath": {
+          "const": "onnx/model_q4.onnx"
+        },
+        "opsetStatus": {
+          "const": "unresolved"
+        },
+        "pinnedRuntimeVersionVerified": {
+          "const": false
+        },
+        "precision": {
+          "const": "q4"
+        },
+        "publisher": {
+          "const": "HuggingFaceTB"
+        },
+        "quantizationOperatorStatus": {
+          "const": "unresolved"
+        },
+        "repository": {
+          "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+        },
+        "revision": {
+          "const": "583cadea149c60c0a737786f61ace5775e165d99"
+        },
+        "runtimeClass": {
+          "const": "plausible-requires-load-proof"
+        },
+        "runtimeIdentityDigest": {
+          "const": "90610e518a276b8ede103ae435ec72828c203991fb74b92ee1cf49a14b3a7547"
+        },
+        "runtimeVersionTag": {
+          "const": "v1.31.1"
+        },
+        "useExternalDataFormat": {
+          "const": true
+        }
+      },
+      "required": [
+        "customOperatorIdentified",
+        "externalDataPath",
+        "externalDataPathStatus",
+        "externalDataSiblingPresent",
+        "graphIdentityDigest",
+        "graphLoaded",
+        "graphPath",
+        "opsetStatus",
+        "pinnedRuntimeVersionVerified",
+        "precision",
+        "publisher",
+        "quantizationOperatorStatus",
+        "repository",
+        "revision",
+        "runtimeClass",
+        "runtimeIdentityDigest",
+        "runtimeVersionTag",
+        "useExternalDataFormat"
+      ],
+      "type": "object"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "documents": {
+      "items": false,
+      "maxItems": 9,
+      "minItems": 9,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "httpStatus": {
+              "const": 200
+            },
+            "responseBytes": {
+              "const": 6729
+            },
+            "responseSha256": {
+              "const": "12d849554872ff6e6e65a471d8f000c6aff6148c5af12beb06516c0aced88d97"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:48:56Z"
+            },
+            "role": {
+              "const": "github-repository"
+            },
+            "url": {
+              "const": "https://api.github.com/repos/microsoft/onnxruntime"
+            }
+          },
+          "required": [
+            "httpStatus",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "httpStatus": {
+              "const": 200
+            },
+            "responseBytes": {
+              "const": 517837
+            },
+            "responseSha256": {
+              "const": "072c36029cd7c4680255f88f8b590f88f785ca738f56ea1bad6da8b61cbd488c"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:48:57Z"
+            },
+            "role": {
+              "const": "github-releases-list"
+            },
+            "url": {
+              "const": "https://api.github.com/repos/microsoft/onnxruntime/releases?per_page=20"
+            }
+          },
+          "required": [
+            "httpStatus",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "backwardPolicy": {
+              "const": "Newer versions of ONNX Runtime support all models that worked with prior versions, so updates should not break integrations."
+            },
+            "httpStatus": {
+              "const": 200
+            },
+            "opsetFloor": {
+              "const": "All versions of ONNX Runtime support ONNX opsets from ONNX v1.2.1+ (opset version 7 and higher)."
+            },
+            "responseBytes": {
+              "const": 45522
+            },
+            "responseSha256": {
+              "const": "f51ef3def402ee64ed398c4243999e134c03e95975d5067c170d1610d0f90b8a"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:51:52Z"
+            },
+            "role": {
+              "const": "compatibility"
+            },
+            "tableNewestIr": {
+              "const": 10
+            },
+            "tableNewestOnnx": {
+              "const": "1.16.1"
+            },
+            "tableNewestOpset": {
+              "const": 21
+            },
+            "tableNewestRuntime": {
+              "const": "1.20"
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/reference/compatibility.html"
+            }
+          },
+          "required": [
+            "backwardPolicy",
+            "httpStatus",
+            "opsetFloor",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "tableNewestIr",
+            "tableNewestOnnx",
+            "tableNewestOpset",
+            "tableNewestRuntime",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "establishesProvider": {
+              "const": false
+            },
+            "httpStatus": {
+              "const": 404
+            },
+            "responseBytes": {
+              "const": 9379
+            },
+            "responseSha256": {
+              "const": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:51:53Z"
+            },
+            "role": {
+              "const": "cpu-execution-provider-page"
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/execution-providers/CPU-ExecutionProvider.html"
+            }
+          },
+          "required": [
+            "establishesProvider",
+            "httpStatus",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cpuExecutionProviderStringPresent": {
+              "const": false
+            },
+            "cpuHeading": {
+              "const": "Install ONNX Runtime CPU"
+            },
+            "gpuRequiresCudaAndCudnn": {
+              "const": true
+            },
+            "httpStatus": {
+              "const": 200
+            },
+            "responseBytes": {
+              "const": 75656
+            },
+            "responseSha256": {
+              "const": "b596f41f0df38e24a389234ca367882377f7b2a36f30e3606259d415a534fb96"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:51:53Z"
+            },
+            "role": {
+              "const": "install"
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/install/"
+            }
+          },
+          "required": [
+            "cpuExecutionProviderStringPresent",
+            "cpuHeading",
+            "gpuRequiresCudaAndCudnn",
+            "httpStatus",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "httpStatus": {
+              "const": 200
+            },
+            "mutableMainUsedAsAuthority": {
+              "const": false
+            },
+            "newestPinnedKernelRelease": {
+              "const": "1.20"
+            },
+            "responseBytes": {
+              "const": 40212
+            },
+            "responseSha256": {
+              "const": "7bff71c9fc02680779bd84e82e44b89dbbc8c4f58608b21c6ca2f97b40c41038"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:55:22Z"
+            },
+            "role": {
+              "const": "operator-kernels"
+            },
+            "trackedReleasesListed": {
+              "const": false
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/reference/operators/OperatorKernels.html"
+            }
+          },
+          "required": [
+            "httpStatus",
+            "mutableMainUsedAsAuthority",
+            "newestPinnedKernelRelease",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "trackedReleasesListed",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "httpStatus": {
+              "const": 200
+            },
+            "namesCpuExecutionProvider": {
+              "const": true
+            },
+            "responseBytes": {
+              "const": 50168
+            },
+            "responseSha256": {
+              "const": "5cb672db8ae55e31a670bf195c590f59a65f87932e593377dd82613534243bdc"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:55:22Z"
+            },
+            "role": {
+              "const": "contrib-operators"
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/reference/operators/ContribOperators.html"
+            }
+          },
+          "required": [
+            "httpStatus",
+            "namesCpuExecutionProvider",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "graphUsesMatMulNBits": {
+              "const": "unobserved"
+            },
+            "httpStatus": {
+              "const": 200
+            },
+            "matmulNBitsIsQuantizerOutput": {
+              "const": true
+            },
+            "responseBytes": {
+              "const": 67813
+            },
+            "responseSha256": {
+              "const": "104a6b995ac0a5c33ef399adb79294e8c123ca0099e0be43909a3339ff3ae206"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:55:23Z"
+            },
+            "role": {
+              "const": "quantization"
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html"
+            }
+          },
+          "required": [
+            "graphUsesMatMulNBits",
+            "httpStatus",
+            "matmulNBitsIsQuantizerOutput",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "defaultCpuSentence": {
+              "const": true
+            },
+            "httpStatus": {
+              "const": 200
+            },
+            "namesCpuExecutionProvider": {
+              "const": true
+            },
+            "responseBytes": {
+              "const": 48866
+            },
+            "responseSha256": {
+              "const": "d191570d0442db07d247dcf636826370dad49906d2253cdc39434441bee15fc6"
+            },
+            "retrievedAt": {
+              "const": "2026-12-08T10:55:23Z"
+            },
+            "role": {
+              "const": "execution-providers"
+            },
+            "url": {
+              "const": "https://onnxruntime.ai/docs/execution-providers/"
+            }
+          },
+          "required": [
+            "defaultCpuSentence",
+            "httpStatus",
+            "namesCpuExecutionProvider",
+            "responseBytes",
+            "responseSha256",
+            "retrievedAt",
+            "role",
+            "url"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRecordsModified": {
+      "const": false
+    },
+    "landscapeDigest": {
+      "const": "41275af2e2cb334ede33371841f63385ebb4dd8ecde04c62d652b2d7eb9700b1"
+    },
+    "maximumReleases": {
+      "const": 5
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "owner": {
+      "const": "microsoft"
+    },
+    "payloadBytesAccepted": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "recordKind": {
+      "const": "runtime-landscape"
+    },
+    "releases": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "additionalProperties": false,
+              "properties": {
+                "apiUrl": {
+                  "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/679207935"
+                },
+                "architecture": {
+                  "const": "linux-x64"
+                },
+                "browserDownloadUrl": {
+                  "const": "https://github.com/microsoft/onnxruntime/releases/download/v1.31.1/onnxruntime-linux-x64-1.31.1.tgz"
+                },
+                "contentType": {
+                  "const": "application/x-compressed"
+                },
+                "createdAt": {
+                  "const": "2026-10-26T19:24:20Z"
+                },
+                "digest": {
+                  "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+                },
+                "digestAlgorithm": {
+                  "const": "sha256"
+                },
+                "id": {
+                  "const": 679207935
+                },
+                "name": {
+                  "const": "onnxruntime-linux-x64-1.31.1.tgz"
+                },
+                "officialDigestStatus": {
+                  "const": "matches-sealed-archive"
+                },
+                "packageClass": {
+                  "const": "cpu-named-archive"
+                },
+                "size": {
+                  "const": 11413655
+                },
+                "state": {
+                  "const": "uploaded"
+                },
+                "transferAuthorized": {
+                  "const": false
+                },
+                "updatedAt": {
+                  "const": "2026-10-26T19:24:21Z"
+                }
+              },
+              "required": [
+                "apiUrl",
+                "architecture",
+                "browserDownloadUrl",
+                "contentType",
+                "createdAt",
+                "digest",
+                "digestAlgorithm",
+                "id",
+                "name",
+                "officialDigestStatus",
+                "packageClass",
+                "size",
+                "state",
+                "transferAuthorized",
+                "updatedAt"
+              ],
+              "type": "object"
+            },
+            "compatibility": {
+              "additionalProperties": false,
+              "properties": {
+                "backwardPolicy": {
+                  "const": "stated-antecedent-unmet"
+                },
+                "classification": {
+                  "const": "same-pin-plausible-load-unobserved"
+                },
+                "cpuProvider": {
+                  "const": "default-cpu-named-composition-unobserved"
+                },
+                "graphSpecific": {
+                  "const": "unresolved-opset-and-operators"
+                },
+                "loadProof": {
+                  "const": "unobserved"
+                },
+                "newerThanPin": {
+                  "const": false
+                },
+                "operatorFamily": {
+                  "const": "patch-preserves-1.31.0-cpu-qmoe-notes"
+                },
+                "opsetIr": {
+                  "const": "table-omits-release-floor-opset-7"
+                },
+                "predecessor": {
+                  "const": false
+                }
+              },
+              "required": [
+                "backwardPolicy",
+                "classification",
+                "cpuProvider",
+                "graphSpecific",
+                "loadProof",
+                "newerThanPin",
+                "operatorFamily",
+                "opsetIr",
+                "predecessor"
+              ],
+              "type": "object"
+            },
+            "createdAt": {
+              "const": "2026-10-23T12:10:25Z"
+            },
+            "draft": {
+              "const": false
+            },
+            "htmlUrl": {
+              "const": "https://github.com/microsoft/onnxruntime/releases/tag/v1.31.1"
+            },
+            "immutable": {
+              "const": false
+            },
+            "name": {
+              "const": "ONNX Runtime v1.31.1"
+            },
+            "prerelease": {
+              "const": false
+            },
+            "publishedAt": {
+              "const": "2026-10-26T19:29:51Z"
+            },
+            "releaseApiUrl": {
+              "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/tags/v1.31.1"
+            },
+            "releaseByTagBytes": {
+              "const": 18112
+            },
+            "releaseByTagHttpStatus": {
+              "const": 200
+            },
+            "releaseByTagRetrievedAt": {
+              "const": "2026-12-08T10:48:56Z"
+            },
+            "releaseByTagSha256": {
+              "const": "c3f634f3931ecc7fbc1a75eae93321e42908bf767787713d8cbdbff332b39ecd"
+            },
+            "releaseId": {
+              "const": 424667771
+            },
+            "releaseTargetCommitish": {
+              "const": "rel-1.31.1"
+            },
+            "releaseTargetIsCommitSha": {
+              "const": false
+            },
+            "role": {
+              "const": "preserved-contract"
+            },
+            "tag": {
+              "const": "v1.31.1"
+            },
+            "tagCommitSha": {
+              "const": "6af1a932e2286d5c58166085d24c68783033edee"
+            },
+            "tagObjectType": {
+              "const": "commit"
+            },
+            "tagRefBytes": {
+              "const": 353
+            },
+            "tagRefHttpStatus": {
+              "const": 200
+            },
+            "tagRefRetrievedAt": {
+              "const": "2026-12-08T10:51:51Z"
+            },
+            "tagRefSha256": {
+              "const": "30dc3a2935a870df8635b628a7cbdf3f9f06a49b14ebb33c7d701545985a2d87"
+            },
+            "unselectedGpuAssets": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 679207977
+                    },
+                    "name": {
+                      "const": "onnxruntime-linux-x64-gpu_cuda12-1.31.1.tgz"
+                    },
+                    "selected": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "selected"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 679208494
+                    },
+                    "name": {
+                      "const": "onnxruntime-linux-x64-gpu_cuda13-1.31.1.tgz"
+                    },
+                    "selected": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "selected"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "updatedAt": {
+              "const": "2026-10-26T19:29:51Z"
+            }
+          },
+          "required": [
+            "asset",
+            "compatibility",
+            "createdAt",
+            "draft",
+            "htmlUrl",
+            "immutable",
+            "name",
+            "prerelease",
+            "publishedAt",
+            "releaseApiUrl",
+            "releaseByTagBytes",
+            "releaseByTagHttpStatus",
+            "releaseByTagRetrievedAt",
+            "releaseByTagSha256",
+            "releaseId",
+            "releaseTargetCommitish",
+            "releaseTargetIsCommitSha",
+            "role",
+            "tag",
+            "tagCommitSha",
+            "tagObjectType",
+            "tagRefBytes",
+            "tagRefHttpStatus",
+            "tagRefRetrievedAt",
+            "tagRefSha256",
+            "unselectedGpuAssets",
+            "updatedAt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "additionalProperties": false,
+              "properties": {
+                "apiUrl": {
+                  "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/743056229"
+                },
+                "architecture": {
+                  "const": "linux-x64"
+                },
+                "browserDownloadUrl": {
+                  "const": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz"
+                },
+                "contentType": {
+                  "const": "application/x-compressed"
+                },
+                "createdAt": {
+                  "const": "2026-11-13T09:27:08Z"
+                },
+                "digest": {
+                  "const": "sha256:bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503"
+                },
+                "digestAlgorithm": {
+                  "const": "sha256"
+                },
+                "id": {
+                  "const": 743056229
+                },
+                "name": {
+                  "const": "onnxruntime-linux-x64-1.32.0.tgz"
+                },
+                "officialDigestStatus": {
+                  "const": "official-digest-present"
+                },
+                "packageClass": {
+                  "const": "cpu-named-archive"
+                },
+                "size": {
+                  "const": 13425244
+                },
+                "state": {
+                  "const": "uploaded"
+                },
+                "transferAuthorized": {
+                  "const": false
+                },
+                "updatedAt": {
+                  "const": "2026-11-13T09:27:09Z"
+                }
+              },
+              "required": [
+                "apiUrl",
+                "architecture",
+                "browserDownloadUrl",
+                "contentType",
+                "createdAt",
+                "digest",
+                "digestAlgorithm",
+                "id",
+                "name",
+                "officialDigestStatus",
+                "packageClass",
+                "size",
+                "state",
+                "transferAuthorized",
+                "updatedAt"
+              ],
+              "type": "object"
+            },
+            "compatibility": {
+              "additionalProperties": false,
+              "properties": {
+                "backwardPolicy": {
+                  "const": "stated-antecedent-unmet"
+                },
+                "classification": {
+                  "const": "newer-policy-only-load-unobserved"
+                },
+                "cpuProvider": {
+                  "const": "default-cpu-named-composition-unobserved"
+                },
+                "graphSpecific": {
+                  "const": "unresolved-opset-and-operators"
+                },
+                "loadProof": {
+                  "const": "unobserved"
+                },
+                "newerThanPin": {
+                  "const": true
+                },
+                "operatorFamily": {
+                  "const": "release-note-cpu-qmoe-not-graph-operators"
+                },
+                "opsetIr": {
+                  "const": "note-states-onnx-1.23.2-opset-28-named-operators-ir-unlisted"
+                },
+                "predecessor": {
+                  "const": false
+                }
+              },
+              "required": [
+                "backwardPolicy",
+                "classification",
+                "cpuProvider",
+                "graphSpecific",
+                "loadProof",
+                "newerThanPin",
+                "operatorFamily",
+                "opsetIr",
+                "predecessor"
+              ],
+              "type": "object"
+            },
+            "createdAt": {
+              "const": "2026-11-13T06:12:11Z"
+            },
+            "draft": {
+              "const": false
+            },
+            "htmlUrl": {
+              "const": "https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0"
+            },
+            "immutable": {
+              "const": false
+            },
+            "name": {
+              "const": "ONNX Runtime v1.32.0"
+            },
+            "prerelease": {
+              "const": false
+            },
+            "publishedAt": {
+              "const": "2026-11-13T09:36:22Z"
+            },
+            "releaseApiUrl": {
+              "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/tags/v1.32.0"
+            },
+            "releaseByTagBytes": {
+              "const": 56338
+            },
+            "releaseByTagHttpStatus": {
+              "const": 200
+            },
+            "releaseByTagRetrievedAt": {
+              "const": "2026-12-08T10:55:20Z"
+            },
+            "releaseByTagSha256": {
+              "const": "8c8d359698bfb10ada132fb98686d8ecb1ecdccad523589291f32aaba398722e"
+            },
+            "releaseId": {
+              "const": 443959689
+            },
+            "releaseTargetCommitish": {
+              "const": "rel-1.32.0"
+            },
+            "releaseTargetIsCommitSha": {
+              "const": false
+            },
+            "role": {
+              "const": "replacement-candidate"
+            },
+            "tag": {
+              "const": "v1.32.0"
+            },
+            "tagCommitSha": {
+              "const": "fab30a46491a40f5e4c968b80e8a59acbbb91b53"
+            },
+            "tagObjectType": {
+              "const": "commit"
+            },
+            "tagRefBytes": {
+              "const": 353
+            },
+            "tagRefHttpStatus": {
+              "const": 200
+            },
+            "tagRefRetrievedAt": {
+              "const": "2026-12-08T10:51:51Z"
+            },
+            "tagRefSha256": {
+              "const": "d3d4126dc05c6fc61dd975f66f5e9d303c47cf5fad64ee7eecfbfaee3edd42bd"
+            },
+            "unselectedGpuAssets": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 743056310
+                    },
+                    "name": {
+                      "const": "onnxruntime-linux-x64-gpu_cuda12-1.32.0.tgz"
+                    },
+                    "selected": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "selected"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 743069281
+                    },
+                    "name": {
+                      "const": "onnxruntime-linux-x64-gpu_cuda13-1.32.0.tgz"
+                    },
+                    "selected": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "selected"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "updatedAt": {
+              "const": "2026-11-13T17:49:35Z"
+            }
+          },
+          "required": [
+            "asset",
+            "compatibility",
+            "createdAt",
+            "draft",
+            "htmlUrl",
+            "immutable",
+            "name",
+            "prerelease",
+            "publishedAt",
+            "releaseApiUrl",
+            "releaseByTagBytes",
+            "releaseByTagHttpStatus",
+            "releaseByTagRetrievedAt",
+            "releaseByTagSha256",
+            "releaseId",
+            "releaseTargetCommitish",
+            "releaseTargetIsCommitSha",
+            "role",
+            "tag",
+            "tagCommitSha",
+            "tagObjectType",
+            "tagRefBytes",
+            "tagRefHttpStatus",
+            "tagRefRetrievedAt",
+            "tagRefSha256",
+            "unselectedGpuAssets",
+            "updatedAt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "additionalProperties": false,
+              "properties": {
+                "apiUrl": {
+                  "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/623887596"
+                },
+                "architecture": {
+                  "const": "linux-x64"
+                },
+                "browserDownloadUrl": {
+                  "const": "https://github.com/microsoft/onnxruntime/releases/download/v1.31.0/onnxruntime-linux-x64-1.31.0.tgz"
+                },
+                "contentType": {
+                  "const": "application/x-compressed"
+                },
+                "createdAt": {
+                  "const": "2026-10-09T04:29:03Z"
+                },
+                "digest": {
+                  "const": "sha256:cc5c72baf5ae5c8238a6841f0897227be2d02826b9cf98eaf02fdefaeeb03a57"
+                },
+                "digestAlgorithm": {
+                  "const": "sha256"
+                },
+                "id": {
+                  "const": 623887596
+                },
+                "name": {
+                  "const": "onnxruntime-linux-x64-1.31.0.tgz"
+                },
+                "officialDigestStatus": {
+                  "const": "official-digest-present"
+                },
+                "packageClass": {
+                  "const": "cpu-named-archive"
+                },
+                "size": {
+                  "const": 11408003
+                },
+                "state": {
+                  "const": "uploaded"
+                },
+                "transferAuthorized": {
+                  "const": false
+                },
+                "updatedAt": {
+                  "const": "2026-10-09T04:29:05Z"
+                }
+              },
+              "required": [
+                "apiUrl",
+                "architecture",
+                "browserDownloadUrl",
+                "contentType",
+                "createdAt",
+                "digest",
+                "digestAlgorithm",
+                "id",
+                "name",
+                "officialDigestStatus",
+                "packageClass",
+                "size",
+                "state",
+                "transferAuthorized",
+                "updatedAt"
+              ],
+              "type": "object"
+            },
+            "compatibility": {
+              "additionalProperties": false,
+              "properties": {
+                "backwardPolicy": {
+                  "const": "stated-antecedent-unmet"
+                },
+                "classification": {
+                  "const": "predecessor-not-selected"
+                },
+                "cpuProvider": {
+                  "const": "default-cpu-named-composition-unobserved"
+                },
+                "graphSpecific": {
+                  "const": "unresolved-opset-and-operators"
+                },
+                "loadProof": {
+                  "const": "unobserved"
+                },
+                "newerThanPin": {
+                  "const": false
+                },
+                "operatorFamily": {
+                  "const": "cpu-qmoe-qbit-notes-not-graph-operators"
+                },
+                "opsetIr": {
+                  "const": "table-omits-release-floor-opset-7"
+                },
+                "predecessor": {
+                  "const": true
+                }
+              },
+              "required": [
+                "backwardPolicy",
+                "classification",
+                "cpuProvider",
+                "graphSpecific",
+                "loadProof",
+                "newerThanPin",
+                "operatorFamily",
+                "opsetIr",
+                "predecessor"
+              ],
+              "type": "object"
+            },
+            "createdAt": {
+              "const": "2026-10-08T21:06:05Z"
+            },
+            "draft": {
+              "const": false
+            },
+            "htmlUrl": {
+              "const": "https://github.com/microsoft/onnxruntime/releases/tag/v1.31.0"
+            },
+            "immutable": {
+              "const": false
+            },
+            "name": {
+              "const": "ONNX Runtime v1.31.0"
+            },
+            "prerelease": {
+              "const": false
+            },
+            "publishedAt": {
+              "const": "2026-10-09T04:51:32Z"
+            },
+            "releaseApiUrl": {
+              "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/tags/v1.31.0"
+            },
+            "releaseByTagBytes": {
+              "const": 44963
+            },
+            "releaseByTagHttpStatus": {
+              "const": 200
+            },
+            "releaseByTagRetrievedAt": {
+              "const": "2026-12-08T10:55:21Z"
+            },
+            "releaseByTagSha256": {
+              "const": "d44b1da83e40ded118077c54598fe7b381c1d0d903b790f2c25de5f3d115916b"
+            },
+            "releaseId": {
+              "const": 407504198
+            },
+            "releaseTargetCommitish": {
+              "const": "rel-1.31.0"
+            },
+            "releaseTargetIsCommitSha": {
+              "const": false
+            },
+            "role": {
+              "const": "predecessor-baseline"
+            },
+            "tag": {
+              "const": "v1.31.0"
+            },
+            "tagCommitSha": {
+              "const": "402979ac1bef89dcd55add41eaa7277c407599eb"
+            },
+            "tagObjectType": {
+              "const": "commit"
+            },
+            "tagRefBytes": {
+              "const": 353
+            },
+            "tagRefHttpStatus": {
+              "const": 200
+            },
+            "tagRefRetrievedAt": {
+              "const": "2026-12-08T10:51:52Z"
+            },
+            "tagRefSha256": {
+              "const": "9d0c21b823feca12972f43c1ca9d0bec981043916a6b672b494480f19222318a"
+            },
+            "unselectedGpuAssets": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 623887975
+                    },
+                    "name": {
+                      "const": "onnxruntime-linux-x64-gpu_cuda12-1.31.0.tgz"
+                    },
+                    "selected": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "selected"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 623887024
+                    },
+                    "name": {
+                      "const": "onnxruntime-linux-x64-gpu_cuda13-1.31.0.tgz"
+                    },
+                    "selected": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "selected"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "updatedAt": {
+              "const": "2026-10-09T04:53:23Z"
+            }
+          },
+          "required": [
+            "asset",
+            "compatibility",
+            "createdAt",
+            "draft",
+            "htmlUrl",
+            "immutable",
+            "name",
+            "prerelease",
+            "publishedAt",
+            "releaseApiUrl",
+            "releaseByTagBytes",
+            "releaseByTagHttpStatus",
+            "releaseByTagRetrievedAt",
+            "releaseByTagSha256",
+            "releaseId",
+            "releaseTargetCommitish",
+            "releaseTargetIsCommitSha",
+            "role",
+            "tag",
+            "tagCommitSha",
+            "tagObjectType",
+            "tagRefBytes",
+            "tagRefHttpStatus",
+            "tagRefRetrievedAt",
+            "tagRefSha256",
+            "unselectedGpuAssets",
+            "updatedAt"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "releasesAnalyzed": {
+      "const": 3
+    },
+    "repository": {
+      "const": "onnxruntime"
+    },
+    "repositoryId": {
+      "const": 156939672
+    },
+    "repositoryPrivate": {
+      "const": false
+    },
+    "responseBodiesRetained": {
+      "const": false
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12i"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "apiVersion",
+    "attemptId",
+    "boundedRangeRequestPerformed",
+    "calibrationStatus",
+    "candidateEvidence",
+    "candidateExecuted",
+    "comparisonWinner",
+    "documents",
+    "empiricalScreenPassed",
+    "graphLoaded",
+    "historicalRecordsModified",
+    "landscapeDigest",
+    "maximumReleases",
+    "modelSessionCreated",
+    "operatorApproval",
+    "owner",
+    "payloadBytesAccepted",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "recordKind",
+    "releases",
+    "releasesAnalyzed",
+    "repository",
+    "repositoryId",
+    "repositoryPrivate",
+    "responseBodiesRetained",
+    "reviewStatus",
+    "runInvoked",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "weightedScore"
+  ],
+  "title": "SmolLM3 runtime landscape",
+  "type": "object"
+}
