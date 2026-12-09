@@ -1,0 +1,657 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:restored-runtime-metadata:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acceptHeader": {
+      "const": "application/vnd.github+json"
+    },
+    "apiVersion": {
+      "const": "2026-03-10"
+    },
+    "asset": {
+      "additionalProperties": false,
+      "properties": {
+        "apiUrl": {
+          "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/679207935"
+        },
+        "architecture": {
+          "const": "linux-x64"
+        },
+        "browserDownloadUrl": {
+          "const": "https://github.com/microsoft/onnxruntime/releases/download/v1.31.1/onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "contentType": {
+          "const": "application/x-compressed"
+        },
+        "createdAt": {
+          "const": "2026-10-26T19:24:20Z"
+        },
+        "digest": {
+          "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "id": {
+          "const": 679207935
+        },
+        "name": {
+          "const": "onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "nodeId": {
+          "const": "RA_kwDOCVq1mM4oe-P_"
+        },
+        "size": {
+          "const": 11413655
+        },
+        "state": {
+          "const": "uploaded"
+        },
+        "updatedAt": {
+          "const": "2026-10-26T19:24:21Z"
+        }
+      },
+      "required": [
+        "apiUrl",
+        "architecture",
+        "browserDownloadUrl",
+        "contentType",
+        "createdAt",
+        "digest",
+        "id",
+        "name",
+        "nodeId",
+        "size",
+        "state",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "assetCount": {
+      "const": 10
+    },
+    "assetInventory": {
+      "items": false,
+      "maxItems": 10,
+      "minItems": 10,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679207860
+            },
+            "name": {
+              "const": "onnxruntime-linux-aarch64-1.31.1.tgz"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679207935
+            },
+            "name": {
+              "const": "onnxruntime-linux-x64-1.31.1.tgz"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679207977
+            },
+            "name": {
+              "const": "onnxruntime-linux-x64-gpu_cuda12-1.31.1.tgz"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679208494
+            },
+            "name": {
+              "const": "onnxruntime-linux-x64-gpu_cuda13-1.31.1.tgz"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679208822
+            },
+            "name": {
+              "const": "onnxruntime-osx-arm64-1.31.1.tgz"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679208863
+            },
+            "name": {
+              "const": "onnxruntime-win-arm64-1.31.1.zip"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679208942
+            },
+            "name": {
+              "const": "onnxruntime-win-arm64x-1.31.1.zip"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679209110
+            },
+            "name": {
+              "const": "onnxruntime-win-x64-1.31.1.zip"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679209185
+            },
+            "name": {
+              "const": "onnxruntime-win-x64-gpu_cuda12-1.31.1.zip"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 679209599
+            },
+            "name": {
+              "const": "onnxruntime-win-x64-gpu_cuda13-1.31.1.zip"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "assetMetadataDigest": {
+      "const": "b2ee2667fd28972024cf0efc85f02e38170cd42a3284d38864b524859b6484f2"
+    },
+    "assetResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 1507
+        },
+        "contentType": {
+          "const": "application/json; charset=utf-8"
+        },
+        "finalUrl": {
+          "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/679207935"
+        },
+        "kind": {
+          "const": "asset"
+        },
+        "redirectObserved": {
+          "const": false
+        },
+        "selectedApiVersion": {
+          "const": "2026-03-10"
+        },
+        "sha256": {
+          "const": "77c726711a86103a4a9f38de4e7d861e15f47fbe2fe6b852c2e1c52c2321be3d"
+        },
+        "status": {
+          "const": 200
+        }
+      },
+      "required": [
+        "bytes",
+        "contentType",
+        "finalUrl",
+        "kind",
+        "redirectObserved",
+        "selectedApiVersion",
+        "sha256",
+        "status"
+      ],
+      "type": "object"
+    },
+    "assetUploader": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": 247253654
+        },
+        "login": {
+          "const": "eserscor"
+        },
+        "type": {
+          "const": "User"
+        }
+      },
+      "required": [
+        "id",
+        "login",
+        "type"
+      ],
+      "type": "object"
+    },
+    "authenticationUsed": {
+      "const": false
+    },
+    "binaryBodyBytesAccepted": {
+      "const": 0
+    },
+    "boundLibrary": {
+      "additionalProperties": false,
+      "properties": {
+        "dependencyClosure": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "library": {
+          "const": "libonnxruntime.so.1.31.1"
+        },
+        "librarySha256": {
+          "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "providerObservedInMetadata": {
+          "const": false
+        },
+        "reconfirmedByReleaseMetadata": {
+          "const": false
+        }
+      },
+      "required": [
+        "dependencyClosure",
+        "library",
+        "librarySha256",
+        "provider",
+        "providerObservedInMetadata",
+        "reconfirmedByReleaseMetadata"
+      ],
+      "type": "object"
+    },
+    "boundedRangePerformed": {
+      "const": false
+    },
+    "candidatePayloadBytesAccepted": {
+      "const": 0
+    },
+    "exactCpuIdCount": {
+      "const": 1
+    },
+    "exactCpuNameCount": {
+      "const": 1
+    },
+    "mediaType": {
+      "const": "github.v3; format=json"
+    },
+    "metadataDigest": {
+      "const": "8e3c6dcdc9cdbd62d21df640ed6ced2b9e8aff933af2f53ffb0ffbaf2e101931"
+    },
+    "octetStreamAcceptSent": {
+      "const": false
+    },
+    "officialSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "assetDigest": {
+          "const": "string-or-null"
+        },
+        "assetDocumentationUrl": {
+          "const": "https://docs.github.com/en/rest/releases/assets#get-a-release-asset"
+        },
+        "binaryAccept": {
+          "const": "application/octet-stream"
+        },
+        "jsonAccept": {
+          "const": "application/vnd.github+json"
+        },
+        "releaseDocumentationUrl": {
+          "const": "https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name"
+        },
+        "releaseHasResolvedCommitField": {
+          "const": false
+        },
+        "targetCommitish": {
+          "const": "branch-or-commit-sha"
+        }
+      },
+      "required": [
+        "assetDigest",
+        "assetDocumentationUrl",
+        "binaryAccept",
+        "jsonAccept",
+        "releaseDocumentationUrl",
+        "releaseHasResolvedCommitField",
+        "targetCommitish"
+      ],
+      "type": "object"
+    },
+    "owner": {
+      "const": "microsoft"
+    },
+    "recordKind": {
+      "const": "restored-runtime-metadata"
+    },
+    "release": {
+      "additionalProperties": false,
+      "properties": {
+        "createdAt": {
+          "const": "2026-10-23T12:10:25Z"
+        },
+        "draft": {
+          "const": false
+        },
+        "htmlUrl": {
+          "const": "https://github.com/microsoft/onnxruntime/releases/tag/v1.31.1"
+        },
+        "id": {
+          "const": 424667771
+        },
+        "immutable": {
+          "const": false
+        },
+        "name": {
+          "const": "ONNX Runtime v1.31.1"
+        },
+        "nodeId": {
+          "const": "RE_kwDOCVq1mM4ZT-p7"
+        },
+        "objectUrl": {
+          "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/424667771"
+        },
+        "prerelease": {
+          "const": false
+        },
+        "publishedAt": {
+          "const": "2026-10-26T19:29:51Z"
+        },
+        "tagCommitPresent": {
+          "const": false
+        },
+        "tagCommitSha": {
+          "const": null
+        },
+        "tagName": {
+          "const": "v1.31.1"
+        },
+        "targetCommitish": {
+          "const": "rel-1.31.1"
+        },
+        "targetCommitishIsCommitSha": {
+          "const": false
+        },
+        "updatedAt": {
+          "const": "2026-10-26T19:29:51Z"
+        }
+      },
+      "required": [
+        "createdAt",
+        "draft",
+        "htmlUrl",
+        "id",
+        "immutable",
+        "name",
+        "nodeId",
+        "objectUrl",
+        "prerelease",
+        "publishedAt",
+        "tagCommitPresent",
+        "tagCommitSha",
+        "tagName",
+        "targetCommitish",
+        "targetCommitishIsCommitSha",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "releaseAuthor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": 247253654
+        },
+        "login": {
+          "const": "eserscor"
+        },
+        "type": {
+          "const": "User"
+        }
+      },
+      "required": [
+        "id",
+        "login",
+        "type"
+      ],
+      "type": "object"
+    },
+    "releaseMetadataDigest": {
+      "const": "40d5476dcff0d2211290b53f2f75147c8439873722a1658d72f87184960fd38a"
+    },
+    "releaseResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 18112
+        },
+        "contentType": {
+          "const": "application/json; charset=utf-8"
+        },
+        "finalUrl": {
+          "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/tags/v1.31.1"
+        },
+        "kind": {
+          "const": "release"
+        },
+        "redirectObserved": {
+          "const": false
+        },
+        "selectedApiVersion": {
+          "const": "2026-03-10"
+        },
+        "sha256": {
+          "const": "6ea4d7537359136d8fe40b08208c00b210ea1afeb407fc240968b0eb4966dd3f"
+        },
+        "status": {
+          "const": 200
+        }
+      },
+      "required": [
+        "bytes",
+        "contentType",
+        "finalUrl",
+        "kind",
+        "redirectObserved",
+        "selectedApiVersion",
+        "sha256",
+        "status"
+      ],
+      "type": "object"
+    },
+    "repository": {
+      "const": "onnxruntime"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectedApiVersion": {
+      "const": "2026-03-10"
+    },
+    "selectedAssetList": {
+      "items": false,
+      "maxItems": 1,
+      "minItems": 1,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "apiUrl": {
+              "const": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/679207935"
+            },
+            "architecture": {
+              "const": "linux-x64"
+            },
+            "browserDownloadUrl": {
+              "const": "https://github.com/microsoft/onnxruntime/releases/download/v1.31.1/onnxruntime-linux-x64-1.31.1.tgz"
+            },
+            "contentType": {
+              "const": "application/x-compressed"
+            },
+            "createdAt": {
+              "const": "2026-10-26T19:24:20Z"
+            },
+            "digest": {
+              "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+            },
+            "id": {
+              "const": 679207935
+            },
+            "name": {
+              "const": "onnxruntime-linux-x64-1.31.1.tgz"
+            },
+            "nodeId": {
+              "const": "RA_kwDOCVq1mM4oe-P_"
+            },
+            "size": {
+              "const": 11413655
+            },
+            "state": {
+              "const": "uploaded"
+            },
+            "updatedAt": {
+              "const": "2026-10-26T19:24:21Z"
+            }
+          },
+          "required": [
+            "apiUrl",
+            "architecture",
+            "browserDownloadUrl",
+            "contentType",
+            "createdAt",
+            "digest",
+            "id",
+            "name",
+            "nodeId",
+            "size",
+            "state",
+            "updatedAt"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "selectedAssetListDigest": {
+      "const": "58cda96c48970296d7678d29f3a4af2f4c617546d52253362c1fa63b5e45a5d6"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12j"
+    }
+  },
+  "required": [
+    "acceptHeader",
+    "apiVersion",
+    "asset",
+    "assetCount",
+    "assetInventory",
+    "assetMetadataDigest",
+    "assetResponse",
+    "assetUploader",
+    "authenticationUsed",
+    "binaryBodyBytesAccepted",
+    "boundLibrary",
+    "boundedRangePerformed",
+    "candidatePayloadBytesAccepted",
+    "exactCpuIdCount",
+    "exactCpuNameCount",
+    "mediaType",
+    "metadataDigest",
+    "octetStreamAcceptSent",
+    "officialSchema",
+    "owner",
+    "recordKind",
+    "release",
+    "releaseAuthor",
+    "releaseMetadataDigest",
+    "releaseResponse",
+    "repository",
+    "reviewStatus",
+    "schemaVersion",
+    "selectedApiVersion",
+    "selectedAssetList",
+    "selectedAssetListDigest",
+    "sessionId"
+  ],
+  "title": "Restored ONNX Runtime v1.31.1 metadata",
+  "type": "object"
+}

@@ -247,6 +247,10 @@ _DOCUMENTS = (
     "docs/provenance/track12i-runtime-path-decision.md",
     "docs/provenance/track12i-implementation-review.md",
     "docs/execution-records/intelligence-track-12i.md",
+    "docs/architecture/restored-runtime-source-authority.md",
+    "docs/provenance/track12j-runtime-source-confirmation.md",
+    "docs/provenance/track12j-implementation-review.md",
+    "docs/execution-records/intelligence-track-12j.md",
 )
 
 
@@ -529,6 +533,9 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals runtime-landscape-validation",
         "uv run patchpilot-evals runtime-path-decision-validation",
         "uv run patchpilot-evals track12i-implementation-review-validation",
+        "uv run patchpilot-evals restored-runtime-metadata-validation",
+        "uv run patchpilot-evals restored-runtime-source-authority-validation",
+        "uv run patchpilot-evals track12j-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -619,6 +626,9 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals runtime-landscape-validation",
         "uv run patchpilot-evals runtime-path-decision-validation",
         "uv run patchpilot-evals track12i-implementation-review-validation",
+        "uv run patchpilot-evals restored-runtime-metadata-validation",
+        "uv run patchpilot-evals restored-runtime-source-authority-validation",
+        "uv run patchpilot-evals track12j-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -872,6 +882,9 @@ def test_help_lists_commands() -> None:
     assert "runtime-landscape-validation" in text
     assert "runtime-path-decision-validation" in text
     assert "track12i-implementation-review-validation" in text
+    assert "restored-runtime-metadata-validation" in text
+    assert "restored-runtime-source-authority-validation" in text
+    assert "track12j-implementation-review-validation" in text
     assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text
     assert "workflow-policy-validation" in text

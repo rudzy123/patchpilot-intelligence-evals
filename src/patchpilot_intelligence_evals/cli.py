@@ -151,6 +151,16 @@ from patchpilot_intelligence_evals.network_guard import (
 )
 from patchpilot_intelligence_evals.protocol import ProtocolError
 from patchpilot_intelligence_evals.real_candidate_manifest import load_offline_manifest
+from patchpilot_intelligence_evals.restored_runtime_source_authority import (
+    VALIDATION as TRACK12J_VALIDATION,
+)
+from patchpilot_intelligence_evals.restored_runtime_source_authority import ConfirmationError
+from patchpilot_intelligence_evals.restored_runtime_source_authority import (
+    handle as handle_track12j,
+)
+from patchpilot_intelligence_evals.restored_runtime_source_authority import (
+    register as register_track12j,
+)
 from patchpilot_intelligence_evals.result_store import (
     ResultStoreError,
     read_execution_result,
@@ -320,6 +330,14 @@ from patchpilot_intelligence_evals.track12i_review_cli import (
 )
 from patchpilot_intelligence_evals.track12i_review_cli import handle as handle_track12i_review
 from patchpilot_intelligence_evals.track12i_review_cli import register as register_track12i_review
+from patchpilot_intelligence_evals.track12j_implementation_review import (
+    ReviewError as Track12JReviewError,
+)
+from patchpilot_intelligence_evals.track12j_review_cli import (
+    VALIDATION as TRACK12J_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12j_review_cli import handle as handle_track12j_review
+from patchpilot_intelligence_evals.track12j_review_cli import register as register_track12j_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -462,6 +480,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12h_review(commands)
     register_track12i(commands)
     register_track12i_review(commands)
+    register_track12j(commands)
+    register_track12j_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -581,6 +601,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12i(args.command, args))
             if args.command in TRACK12I_REVIEW_VALIDATION:
                 return _summary(handle_track12i_review(args.command, args))
+            if args.command in TRACK12J_VALIDATION:
+                return _summary(handle_track12j(args.command, args))
+            if args.command in TRACK12J_REVIEW_VALIDATION:
+                return _summary(handle_track12j_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1456,6 +1480,8 @@ def main(argv: list[str] | None = None) -> int:
         SourceAuthorityError,
         DecisionError,
         Track12IReviewError,
+        ConfirmationError,
+        Track12JReviewError,
         CorrectedPreflightError,
         PrerequisiteError,
         MeasurementError,

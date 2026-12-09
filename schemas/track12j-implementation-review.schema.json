@@ -1,0 +1,624 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12j-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "archiveBodyBytesAccepted": {
+      "const": 0
+    },
+    "assetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "assetId": {
+          "const": 679207935
+        },
+        "assetListAndExactAssetEndpointAgree": {
+          "const": true
+        },
+        "assetNodeId": {
+          "const": "RA_kwDOCVq1mM4oe-P_"
+        },
+        "contentType": {
+          "const": "application/x-compressed"
+        },
+        "createdAt": {
+          "const": "2026-10-26T19:24:20Z"
+        },
+        "digestMatchesSealedArchive": {
+          "const": true
+        },
+        "exactAssetIdCount": {
+          "const": 1
+        },
+        "exactNameCount": {
+          "const": 1
+        },
+        "name": {
+          "const": "onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "officialDigest": {
+          "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "size": {
+          "const": 11413655
+        },
+        "state": {
+          "const": "uploaded"
+        },
+        "updatedAt": {
+          "const": "2026-10-26T19:24:21Z"
+        }
+      },
+      "required": [
+        "assetId",
+        "assetListAndExactAssetEndpointAgree",
+        "assetNodeId",
+        "contentType",
+        "createdAt",
+        "digestMatchesSealedArchive",
+        "exactAssetIdCount",
+        "exactNameCount",
+        "name",
+        "officialDigest",
+        "size",
+        "state",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityClarification": {
+      "additionalProperties": false,
+      "properties": {
+        "absenceOfCommitEvidenceIsTheSpecifiedFailClosedStop": {
+          "const": true
+        },
+        "assetFieldsExposedByAuthorizedEndpointsMatch": {
+          "const": true
+        },
+        "identityConflictObserved": {
+          "const": false
+        },
+        "sourceAuthorityDigestDescribesBlockedRecord": {
+          "const": true
+        },
+        "sourceAuthorityDigestMeansAuthoritySealed": {
+          "const": false
+        },
+        "statement": {
+          "const": "The source-authority record digest describes a blocked record. It does not mean runtime source authority is sealed. Every asset field exposed by the authorized endpoints matches. The tag-to-commit relationship remains unresolved. target_commitish rel-1.31.1 is not equivalent to immutable commit proof. Absence of commit evidence is the specified fail-closed stop. No identity conflict was observed."
+        },
+        "tagToCommitRelationship": {
+          "const": "unresolved"
+        },
+        "targetCommitishEquivalentToImmutableCommitProof": {
+          "const": false
+        }
+      },
+      "required": [
+        "absenceOfCommitEvidenceIsTheSpecifiedFailClosedStop",
+        "assetFieldsExposedByAuthorizedEndpointsMatch",
+        "identityConflictObserved",
+        "sourceAuthorityDigestDescribesBlockedRecord",
+        "sourceAuthorityDigestMeansAuthoritySealed",
+        "statement",
+        "tagToCommitRelationship",
+        "targetCommitishEquivalentToImmutableCommitProof"
+      ],
+      "type": "object"
+    },
+    "authorityVersion": {
+      "const": "not-issued"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records that restored ONNX Runtime v1.31.1 source authority is blocked because the tag commit is unresolved. The deciding gate is tag-commit-unresolved. The source-authority digest describes that blocked record and does not seal runtime source authority. This acceptance does not authorize a corrected acquisition-plan update, operator approval, an attempt id, payload transfer, acquisition, runtime qualification, a replacement plan, a graph load, a model session, Run, candidate selection, calibration, or production use. Resolving refs/tags/v1.31.1 requires a separate Session."
+    },
+    "binaryBodyBytesAccepted": {
+      "const": 0
+    },
+    "boundedRangeRequestPerformed": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidatePayloadBytesAccepted": {
+      "const": 0
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "correctedAcquisitionPlanUpdateAuthorized": {
+      "const": false
+    },
+    "decidingGate": {
+      "const": "tag-commit-unresolved"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "evidenceRecordsRewritten": {
+      "const": false
+    },
+    "evidenceReviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "futureProof": {
+      "additionalProperties": false,
+      "properties": {
+        "annotatedTagMustBePeeledToItsCommit": {
+          "const": true
+        },
+        "anyDivergenceBlocksAuthority": {
+          "const": true
+        },
+        "distinguishLightweightTagFromAnnotatedTag": {
+          "const": true
+        },
+        "mutableBranchCannotSubstitute": {
+          "const": true
+        },
+        "mutableBranchName": {
+          "const": "rel-1.31.1"
+        },
+        "proofRequiresSeparateSession": {
+          "const": true
+        },
+        "requiredCommit": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "resolveThroughOfficialMetadata": {
+          "const": "refs/tags/v1.31.1"
+        },
+        "statement": {
+          "const": "A separate Session must resolve refs/tags/v1.31.1 through official metadata, distinguish a lightweight tag from an annotated tag, peel any annotated tag object to its commit, and require final commit 6af1a932e2286d5c58166085d24c68783033edee. The mutable rel-1.31.1 branch cannot substitute. Any divergence blocks authority."
+        }
+      },
+      "required": [
+        "annotatedTagMustBePeeledToItsCommit",
+        "anyDivergenceBlocksAuthority",
+        "distinguishLightweightTagFromAnnotatedTag",
+        "mutableBranchCannotSubstitute",
+        "mutableBranchName",
+        "proofRequiresSeparateSession",
+        "requiredCommit",
+        "resolveThroughOfficialMetadata",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRecordsModified": {
+      "const": false
+    },
+    "historicalTrack12g": {
+      "additionalProperties": false,
+      "properties": {
+        "approvable": {
+          "const": false
+        },
+        "attemptIssued": {
+          "const": false
+        },
+        "digest": {
+          "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+        },
+        "historicalRecordModified": {
+          "const": false
+        },
+        "reusable": {
+          "const": false
+        }
+      },
+      "required": [
+        "approvable",
+        "attemptIssued",
+        "digest",
+        "historicalRecordModified",
+        "reusable"
+      ],
+      "type": "object"
+    },
+    "historicalTrack12h": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpointDispositionDigest": {
+          "const": "ba4124e07cd85b40614508117bb860c39ac8e29f43cca6c78deb90e7e911413b"
+        },
+        "historicalObservationDate": {
+          "const": "2026-12-05"
+        },
+        "historicalRecordsModified": {
+          "const": false
+        },
+        "historicalVerdict": {
+          "const": "RUNTIME ASSET OFFICIALLY UNAVAILABLE"
+        },
+        "releaseMetadataDigest": {
+          "const": "12410631c3db72f26c393ca55ee9efab58c182d5deec54c45e472293982dcf39"
+        },
+        "reviewDigest": {
+          "const": "eadc58878d7bdbc1580a32d4f7d7088377010bcacc958c3637b7caa18ef502fd"
+        },
+        "routePolicyDigest": {
+          "const": "643c0f3e9f6ee3a01c9f0b5bd02bca0827d8698ac1dc06a5f506f236b5630f75"
+        },
+        "runtimeSourceAuthoritySealed": {
+          "const": false
+        },
+        "sourceAuthorityDigest": {
+          "const": "18b83182066ab756c428043960c6eeaadc37339cfd0a7932d9fde154a11347ca"
+        }
+      },
+      "required": [
+        "checkpointDispositionDigest",
+        "historicalObservationDate",
+        "historicalRecordsModified",
+        "historicalVerdict",
+        "releaseMetadataDigest",
+        "reviewDigest",
+        "routePolicyDigest",
+        "runtimeSourceAuthoritySealed",
+        "sourceAuthorityDigest"
+      ],
+      "type": "object"
+    },
+    "historicalTrack12i": {
+      "additionalProperties": false,
+      "properties": {
+        "comparisonDigest": {
+          "const": "dbba30fd7ab81d8651cbfb9f4f364677f90be9d25b92f23718b209dcb758a01e"
+        },
+        "decision": {
+          "const": "wait-for-exact-runtime-restoration"
+        },
+        "decisionDigest": {
+          "const": "82e6997a287ff181c39fe08bc2dfbadc5f4c01b7d4b8065c823cb94af9e75090"
+        },
+        "furtherWaitingRequired": {
+          "const": false
+        },
+        "historicalRecordsModified": {
+          "const": false
+        },
+        "landscapeDigest": {
+          "const": "41275af2e2cb334ede33371841f63385ebb4dd8ecde04c62d652b2d7eb9700b1"
+        },
+        "restorationObserved": {
+          "const": true
+        },
+        "reviewDigest": {
+          "const": "aa42c4714a2f6c9a038885c1aaabe2aeda0d5a4902f2ab74fe3129761b9a3d18"
+        }
+      },
+      "required": [
+        "comparisonDigest",
+        "decision",
+        "decisionDigest",
+        "furtherWaitingRequired",
+        "historicalRecordsModified",
+        "landscapeDigest",
+        "restorationObserved",
+        "reviewDigest"
+      ],
+      "type": "object"
+    },
+    "identityConflictObserved": {
+      "const": false
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "octetStreamRequest": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "releaseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "assetCount": {
+          "const": 10
+        },
+        "createdAt": {
+          "const": "2026-10-23T12:10:25Z"
+        },
+        "draft": {
+          "const": false
+        },
+        "expectedImmutableCommit": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "expectedImmutableCommitReturnedByEitherAuthorizedResponse": {
+          "const": false
+        },
+        "immutable": {
+          "const": false
+        },
+        "immutableTargetEvidenceEstablished": {
+          "const": false
+        },
+        "prerelease": {
+          "const": false
+        },
+        "publishedAt": {
+          "const": "2026-10-26T19:29:51Z"
+        },
+        "releaseId": {
+          "const": 424667771
+        },
+        "releaseName": {
+          "const": "ONNX Runtime v1.31.1"
+        },
+        "releaseNodeId": {
+          "const": "RE_kwDOCVq1mM4ZT-p7"
+        },
+        "repository": {
+          "const": "microsoft/onnxruntime"
+        },
+        "tag": {
+          "const": "v1.31.1"
+        },
+        "targetCommitish": {
+          "const": "rel-1.31.1"
+        },
+        "targetCommitishEquivalentToImmutableCommitProof": {
+          "const": false
+        },
+        "updatedAt": {
+          "const": "2026-10-26T19:29:51Z"
+        }
+      },
+      "required": [
+        "assetCount",
+        "createdAt",
+        "draft",
+        "expectedImmutableCommit",
+        "expectedImmutableCommitReturnedByEitherAuthorizedResponse",
+        "immutable",
+        "immutableTargetEvidenceEstablished",
+        "prerelease",
+        "publishedAt",
+        "releaseId",
+        "releaseName",
+        "releaseNodeId",
+        "repository",
+        "tag",
+        "targetCommitish",
+        "targetCommitishEquivalentToImmutableCommitProof",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "requestBoundaries": {
+      "additionalProperties": false,
+      "properties": {
+        "accept": {
+          "const": "application/vnd.github+json"
+        },
+        "apiVersion": {
+          "const": "2026-03-10"
+        },
+        "assetMetadataStatus": {
+          "const": 200
+        },
+        "assetResponseBytes": {
+          "const": 1507
+        },
+        "assetResponseSha256": {
+          "const": "77c726711a86103a4a9f38de4e7d861e15f47fbe2fe6b852c2e1c52c2321be3d"
+        },
+        "authentication": {
+          "const": "none"
+        },
+        "binaryBodyBytesAccepted": {
+          "const": 0
+        },
+        "boundedRangeRequest": {
+          "const": false
+        },
+        "octetStreamRequest": {
+          "const": false
+        },
+        "redirects": {
+          "const": "none"
+        },
+        "releaseMetadataStatus": {
+          "const": 200
+        },
+        "releaseResponseBytes": {
+          "const": 18112
+        },
+        "releaseResponseSha256": {
+          "const": "6ea4d7537359136d8fe40b08208c00b210ea1afeb407fc240968b0eb4966dd3f"
+        },
+        "responseBodiesRetained": {
+          "const": false
+        }
+      },
+      "required": [
+        "accept",
+        "apiVersion",
+        "assetMetadataStatus",
+        "assetResponseBytes",
+        "assetResponseSha256",
+        "authentication",
+        "binaryBodyBytesAccepted",
+        "boundedRangeRequest",
+        "octetStreamRequest",
+        "redirects",
+        "releaseMetadataStatus",
+        "releaseResponseBytes",
+        "releaseResponseSha256",
+        "responseBodiesRetained"
+      ],
+      "type": "object"
+    },
+    "responseBodiesRetained": {
+      "const": false
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-09"
+    },
+    "reviewDigest": {
+      "const": "5bba2ed85d68b9d01c529ba3ecd20edc9e6d7c68c79dee57084c615f52eb18fa"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeQualificationAuthorized": {
+      "const": false
+    },
+    "runtimeSourceAuthoritySealed": {
+      "const": false
+    },
+    "runtimeSourceDisposition": {
+      "const": "blocked-by-unresolved-authority"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sealedDigests": {
+      "additionalProperties": false,
+      "properties": {
+        "assetMetadata": {
+          "const": "b2ee2667fd28972024cf0efc85f02e38170cd42a3284d38864b524859b6484f2"
+        },
+        "metadataFile": {
+          "const": "8e3c6dcdc9cdbd62d21df640ed6ced2b9e8aff933af2f53ffb0ffbaf2e101931"
+        },
+        "metadataRoutePolicy": {
+          "const": "b1518a6c857006f931f927e92fb5849d9ba7584fc623894583ff5e43a6b1f49a"
+        },
+        "nonImmutableRevalidationContract": {
+          "const": "77e971fbdb9526a8074a56c260a9b5f5893d09de1410224a5c382f4053cf5568"
+        },
+        "releaseMetadata": {
+          "const": "40d5476dcff0d2211290b53f2f75147c8439873722a1658d72f87184960fd38a"
+        },
+        "selectedAssetList": {
+          "const": "58cda96c48970296d7678d29f3a4af2f4c617546d52253362c1fa63b5e45a5d6"
+        },
+        "sourceAuthorityRecord": {
+          "const": "7b610f09a3cdcf23deb5ab36487865c2e13c3458ecd98e317216c25884a477c5"
+        }
+      },
+      "required": [
+        "assetMetadata",
+        "metadataFile",
+        "metadataRoutePolicy",
+        "nonImmutableRevalidationContract",
+        "releaseMetadata",
+        "selectedAssetList",
+        "sourceAuthorityRecord"
+      ],
+      "type": "object"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12j"
+    },
+    "sourceAuthorityDigestDescribesBlockedRecord": {
+      "const": true
+    },
+    "sourceAuthorityDigestMeansAuthoritySealed": {
+      "const": false
+    },
+    "verdict": {
+      "const": "BLOCKED BY UNRESOLVED AUTHORITY"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "archiveBodyBytesAccepted",
+    "assetEvidence",
+    "attemptId",
+    "authorityClarification",
+    "authorityVersion",
+    "authorizedScope",
+    "binaryBodyBytesAccepted",
+    "boundedRangeRequestPerformed",
+    "calibrationStatus",
+    "candidateExecuted",
+    "candidatePayloadBytesAccepted",
+    "comparisonWinner",
+    "correctedAcquisitionPlanUpdateAuthorized",
+    "decidingGate",
+    "empiricalScreenPassed",
+    "evidenceRecordsRewritten",
+    "evidenceReviewStatus",
+    "futureProof",
+    "graphLoaded",
+    "historicalRecordsModified",
+    "historicalTrack12g",
+    "historicalTrack12h",
+    "historicalTrack12i",
+    "identityConflictObserved",
+    "modelSessionCreated",
+    "octetStreamRequest",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "releaseEvidence",
+    "replacementPlanDigest",
+    "requestBoundaries",
+    "responseBodiesRetained",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "runInvoked",
+    "runtimeQualificationAuthorized",
+    "runtimeSourceAuthoritySealed",
+    "runtimeSourceDisposition",
+    "schemaVersion",
+    "sealedDigests",
+    "selectionOutcome",
+    "sessionId",
+    "sourceAuthorityDigestDescribesBlockedRecord",
+    "sourceAuthorityDigestMeansAuthoritySealed",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12J implementation review",
+  "type": "object"
+}

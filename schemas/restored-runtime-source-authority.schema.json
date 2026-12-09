@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:restored-runtime-source-authority:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "assetMetadataDigest": {
+      "const": "b2ee2667fd28972024cf0efc85f02e38170cd42a3284d38864b524859b6484f2"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityVersion": {
+      "const": "not-issued"
+    },
+    "binaryBodyBytesAccepted": {
+      "const": 0
+    },
+    "blockingCode": {
+      "const": "tag-commit-unresolved"
+    },
+    "boundedRangePerformed": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidatePayloadBytesAccepted": {
+      "const": 0
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "correctedAcquisitionPlanUpdateAuthorized": {
+      "const": false
+    },
+    "digestExclusions": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "const": "hostIdentity"
+        },
+        {
+          "const": "localPaths"
+        },
+        {
+          "const": "operatorIdentity"
+        },
+        {
+          "const": "rateLimitFields"
+        },
+        {
+          "const": "retrievalTimestamps"
+        },
+        {
+          "const": "transientHeaders"
+        }
+      ],
+      "type": "array"
+    },
+    "disposition": {
+      "const": "blocked-by-unresolved-authority"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalBaseline": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpointApprovable": {
+          "const": false
+        },
+        "checkpointDigest": {
+          "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+        },
+        "checkpointDispositionDigest": {
+          "const": "ba4124e07cd85b40614508117bb860c39ac8e29f43cca6c78deb90e7e911413b"
+        },
+        "checkpointReusable": {
+          "const": false
+        },
+        "comparisonDigest": {
+          "const": "dbba30fd7ab81d8651cbfb9f4f364677f90be9d25b92f23718b209dcb758a01e"
+        },
+        "decision": {
+          "const": "wait-for-exact-runtime-restoration"
+        },
+        "decisionDigest": {
+          "const": "82e6997a287ff181c39fe08bc2dfbadc5f4c01b7d4b8065c823cb94af9e75090"
+        },
+        "furtherWaitingRequired": {
+          "const": false
+        },
+        "historicalRecordsModified": {
+          "const": false
+        },
+        "landscapeDigest": {
+          "const": "41275af2e2cb334ede33371841f63385ebb4dd8ecde04c62d652b2d7eb9700b1"
+        },
+        "restorationObserved": {
+          "const": true
+        },
+        "track12gCheckpointResurrected": {
+          "const": false
+        },
+        "track12hMetadataDigest": {
+          "const": "12410631c3db72f26c393ca55ee9efab58c182d5deec54c45e472293982dcf39"
+        },
+        "track12hReviewDigest": {
+          "const": "eadc58878d7bdbc1580a32d4f7d7088377010bcacc958c3637b7caa18ef502fd"
+        },
+        "track12hRoutePolicyDigest": {
+          "const": "643c0f3e9f6ee3a01c9f0b5bd02bca0827d8698ac1dc06a5f506f236b5630f75"
+        },
+        "track12hRuntimeSourceAuthoritySealed": {
+          "const": false
+        },
+        "track12hSourceAuthorityDigest": {
+          "const": "18b83182066ab756c428043960c6eeaadc37339cfd0a7932d9fde154a11347ca"
+        },
+        "track12hVerdict": {
+          "const": "RUNTIME ASSET OFFICIALLY UNAVAILABLE"
+        },
+        "track12iReviewDigest": {
+          "const": "aa42c4714a2f6c9a038885c1aaabe2aeda0d5a4902f2ab74fe3129761b9a3d18"
+        }
+      },
+      "required": [
+        "checkpointApprovable",
+        "checkpointDigest",
+        "checkpointDispositionDigest",
+        "checkpointReusable",
+        "comparisonDigest",
+        "decision",
+        "decisionDigest",
+        "furtherWaitingRequired",
+        "historicalRecordsModified",
+        "landscapeDigest",
+        "restorationObserved",
+        "track12gCheckpointResurrected",
+        "track12hMetadataDigest",
+        "track12hReviewDigest",
+        "track12hRoutePolicyDigest",
+        "track12hRuntimeSourceAuthoritySealed",
+        "track12hSourceAuthorityDigest",
+        "track12hVerdict",
+        "track12iReviewDigest"
+      ],
+      "type": "object"
+    },
+    "metadataDigest": {
+      "const": "8e3c6dcdc9cdbd62d21df640ed6ced2b9e8aff933af2f53ffb0ffbaf2e101931"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "octetStreamAcceptSent": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "planUpdateAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "recordKind": {
+      "const": "restored-runtime-source-authority"
+    },
+    "releaseMetadataDigest": {
+      "const": "40d5476dcff0d2211290b53f2f75147c8439873722a1658d72f87184960fd38a"
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "revalidationContract": {
+      "additionalProperties": false,
+      "properties": {
+        "bodyByteOneAuthorized": {
+          "const": false
+        },
+        "driftStopsBeforeBodyByteOne": {
+          "const": true
+        },
+        "fieldComparison": {
+          "additionalProperties": false,
+          "properties": {
+            "assetId": {
+              "const": "match"
+            },
+            "assetName": {
+              "const": "match"
+            },
+            "draft": {
+              "const": "match"
+            },
+            "officialDigest": {
+              "const": "match"
+            },
+            "prerelease": {
+              "const": "match"
+            },
+            "releaseId": {
+              "const": "match"
+            },
+            "size": {
+              "const": "match"
+            },
+            "state": {
+              "const": "match"
+            },
+            "tagTarget": {
+              "const": "unresolved"
+            },
+            "uniqueness": {
+              "const": "match"
+            }
+          },
+          "required": [
+            "assetId",
+            "assetName",
+            "draft",
+            "officialDigest",
+            "prerelease",
+            "releaseId",
+            "size",
+            "state",
+            "tagTarget",
+            "uniqueness"
+          ],
+          "type": "object"
+        },
+        "fields": {
+          "items": false,
+          "maxItems": 10,
+          "minItems": 10,
+          "prefixItems": [
+            {
+              "const": "assetId"
+            },
+            {
+              "const": "assetName"
+            },
+            {
+              "const": "draft"
+            },
+            {
+              "const": "officialDigest"
+            },
+            {
+              "const": "prerelease"
+            },
+            {
+              "const": "releaseId"
+            },
+            {
+              "const": "size"
+            },
+            {
+              "const": "state"
+            },
+            {
+              "const": "tagTarget"
+            },
+            {
+              "const": "uniqueness"
+            }
+          ],
+          "type": "array"
+        },
+        "matches": {
+          "const": false
+        },
+        "recordKind": {
+          "const": "restored-runtime-revalidation-contract"
+        },
+        "releaseImmutable": {
+          "const": false
+        },
+        "required": {
+          "additionalProperties": false,
+          "properties": {
+            "assetId": {
+              "const": 679207935
+            },
+            "assetName": {
+              "const": "onnxruntime-linux-x64-1.31.1.tgz"
+            },
+            "draft": {
+              "const": false
+            },
+            "officialDigest": {
+              "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+            },
+            "prerelease": {
+              "const": false
+            },
+            "releaseId": {
+              "const": 424667771
+            },
+            "size": {
+              "const": 11413655
+            },
+            "state": {
+              "const": "uploaded"
+            },
+            "tagTarget": {
+              "const": "6af1a932e2286d5c58166085d24c68783033edee"
+            },
+            "uniqueness": {
+              "const": 1
+            }
+          },
+          "required": [
+            "assetId",
+            "assetName",
+            "draft",
+            "officialDigest",
+            "prerelease",
+            "releaseId",
+            "size",
+            "state",
+            "tagTarget",
+            "uniqueness"
+          ],
+          "type": "object"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        }
+      },
+      "required": [
+        "bodyByteOneAuthorized",
+        "driftStopsBeforeBodyByteOne",
+        "fieldComparison",
+        "fields",
+        "matches",
+        "recordKind",
+        "releaseImmutable",
+        "required",
+        "schemaVersion"
+      ],
+      "type": "object"
+    },
+    "revalidationContractDigest": {
+      "const": "77e971fbdb9526a8074a56c260a9b5f5893d09de1410224a5c382f4053cf5568"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "routePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "arbitrarySuffixTrust": {
+          "const": false
+        },
+        "assetMetadata": {
+          "additionalProperties": false,
+          "properties": {
+            "accept": {
+              "const": "application/vnd.github+json"
+            },
+            "apiVersion": {
+              "const": "2026-03-10"
+            },
+            "content": {
+              "const": "json"
+            },
+            "established": {
+              "const": true
+            },
+            "host": {
+              "const": "api.github.com"
+            },
+            "path": {
+              "const": "/repos/microsoft/onnxruntime/releases/assets/679207935"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "accept",
+            "apiVersion",
+            "content",
+            "established",
+            "host",
+            "path",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        "binaryRouteObserved": {
+          "const": false
+        },
+        "boundedRangePerformed": {
+          "const": false
+        },
+        "browserUrlRole": {
+          "const": "future-binary-identity-only"
+        },
+        "credentials": {
+          "const": false
+        },
+        "octetStreamAcceptSent": {
+          "const": false
+        },
+        "recordKind": {
+          "const": "restored-runtime-route-policy"
+        },
+        "releaseMetadata": {
+          "additionalProperties": false,
+          "properties": {
+            "accept": {
+              "const": "application/vnd.github+json"
+            },
+            "apiVersion": {
+              "const": "2026-03-10"
+            },
+            "content": {
+              "const": "json"
+            },
+            "established": {
+              "const": true
+            },
+            "host": {
+              "const": "api.github.com"
+            },
+            "path": {
+              "const": "/repos/microsoft/onnxruntime/releases/tags/v1.31.1"
+            },
+            "terminalStatus": {
+              "const": 200
+            }
+          },
+          "required": [
+            "accept",
+            "apiVersion",
+            "content",
+            "established",
+            "host",
+            "path",
+            "terminalStatus"
+          ],
+          "type": "object"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "signedQueryPersisted": {
+          "const": false
+        }
+      },
+      "required": [
+        "arbitrarySuffixTrust",
+        "assetMetadata",
+        "binaryRouteObserved",
+        "boundedRangePerformed",
+        "browserUrlRole",
+        "credentials",
+        "octetStreamAcceptSent",
+        "recordKind",
+        "releaseMetadata",
+        "schemaVersion",
+        "signedQueryPersisted"
+      ],
+      "type": "object"
+    },
+    "routePolicyDigest": {
+      "const": "b1518a6c857006f931f927e92fb5849d9ba7584fc623894583ff5e43a6b1f49a"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeQualificationAuthorized": {
+      "const": false
+    },
+    "runtimeSourceAuthoritySealed": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectedAssetListDigest": {
+      "const": "58cda96c48970296d7678d29f3a4af2f4c617546d52253362c1fa63b5e45a5d6"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionBodyBytesAccepted": {
+      "const": 0
+    },
+    "sessionId": {
+      "const": "intelligence-track-12j"
+    },
+    "sourceAuthorityDigest": {
+      "const": "7b610f09a3cdcf23deb5ab36487865c2e13c3458ecd98e317216c25884a477c5"
+    },
+    "transferAuthorized": {
+      "const": false
+    },
+    "verdict": {
+      "const": "BLOCKED BY UNRESOLVED AUTHORITY"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "assetMetadataDigest",
+    "attemptId",
+    "authorityVersion",
+    "binaryBodyBytesAccepted",
+    "blockingCode",
+    "boundedRangePerformed",
+    "calibrationStatus",
+    "candidateExecuted",
+    "candidatePayloadBytesAccepted",
+    "comparisonWinner",
+    "correctedAcquisitionPlanUpdateAuthorized",
+    "digestExclusions",
+    "disposition",
+    "empiricalScreenPassed",
+    "graphLoaded",
+    "historicalBaseline",
+    "metadataDigest",
+    "modelSessionCreated",
+    "octetStreamAcceptSent",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "planUpdateAuthorized",
+    "productionReady",
+    "recordKind",
+    "releaseMetadataDigest",
+    "replacementPlanDigest",
+    "revalidationContract",
+    "revalidationContractDigest",
+    "reviewStatus",
+    "routePolicy",
+    "routePolicyDigest",
+    "runInvoked",
+    "runtimeQualificationAuthorized",
+    "runtimeSourceAuthoritySealed",
+    "schemaVersion",
+    "selectedAssetListDigest",
+    "selectionOutcome",
+    "sessionBodyBytesAccepted",
+    "sessionId",
+    "sourceAuthorityDigest",
+    "transferAuthorized",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Restored ONNX Runtime v1.31.1 source authority",
+  "type": "object"
+}
