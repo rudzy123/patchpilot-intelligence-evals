@@ -448,6 +448,12 @@ jobs:
           uv run patchpilot-evals restored-runtime-source-authority-validation
           uv run patchpilot-evals track12j-implementation-review-validation
 
+      - name: Validate ONNX Runtime v1.31.1 tag-target authority
+        run: |
+          uv run patchpilot-evals git-tag-target-evidence-validation
+          uv run patchpilot-evals sealed-runtime-source-authority-validation
+          uv run patchpilot-evals track12k-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 
