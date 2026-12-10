@@ -251,6 +251,10 @@ _DOCUMENTS = (
     "docs/provenance/track12j-runtime-source-confirmation.md",
     "docs/provenance/track12j-implementation-review.md",
     "docs/execution-records/intelligence-track-12j.md",
+    "docs/architecture/github-tag-target-authority.md",
+    "docs/provenance/track12k-tag-target-authority.md",
+    "docs/provenance/track12k-implementation-review.md",
+    "docs/execution-records/intelligence-track-12k.md",
 )
 
 
@@ -536,6 +540,9 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals restored-runtime-metadata-validation",
         "uv run patchpilot-evals restored-runtime-source-authority-validation",
         "uv run patchpilot-evals track12j-implementation-review-validation",
+        "uv run patchpilot-evals git-tag-target-evidence-validation",
+        "uv run patchpilot-evals sealed-runtime-source-authority-validation",
+        "uv run patchpilot-evals track12k-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -629,6 +636,9 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals restored-runtime-metadata-validation",
         "uv run patchpilot-evals restored-runtime-source-authority-validation",
         "uv run patchpilot-evals track12j-implementation-review-validation",
+        "uv run patchpilot-evals git-tag-target-evidence-validation",
+        "uv run patchpilot-evals sealed-runtime-source-authority-validation",
+        "uv run patchpilot-evals track12k-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -885,6 +895,9 @@ def test_help_lists_commands() -> None:
     assert "restored-runtime-metadata-validation" in text
     assert "restored-runtime-source-authority-validation" in text
     assert "track12j-implementation-review-validation" in text
+    assert "git-tag-target-evidence-validation" in text
+    assert "sealed-runtime-source-authority-validation" in text
+    assert "track12k-implementation-review-validation" in text
     assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text
     assert "workflow-policy-validation" in text

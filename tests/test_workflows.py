@@ -573,6 +573,9 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "restored-runtime-metadata-validation",
         "restored-runtime-source-authority-validation",
         "track12j-implementation-review-validation",
+        "git-tag-target-evidence-validation",
+        "sealed-runtime-source-authority-validation",
+        "track12k-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -795,6 +798,15 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12j-implementation-review-validation"
     )
     assert contracts.index("track12j-implementation-review-validation") < contracts.index(
+        "git-tag-target-evidence-validation"
+    )
+    assert contracts.index("git-tag-target-evidence-validation") < contracts.index(
+        "sealed-runtime-source-authority-validation"
+    )
+    assert contracts.index("sealed-runtime-source-authority-validation") < contracts.index(
+        "track12k-implementation-review-validation"
+    )
+    assert contracts.index("track12k-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(

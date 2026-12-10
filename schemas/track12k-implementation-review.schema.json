@@ -1,0 +1,966 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12k-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "archiveBodyBytesAccepted": {
+      "const": 0
+    },
+    "assetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "assetId": {
+          "const": 679207935
+        },
+        "assetMetadataDigest": {
+          "const": "91dbbb5e0cecbf2b8e8b4e32bf0761c887f4c53f2deaa726633af35794d88985"
+        },
+        "binaryBodyBytes": {
+          "const": 0
+        },
+        "browserUrlRequested": {
+          "const": false
+        },
+        "contentType": {
+          "const": "application/x-compressed"
+        },
+        "name": {
+          "const": "onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "octetStreamRequest": {
+          "const": false
+        },
+        "officialDigest": {
+          "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "officialDigestMatchesSealedArchive": {
+          "const": true
+        },
+        "releaseListAndExactAssetEndpointAgree": {
+          "const": true
+        },
+        "selectedAssetListDigest": {
+          "const": "928bcabbd3b1b392dcd003d1ea150e83c0f978c986162b050778a85a085c0e87"
+        },
+        "size": {
+          "const": 11413655
+        },
+        "state": {
+          "const": "uploaded"
+        }
+      },
+      "required": [
+        "assetId",
+        "assetMetadataDigest",
+        "binaryBodyBytes",
+        "browserUrlRequested",
+        "contentType",
+        "name",
+        "octetStreamRequest",
+        "officialDigest",
+        "officialDigestMatchesSealedArchive",
+        "releaseListAndExactAssetEndpointAgree",
+        "selectedAssetListDigest",
+        "size",
+        "state"
+      ],
+      "type": "object"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityClarification": {
+      "additionalProperties": false,
+      "properties": {
+        "correctedAcquisitionPlanUpdateAuthorized": {
+          "const": false
+        },
+        "evidenceReviewStatusRemainsPending": {
+          "const": true
+        },
+        "historicalRecordsModified": {
+          "const": false
+        },
+        "operationalAuthorityRemainsFalse": {
+          "const": true
+        },
+        "runtimeQualificationAuthorized": {
+          "const": false
+        },
+        "runtimeSourceAuthoritySealed": {
+          "const": true
+        },
+        "statement": {
+          "const": "Runtime source authority is sealed for this prospective evidence set. correctedAcquisitionPlanUpdateAuthorized stays false. runtimeQualificationAuthorized stays false. Operational authority stays false. The evidence and authority records keep reviewStatus pending-principal-architect-review. Historical Track 12H, Track 12I, and Track 12J records stay unchanged. The Track 12G checkpoint stays non-approvable and non-reusable."
+        },
+        "track12gCheckpointRemainsUnusable": {
+          "const": true
+        }
+      },
+      "required": [
+        "correctedAcquisitionPlanUpdateAuthorized",
+        "evidenceReviewStatusRemainsPending",
+        "historicalRecordsModified",
+        "operationalAuthorityRemainsFalse",
+        "runtimeQualificationAuthorized",
+        "runtimeSourceAuthoritySealed",
+        "statement",
+        "track12gCheckpointRemainsUnusable"
+      ],
+      "type": "object"
+    },
+    "authorityVersion": {
+      "const": "sealed-runtime-source-authority-1.0.0"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records that ONNX Runtime v1.31.1 runtime source authority is sealed. The deciding gate is all-identities-agree. The blocking code is none. refs/tags/v1.31.1 is a lightweight tag whose object type is commit and whose object SHA is 6af1a932e2286d5c58166085d24c68783033edee. Release 424667771 and asset 679207935 match in the same evidence set. This acceptance does not authorize a corrected acquisition-plan update, runtime qualification, operator approval, an attempt id, payload transfer, acquisition, a graph load, a model session, Run, candidate selection, calibration, or production use. A future preflight must revalidate the sealed identities. Drift stops before body byte one."
+    },
+    "binaryBodyBytesAccepted": {
+      "const": 0
+    },
+    "blockingCode": {
+      "const": "none"
+    },
+    "boundedRangeRequestPerformed": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidatePayloadBytesAccepted": {
+      "const": 0
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "correctedAcquisitionPlanUpdateAuthorized": {
+      "const": false
+    },
+    "decidingGate": {
+      "const": "all-identities-agree"
+    },
+    "digestScope": {
+      "additionalProperties": false,
+      "properties": {
+        "cpuExecutionProviderReconfirmedByGitMetadata": {
+          "const": false
+        },
+        "dependencyClosureReconfirmedByGitMetadata": {
+          "const": false
+        },
+        "downloadCountExcluded": {
+          "const": true
+        },
+        "hostIdentityExcluded": {
+          "const": true
+        },
+        "librarySha256ReconfirmedByGitMetadata": {
+          "const": false
+        },
+        "localPathsExcluded": {
+          "const": true
+        },
+        "operatorIdentityExcluded": {
+          "const": true
+        },
+        "rateLimitHeadersExcluded": {
+          "const": true
+        },
+        "rawResponseHashesCoverCompleteObservedResponses": {
+          "const": true
+        },
+        "requestIdsExcluded": {
+          "const": true
+        },
+        "retrievalTimestampsExcluded": {
+          "const": true
+        },
+        "sealedExclusions": {
+          "items": false,
+          "maxItems": 11,
+          "minItems": 11,
+          "prefixItems": [
+            {
+              "const": "commitMessageText"
+            },
+            {
+              "const": "downloadCount"
+            },
+            {
+              "const": "hostIdentity"
+            },
+            {
+              "const": "localPaths"
+            },
+            {
+              "const": "operatorIdentity"
+            },
+            {
+              "const": "rateLimitFields"
+            },
+            {
+              "const": "releaseBodyText"
+            },
+            {
+              "const": "retrievalTimestamps"
+            },
+            {
+              "const": "transientHeaders"
+            },
+            {
+              "const": "verificationPayload"
+            },
+            {
+              "const": "verificationSignature"
+            }
+          ],
+          "type": "array"
+        },
+        "statement": {
+          "const": "Retrieval timestamps, rate-limit headers, request IDs, host identity, local paths, operator identity, and download_count are excluded from canonical identity. Raw response hashes cover complete observed responses. The library SHA-256, dependency closure, and CPUExecutionProvider remain bound historical runtime facts. Git metadata did not reconfirm them."
+        }
+      },
+      "required": [
+        "cpuExecutionProviderReconfirmedByGitMetadata",
+        "dependencyClosureReconfirmedByGitMetadata",
+        "downloadCountExcluded",
+        "hostIdentityExcluded",
+        "librarySha256ReconfirmedByGitMetadata",
+        "localPathsExcluded",
+        "operatorIdentityExcluded",
+        "rateLimitHeadersExcluded",
+        "rawResponseHashesCoverCompleteObservedResponses",
+        "requestIdsExcluded",
+        "retrievalTimestampsExcluded",
+        "sealedExclusions",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "evidenceRecordsRewritten": {
+      "const": false
+    },
+    "evidenceReviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "futureRevalidation": {
+      "additionalProperties": false,
+      "properties": {
+        "bodyByteOneAuthorized": {
+          "const": false
+        },
+        "driftStopsBeforeBodyByteOne": {
+          "const": true
+        },
+        "matches": {
+          "const": true
+        },
+        "releaseImmutable": {
+          "const": false
+        },
+        "required": {
+          "additionalProperties": false,
+          "properties": {
+            "assetId": {
+              "const": 679207935
+            },
+            "assetName": {
+              "const": "onnxruntime-linux-x64-1.31.1.tgz"
+            },
+            "commitSha": {
+              "const": "6af1a932e2286d5c58166085d24c68783033edee"
+            },
+            "draft": {
+              "const": false
+            },
+            "objectSha": {
+              "const": "6af1a932e2286d5c58166085d24c68783033edee"
+            },
+            "objectType": {
+              "const": "commit"
+            },
+            "officialDigest": {
+              "const": "sha256:c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+            },
+            "parentShas": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "402979ac1bef89dcd55add41eaa7277c407599eb"
+                }
+              ],
+              "type": "array"
+            },
+            "prerelease": {
+              "const": false
+            },
+            "ref": {
+              "const": "refs/tags/v1.31.1"
+            },
+            "releaseId": {
+              "const": 424667771
+            },
+            "size": {
+              "const": 11413655
+            },
+            "state": {
+              "const": "uploaded"
+            },
+            "tagObjectCount": {
+              "const": 0
+            },
+            "targetCommitish": {
+              "const": "rel-1.31.1"
+            },
+            "targetCommitishIsTagAuthority": {
+              "const": false
+            },
+            "treeSha": {
+              "const": "09cbb8c89aa69e1c8dfbcc1779e36335f9b679fc"
+            },
+            "uniqueness": {
+              "const": 1
+            }
+          },
+          "required": [
+            "assetId",
+            "assetName",
+            "commitSha",
+            "draft",
+            "objectSha",
+            "objectType",
+            "officialDigest",
+            "parentShas",
+            "prerelease",
+            "ref",
+            "releaseId",
+            "size",
+            "state",
+            "tagObjectCount",
+            "targetCommitish",
+            "targetCommitishIsTagAuthority",
+            "treeSha",
+            "uniqueness"
+          ],
+          "type": "object"
+        },
+        "revalidationContractDigest": {
+          "const": "ebba3bf3edc66e84fdefb52f21373919ee5dd56c92bcb788f69acf136aa4d1bd"
+        },
+        "statement": {
+          "const": "A future preflight must revalidate ref, object type, object SHA, terminal commit, tree, parent, release ID, tag, target_commitish, draft false, prerelease false, asset ID, asset name, uploaded state, size, official digest, uniqueness counts, and zero tag-object count. Drift stops before body byte one. bodyByteOneAuthorized by Track 12K is false."
+        }
+      },
+      "required": [
+        "bodyByteOneAuthorized",
+        "driftStopsBeforeBodyByteOne",
+        "matches",
+        "releaseImmutable",
+        "required",
+        "revalidationContractDigest",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "gitReference": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "lightweight-tag"
+        },
+        "endpoint": {
+          "const": "/repos/microsoft/onnxruntime/git/ref/tags/v1.31.1"
+        },
+        "evidenceClassification": {
+          "const": "lightweight"
+        },
+        "gitReferenceDigest": {
+          "const": "51ad667ee4e2e322638b4768786aa5d04df1b7601478f68f1519d6e4bed962c2"
+        },
+        "nodeId": {
+          "const": "MDM6UmVmMTU2OTM5NjcyOnJlZnMvdGFncy92MS4zMS4x"
+        },
+        "objectSha": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "objectType": {
+          "const": "commit"
+        },
+        "redirectFollowed": {
+          "const": false
+        },
+        "ref": {
+          "const": "refs/tags/v1.31.1"
+        },
+        "responseBytes": {
+          "const": 353
+        },
+        "responseSha256": {
+          "const": "30dc3a2935a870df8635b628a7cbdf3f9f06a49b14ebb33c7d701545985a2d87"
+        },
+        "responseUrl": {
+          "const": "https://api.github.com/repos/microsoft/onnxruntime/git/refs/tags/v1.31.1"
+        },
+        "responseUrlShape": {
+          "const": "accepted-published-response-shape"
+        },
+        "status": {
+          "const": 200
+        }
+      },
+      "required": [
+        "classification",
+        "endpoint",
+        "evidenceClassification",
+        "gitReferenceDigest",
+        "nodeId",
+        "objectSha",
+        "objectType",
+        "redirectFollowed",
+        "ref",
+        "responseBytes",
+        "responseSha256",
+        "responseUrl",
+        "responseUrlShape",
+        "status"
+      ],
+      "type": "object"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalBaseline": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpointApprovable": {
+          "const": false
+        },
+        "checkpointDigest": {
+          "const": "0af18654b6d9e5bbda1493ead15436e1e0390ccbbb76a14bb33115c73cca3433"
+        },
+        "checkpointReusable": {
+          "const": false
+        },
+        "furtherWaitingRequired": {
+          "const": false
+        },
+        "restorationObserved": {
+          "const": true
+        },
+        "track12hReviewDigest": {
+          "const": "eadc58878d7bdbc1580a32d4f7d7088377010bcacc958c3637b7caa18ef502fd"
+        },
+        "track12hRuntimeSourceAuthoritySealed": {
+          "const": false
+        },
+        "track12hSourceAuthorityDigest": {
+          "const": "18b83182066ab756c428043960c6eeaadc37339cfd0a7932d9fde154a11347ca"
+        },
+        "track12hVerdict": {
+          "const": "RUNTIME ASSET OFFICIALLY UNAVAILABLE"
+        },
+        "track12iDecision": {
+          "const": "wait-for-exact-runtime-restoration"
+        },
+        "track12iReviewDigest": {
+          "const": "aa42c4714a2f6c9a038885c1aaabe2aeda0d5a4902f2ab74fe3129761b9a3d18"
+        },
+        "track12jBlockingCode": {
+          "const": "tag-commit-unresolved"
+        },
+        "track12jDisposition": {
+          "const": "blocked-by-unresolved-authority"
+        },
+        "track12jMetadataDigest": {
+          "const": "8e3c6dcdc9cdbd62d21df640ed6ced2b9e8aff933af2f53ffb0ffbaf2e101931"
+        },
+        "track12jRecordsModified": {
+          "const": false
+        },
+        "track12jReviewDigest": {
+          "const": "5bba2ed85d68b9d01c529ba3ecd20edc9e6d7c68c79dee57084c615f52eb18fa"
+        },
+        "track12jRuntimeSourceAuthoritySealed": {
+          "const": false
+        },
+        "track12jSourceAuthorityDigest": {
+          "const": "7b610f09a3cdcf23deb5ab36487865c2e13c3458ecd98e317216c25884a477c5"
+        },
+        "track12jVerdict": {
+          "const": "BLOCKED BY UNRESOLVED AUTHORITY"
+        }
+      },
+      "required": [
+        "checkpointApprovable",
+        "checkpointDigest",
+        "checkpointReusable",
+        "furtherWaitingRequired",
+        "restorationObserved",
+        "track12hReviewDigest",
+        "track12hRuntimeSourceAuthoritySealed",
+        "track12hSourceAuthorityDigest",
+        "track12hVerdict",
+        "track12iDecision",
+        "track12iReviewDigest",
+        "track12jBlockingCode",
+        "track12jDisposition",
+        "track12jMetadataDigest",
+        "track12jRecordsModified",
+        "track12jReviewDigest",
+        "track12jRuntimeSourceAuthoritySealed",
+        "track12jSourceAuthorityDigest",
+        "track12jVerdict"
+      ],
+      "type": "object"
+    },
+    "historicalPreservation": {
+      "additionalProperties": false,
+      "properties": {
+        "historicalRecordsModified": {
+          "const": false
+        },
+        "noHistoricalArtifactModified": {
+          "const": true
+        },
+        "track12gCheckpointApprovable": {
+          "const": false
+        },
+        "track12gCheckpointReusable": {
+          "const": false
+        },
+        "track12hUnchanged": {
+          "const": true
+        },
+        "track12iUnchanged": {
+          "const": true
+        },
+        "track12jUnchanged": {
+          "const": true
+        }
+      },
+      "required": [
+        "historicalRecordsModified",
+        "noHistoricalArtifactModified",
+        "track12gCheckpointApprovable",
+        "track12gCheckpointReusable",
+        "track12hUnchanged",
+        "track12iUnchanged",
+        "track12jUnchanged"
+      ],
+      "type": "object"
+    },
+    "historicalRecordsModified": {
+      "const": false
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "octetStreamRequest": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "not-issued"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "releaseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "assetCount": {
+          "const": 10
+        },
+        "draft": {
+          "const": false
+        },
+        "exactCpuAssetIdCount": {
+          "const": 1
+        },
+        "exactCpuAssetNameCount": {
+          "const": 1
+        },
+        "immutable": {
+          "const": false
+        },
+        "prerelease": {
+          "const": false
+        },
+        "releaseId": {
+          "const": 424667771
+        },
+        "releaseMetadataDigest": {
+          "const": "496d26afdd5b544cf4c565623d310a24488c0f8bf416cac20ad643b963c35c62"
+        },
+        "releaseName": {
+          "const": "ONNX Runtime v1.31.1"
+        },
+        "tag": {
+          "const": "v1.31.1"
+        },
+        "targetCommitish": {
+          "const": "rel-1.31.1"
+        },
+        "targetCommitishIsTagAuthority": {
+          "const": false
+        }
+      },
+      "required": [
+        "assetCount",
+        "draft",
+        "exactCpuAssetIdCount",
+        "exactCpuAssetNameCount",
+        "immutable",
+        "prerelease",
+        "releaseId",
+        "releaseMetadataDigest",
+        "releaseName",
+        "tag",
+        "targetCommitish",
+        "targetCommitishIsTagAuthority"
+      ],
+      "type": "object"
+    },
+    "requestBoundaries": {
+      "additionalProperties": false,
+      "properties": {
+        "accept": {
+          "const": "application/vnd.github+json"
+        },
+        "apiVersion": {
+          "const": "2026-03-10"
+        },
+        "assetMetadataStatus": {
+          "const": 200
+        },
+        "assetResponseBytes": {
+          "const": 1507
+        },
+        "assetResponseSha256": {
+          "const": "8eb05adcaabec56e90351293d4f7761c2b8d86b86c02c5ba23688ddfdb3cb6f7"
+        },
+        "authentication": {
+          "const": "none"
+        },
+        "binaryBodyBytesAccepted": {
+          "const": 0
+        },
+        "boundedRangeRequest": {
+          "const": false
+        },
+        "browserUrlRequested": {
+          "const": false
+        },
+        "commitMetadataStatus": {
+          "const": 200
+        },
+        "commitResponseBytes": {
+          "const": 5190
+        },
+        "commitResponseSha256": {
+          "const": "a15bac11b39bd2dfc49bd08f7820898e7da9fd10380aa68b3541a1419fab1a6f"
+        },
+        "gitReferenceStatus": {
+          "const": 200
+        },
+        "octetStreamRequest": {
+          "const": false
+        },
+        "redirectFollowed": {
+          "const": false
+        },
+        "releaseMetadataStatus": {
+          "const": 200
+        },
+        "releaseResponseBytes": {
+          "const": 18112
+        },
+        "releaseResponseSha256": {
+          "const": "55b41aa27a654d80eefe1695e2c5fe2146bed41949601e9e1f42b9c82af1fd74"
+        },
+        "responseBodiesRetained": {
+          "const": false
+        }
+      },
+      "required": [
+        "accept",
+        "apiVersion",
+        "assetMetadataStatus",
+        "assetResponseBytes",
+        "assetResponseSha256",
+        "authentication",
+        "binaryBodyBytesAccepted",
+        "boundedRangeRequest",
+        "browserUrlRequested",
+        "commitMetadataStatus",
+        "commitResponseBytes",
+        "commitResponseSha256",
+        "gitReferenceStatus",
+        "octetStreamRequest",
+        "redirectFollowed",
+        "releaseMetadataStatus",
+        "releaseResponseBytes",
+        "releaseResponseSha256",
+        "responseBodiesRetained"
+      ],
+      "type": "object"
+    },
+    "responseBodiesRetained": {
+      "const": false
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-10"
+    },
+    "reviewDigest": {
+      "const": "8a484db094756f895c740f4617347eb33eaafe194493b20b6cf9e1932c3af40d"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeQualificationAuthorized": {
+      "const": false
+    },
+    "runtimeSourceAuthoritySealed": {
+      "const": true
+    },
+    "runtimeSourceDisposition": {
+      "const": "runtime-source-authority-sealed"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sealedDigests": {
+      "additionalProperties": false,
+      "properties": {
+        "assetMetadata": {
+          "const": "91dbbb5e0cecbf2b8e8b4e32bf0761c887f4c53f2deaa726633af35794d88985"
+        },
+        "commitMetadata": {
+          "const": "dd5eac686d730f72b16470d6a1fe24df7453dfb98316ae6a95817a338b58c41a"
+        },
+        "evidence": {
+          "const": "d9d373a20c524b7edbddc7054c717dbf7e6fd61b0664c735dd61796dffe3565b"
+        },
+        "evidenceSet": {
+          "const": "0f4d521ad1f159559a9750be99a41a8d6f8f1729ebc03fda0ad943fe4a56608d"
+        },
+        "gitReference": {
+          "const": "51ad667ee4e2e322638b4768786aa5d04df1b7601478f68f1519d6e4bed962c2"
+        },
+        "releaseMetadata": {
+          "const": "496d26afdd5b544cf4c565623d310a24488c0f8bf416cac20ad643b963c35c62"
+        },
+        "revalidationContract": {
+          "const": "ebba3bf3edc66e84fdefb52f21373919ee5dd56c92bcb788f69acf136aa4d1bd"
+        },
+        "routePolicy": {
+          "const": "52a52aeb11f5417878760c95ac63ce633ecffdac7a002b66d59124f0bcd7c55c"
+        },
+        "runtimeSourceAuthority": {
+          "const": "4fc336e6466ca4abb3bcbb4b4032d85a4598ccc36ba503aedb6c292feb816bc8"
+        },
+        "selectedAssetList": {
+          "const": "928bcabbd3b1b392dcd003d1ea150e83c0f978c986162b050778a85a085c0e87"
+        },
+        "tagChain": {
+          "const": "9f752c882a17307a19217d073f289a491ab39af431dbe9b5eb784a38355c11c3"
+        }
+      },
+      "required": [
+        "assetMetadata",
+        "commitMetadata",
+        "evidence",
+        "evidenceSet",
+        "gitReference",
+        "releaseMetadata",
+        "revalidationContract",
+        "routePolicy",
+        "runtimeSourceAuthority",
+        "selectedAssetList",
+        "tagChain"
+      ],
+      "type": "object"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12k"
+    },
+    "tagChain": {
+      "additionalProperties": false,
+      "properties": {
+        "cycleDetected": {
+          "const": false
+        },
+        "maximumDepth": {
+          "const": 3
+        },
+        "tagChainDigest": {
+          "const": "9f752c882a17307a19217d073f289a491ab39af431dbe9b5eb784a38355c11c3"
+        },
+        "tagObjectRequests": {
+          "const": 0
+        },
+        "terminalDepth": {
+          "const": 0
+        },
+        "terminalSha": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "terminalType": {
+          "const": "commit"
+        }
+      },
+      "required": [
+        "cycleDetected",
+        "maximumDepth",
+        "tagChainDigest",
+        "tagObjectRequests",
+        "terminalDepth",
+        "terminalSha",
+        "terminalType"
+      ],
+      "type": "object"
+    },
+    "terminalCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "commitMetadataDigest": {
+          "const": "dd5eac686d730f72b16470d6a1fe24df7453dfb98316ae6a95817a338b58c41a"
+        },
+        "commitSha": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "messageDigest": {
+          "const": "6d8c4e5c38e00eaf2b06e09d4bd8df5f41f8e49454db565c18cffb93882c9a39"
+        },
+        "parentSha": {
+          "const": "402979ac1bef89dcd55add41eaa7277c407599eb"
+        },
+        "rawResponseSha256": {
+          "const": "a15bac11b39bd2dfc49bd08f7820898e7da9fd10380aa68b3541a1419fab1a6f"
+        },
+        "rel1311Queried": {
+          "const": false
+        },
+        "rel1311UsedAsAuthority": {
+          "const": false
+        },
+        "responseBytes": {
+          "const": 5190
+        },
+        "treeSha": {
+          "const": "09cbb8c89aa69e1c8dfbcc1779e36335f9b679fc"
+        },
+        "verification": {
+          "const": "verified"
+        },
+        "verificationReason": {
+          "const": "valid"
+        }
+      },
+      "required": [
+        "commitMetadataDigest",
+        "commitSha",
+        "messageDigest",
+        "parentSha",
+        "rawResponseSha256",
+        "rel1311Queried",
+        "rel1311UsedAsAuthority",
+        "responseBytes",
+        "treeSha",
+        "verification",
+        "verificationReason"
+      ],
+      "type": "object"
+    },
+    "verdict": {
+      "const": "RUNTIME SOURCE AUTHORITY SEALED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "archiveBodyBytesAccepted",
+    "assetEvidence",
+    "attemptId",
+    "authorityClarification",
+    "authorityVersion",
+    "authorizedScope",
+    "binaryBodyBytesAccepted",
+    "blockingCode",
+    "boundedRangeRequestPerformed",
+    "calibrationStatus",
+    "candidateExecuted",
+    "candidatePayloadBytesAccepted",
+    "comparisonWinner",
+    "correctedAcquisitionPlanUpdateAuthorized",
+    "decidingGate",
+    "digestScope",
+    "empiricalScreenPassed",
+    "evidenceRecordsRewritten",
+    "evidenceReviewStatus",
+    "futureRevalidation",
+    "gitReference",
+    "graphLoaded",
+    "historicalBaseline",
+    "historicalPreservation",
+    "historicalRecordsModified",
+    "modelSessionCreated",
+    "octetStreamRequest",
+    "operatorApproval",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "releaseEvidence",
+    "requestBoundaries",
+    "responseBodiesRetained",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "runInvoked",
+    "runtimeQualificationAuthorized",
+    "runtimeSourceAuthoritySealed",
+    "runtimeSourceDisposition",
+    "schemaVersion",
+    "sealedDigests",
+    "selectionOutcome",
+    "sessionId",
+    "tagChain",
+    "terminalCommit",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12K implementation review",
+  "type": "object"
+}

@@ -207,6 +207,12 @@ from patchpilot_intelligence_evals.runtime_source_authority import (
 from patchpilot_intelligence_evals.runtime_source_authority import handle as handle_track12h
 from patchpilot_intelligence_evals.runtime_source_authority import register as register_track12h
 from patchpilot_intelligence_evals.runtime_staging import RuntimeStagingError
+from patchpilot_intelligence_evals.runtime_tag_target_authority import (
+    VALIDATION as TRACK12K_VALIDATION,
+)
+from patchpilot_intelligence_evals.runtime_tag_target_authority import TagTargetError
+from patchpilot_intelligence_evals.runtime_tag_target_authority import handle as handle_track12k
+from patchpilot_intelligence_evals.runtime_tag_target_authority import register as register_track12k
 from patchpilot_intelligence_evals.sandbox_capabilities import (
     SandboxCapabilityError,
     load_capability_report,
@@ -338,6 +344,14 @@ from patchpilot_intelligence_evals.track12j_review_cli import (
 )
 from patchpilot_intelligence_evals.track12j_review_cli import handle as handle_track12j_review
 from patchpilot_intelligence_evals.track12j_review_cli import register as register_track12j_review
+from patchpilot_intelligence_evals.track12k_implementation_review import (
+    ReviewError as Track12KReviewError,
+)
+from patchpilot_intelligence_evals.track12k_review_cli import (
+    VALIDATION as TRACK12K_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12k_review_cli import handle as handle_track12k_review
+from patchpilot_intelligence_evals.track12k_review_cli import register as register_track12k_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -482,6 +496,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12i_review(commands)
     register_track12j(commands)
     register_track12j_review(commands)
+    register_track12k(commands)
+    register_track12k_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -605,6 +621,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12j(args.command, args))
             if args.command in TRACK12J_REVIEW_VALIDATION:
                 return _summary(handle_track12j_review(args.command, args))
+            if args.command in TRACK12K_VALIDATION:
+                return _summary(handle_track12k(args.command, args))
+            if args.command in TRACK12K_REVIEW_VALIDATION:
+                return _summary(handle_track12k_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1482,6 +1502,8 @@ def main(argv: list[str] | None = None) -> int:
         Track12IReviewError,
         ConfirmationError,
         Track12JReviewError,
+        TagTargetError,
+        Track12KReviewError,
         CorrectedPreflightError,
         PrerequisiteError,
         MeasurementError,
