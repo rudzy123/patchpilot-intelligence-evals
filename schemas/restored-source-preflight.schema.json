@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:restored-source-preflight:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "attemptConsumed": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityVersion": {
+      "const": "sealed-runtime-source-authority-1.0.0"
+    },
+    "binaryBodyBytesAccepted": {
+      "const": 0
+    },
+    "bodyByteOneAuthorized": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "cleanupScope": {
+      "const": "attempt-root-only"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "evidenceSetDigest": {
+      "const": "0f4d521ad1f159559a9750be99a41a8d6f8f1729ebc03fda0ad943fe4a56608d"
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "freeSpaceFloorBytes": {
+      "const": 7614409548
+    },
+    "freshRuntimeRequired": {
+      "const": true
+    },
+    "freshRuntimeStagingBytes": {
+      "const": 41098300
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalCandidateMounted": {
+      "const": false
+    },
+    "hostEvidenceCommitted": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "b59e1acea23fef632a873ad9bfc5e878830c8da9cc175865acbd6f8504e6835b"
+    },
+    "inventoryDigest": {
+      "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+    },
+    "inventoryFileCount": {
+      "const": 8
+    },
+    "logicalBytes": {
+      "const": 2854440223
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "octetStreamAcceptSent": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBodyBytesAccepted": {
+      "const": 0
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "a521a1342f7325f51a0547e3b0ff6f93dd779544cf0301be984750ce816dc91e"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+    },
+    "recordKind": {
+      "const": "restored-source-preflight-authority"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "requiredFreeBytes": {
+      "const": 7655573384
+    },
+    "reserveBytes": {
+      "const": 65536
+    },
+    "revalidationContractDigest": {
+      "const": "ebba3bf3edc66e84fdefb52f21373919ee5dd56c92bcb788f69acf136aa4d1bd"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "rootsCreated": {
+      "const": false
+    },
+    "routeClassCount": {
+      "additionalProperties": false,
+      "properties": {
+        "git-metadata": {
+          "const": 5
+        },
+        "lfs-payload": {
+          "const": 3
+        }
+      },
+      "required": [
+        "git-metadata",
+        "lfs-payload"
+      ],
+      "type": "object"
+    },
+    "routeEvidenceDigest": {
+      "const": "6a530229aac48fba9ad0dccca566194ea914c1d8ad4f9596863d2e0468981204"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeArchiveBytes": {
+      "const": 11413655
+    },
+    "runtimeArchiveSha256": {
+      "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+    },
+    "runtimeLibrary": {
+      "const": "libonnxruntime.so.1.31.1"
+    },
+    "runtimeLibrarySha256": {
+      "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12l"
+    },
+    "signedQueryPersisted": {
+      "const": false
+    },
+    "sourceAuthorityDigest": {
+      "const": "4fc336e6466ca4abb3bcbb4b4032d85a4598ccc36ba503aedb6c292feb816bc8"
+    },
+    "track12gCheckpointReusable": {
+      "const": false
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "attemptConsumed",
+    "attemptId",
+    "authorityVersion",
+    "binaryBodyBytesAccepted",
+    "bodyByteOneAuthorized",
+    "calibrationStatus",
+    "candidateExecuted",
+    "cleanupScope",
+    "comparisonWinner",
+    "empiricalScreenPassed",
+    "evidenceSetDigest",
+    "externalRootCreated",
+    "freeSpaceFloorBytes",
+    "freshRuntimeRequired",
+    "freshRuntimeStagingBytes",
+    "graphLoaded",
+    "historicalCandidateMounted",
+    "hostEvidenceCommitted",
+    "identityDigest",
+    "inventoryDigest",
+    "inventoryFileCount",
+    "logicalBytes",
+    "modelSessionCreated",
+    "octetStreamAcceptSent",
+    "operatorApproval",
+    "payloadBodyBytesAccepted",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "protocolDigest",
+    "recordKind",
+    "repository",
+    "requiredFreeBytes",
+    "reserveBytes",
+    "revalidationContractDigest",
+    "revision",
+    "rootsCreated",
+    "routeClassCount",
+    "routeEvidenceDigest",
+    "runInvoked",
+    "runtimeArchiveBytes",
+    "runtimeArchiveSha256",
+    "runtimeLibrary",
+    "runtimeLibrarySha256",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "signedQueryPersisted",
+    "sourceAuthorityDigest",
+    "track12gCheckpointReusable",
+    "weightedScore"
+  ],
+  "title": "Track 12L restored-source preflight authority",
+  "type": "object"
+}

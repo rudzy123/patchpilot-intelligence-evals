@@ -454,6 +454,12 @@ jobs:
           uv run patchpilot-evals sealed-runtime-source-authority-validation
           uv run patchpilot-evals track12k-implementation-review-validation
 
+      - name: Validate restored-source acquisition records
+        run: |
+          uv run patchpilot-evals restored-source-acquisition-plan-validation
+          uv run patchpilot-evals restored-source-preflight-validation
+          uv run patchpilot-evals track12l-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

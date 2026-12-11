@@ -576,6 +576,9 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "git-tag-target-evidence-validation",
         "sealed-runtime-source-authority-validation",
         "track12k-implementation-review-validation",
+        "restored-source-acquisition-plan-validation",
+        "restored-source-preflight-validation",
+        "track12l-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -807,6 +810,15 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12k-implementation-review-validation"
     )
     assert contracts.index("track12k-implementation-review-validation") < contracts.index(
+        "restored-source-acquisition-plan-validation"
+    )
+    assert contracts.index("restored-source-acquisition-plan-validation") < contracts.index(
+        "restored-source-preflight-validation"
+    )
+    assert contracts.index("restored-source-preflight-validation") < contracts.index(
+        "track12l-implementation-review-validation"
+    )
+    assert contracts.index("track12l-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(
@@ -837,6 +849,8 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "schema-diagnostic-execute",
         "track12e-host-preflight",
         "corrected-acquisition-host-preflight",
+        "restored-source-host-preflight",
+        "restored-source-acquire",
     ):
         assert name not in workflow_commands
     assert "measurement-preflight" not in text
