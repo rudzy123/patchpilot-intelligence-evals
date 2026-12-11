@@ -161,6 +161,42 @@ from patchpilot_intelligence_evals.restored_runtime_source_authority import (
 from patchpilot_intelligence_evals.restored_runtime_source_authority import (
     register as register_track12j,
 )
+from patchpilot_intelligence_evals.restored_source_controlled_acquisition import (
+    VALIDATION as TRACK12L_PLAN_VALIDATION,
+)
+from patchpilot_intelligence_evals.restored_source_controlled_acquisition import (
+    RestoredPlanError,
+)
+from patchpilot_intelligence_evals.restored_source_controlled_acquisition import (
+    handle as handle_track12l_plan,
+)
+from patchpilot_intelligence_evals.restored_source_controlled_acquisition import (
+    register as register_track12l_plan,
+)
+from patchpilot_intelligence_evals.restored_source_execution import (
+    EXECUTE as TRACK12L_ACQUIRE,
+)
+from patchpilot_intelligence_evals.restored_source_execution import (
+    handle as handle_track12l_acquire,
+)
+from patchpilot_intelligence_evals.restored_source_execution import (
+    register as register_track12l_acquire,
+)
+from patchpilot_intelligence_evals.restored_source_preflight import (
+    EXECUTE as TRACK12L_EXECUTE,
+)
+from patchpilot_intelligence_evals.restored_source_preflight import (
+    VALIDATION as TRACK12L_PREFLIGHT_VALIDATION,
+)
+from patchpilot_intelligence_evals.restored_source_preflight import (
+    RestoredPreflightError,
+)
+from patchpilot_intelligence_evals.restored_source_preflight import (
+    handle as handle_track12l,
+)
+from patchpilot_intelligence_evals.restored_source_preflight import (
+    register as register_track12l,
+)
 from patchpilot_intelligence_evals.result_store import (
     ResultStoreError,
     read_execution_result,
@@ -352,6 +388,14 @@ from patchpilot_intelligence_evals.track12k_review_cli import (
 )
 from patchpilot_intelligence_evals.track12k_review_cli import handle as handle_track12k_review
 from patchpilot_intelligence_evals.track12k_review_cli import register as register_track12k_review
+from patchpilot_intelligence_evals.track12l_implementation_review import (
+    ReviewError as Track12LReviewError,
+)
+from patchpilot_intelligence_evals.track12l_review_cli import (
+    VALIDATION as TRACK12L_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12l_review_cli import handle as handle_track12l_review
+from patchpilot_intelligence_evals.track12l_review_cli import register as register_track12l_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -498,6 +542,10 @@ def _parser() -> argparse.ArgumentParser:
     register_track12j_review(commands)
     register_track12k(commands)
     register_track12k_review(commands)
+    register_track12l_plan(commands)
+    register_track12l(commands)
+    register_track12l_acquire(commands)
+    register_track12l_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -574,6 +622,14 @@ def main(argv: list[str] | None = None) -> int:
             payload = handle_track12g(args.command, args)
             _summary(payload)
             return 0 if payload.get("status") == "ok" else 1
+        if args.command in TRACK12L_EXECUTE:
+            payload = handle_track12l(args.command, args)
+            _summary(payload)
+            return 0 if payload.get("status") == "ok" else 1
+        if args.command in TRACK12L_ACQUIRE:
+            payload = handle_track12l_acquire(args.command, args)
+            _summary(payload)
+            return 0 if payload.get("status") == "ok" else 1
         with network_guard():
             if args.command in MEASUREMENT_VALIDATION:
                 return _summary(handle_measurement(args.command, args))
@@ -625,6 +681,12 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12k(args.command, args))
             if args.command in TRACK12K_REVIEW_VALIDATION:
                 return _summary(handle_track12k_review(args.command, args))
+            if args.command in TRACK12L_PLAN_VALIDATION:
+                return _summary(handle_track12l_plan(args.command, args))
+            if args.command in TRACK12L_PREFLIGHT_VALIDATION:
+                return _summary(handle_track12l(args.command, args))
+            if args.command in TRACK12L_REVIEW_VALIDATION:
+                return _summary(handle_track12l_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1504,7 +1566,10 @@ def main(argv: list[str] | None = None) -> int:
         Track12JReviewError,
         TagTargetError,
         Track12KReviewError,
+        Track12LReviewError,
         CorrectedPreflightError,
+        RestoredPlanError,
+        RestoredPreflightError,
         PrerequisiteError,
         MeasurementError,
     ):

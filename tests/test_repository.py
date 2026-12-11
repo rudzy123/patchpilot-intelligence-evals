@@ -255,6 +255,12 @@ _DOCUMENTS = (
     "docs/provenance/track12k-tag-target-authority.md",
     "docs/provenance/track12k-implementation-review.md",
     "docs/execution-records/intelligence-track-12k.md",
+    "docs/specs/intelligence-track-12l.md",
+    "docs/execution-records/intelligence-track-12l.md",
+    "docs/architecture/restored-source-controlled-acquisition.md",
+    "docs/operations/track12l-controlled-acquisition.md",
+    "docs/operations/track12l-failure-recovery.md",
+    "docs/provenance/track12l-acquisition-evidence.md",
 )
 
 
@@ -543,6 +549,9 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals git-tag-target-evidence-validation",
         "uv run patchpilot-evals sealed-runtime-source-authority-validation",
         "uv run patchpilot-evals track12k-implementation-review-validation",
+        "uv run patchpilot-evals restored-source-acquisition-plan-validation",
+        "uv run patchpilot-evals restored-source-preflight-validation",
+        "uv run patchpilot-evals track12l-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -639,6 +648,9 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals git-tag-target-evidence-validation",
         "uv run patchpilot-evals sealed-runtime-source-authority-validation",
         "uv run patchpilot-evals track12k-implementation-review-validation",
+        "uv run patchpilot-evals restored-source-acquisition-plan-validation",
+        "uv run patchpilot-evals restored-source-preflight-validation",
+        "uv run patchpilot-evals track12l-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -898,6 +910,10 @@ def test_help_lists_commands() -> None:
     assert "git-tag-target-evidence-validation" in text
     assert "sealed-runtime-source-authority-validation" in text
     assert "track12k-implementation-review-validation" in text
+    assert "restored-source-acquisition-plan-validation" in text
+    assert "restored-source-preflight-validation" in text
+    assert "track12l-implementation-review-validation" in text
+    assert "restored-source-host-preflight" in text
     assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text
     assert "workflow-policy-validation" in text

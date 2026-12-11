@@ -1,0 +1,712 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12l-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionDisposition": {
+      "const": "runtime-acquisition-failed"
+    },
+    "approvalBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "approvalTime": {
+          "const": "2026-12-11T11:58:00Z"
+        },
+        "binding": {
+          "const": "valid"
+        },
+        "checkpointDigest": {
+          "const": "8eba1373d622d8a672b7227b757f01a404d822145ef87dd0963c416a4d40f349"
+        },
+        "checkpointRewritten": {
+          "const": false
+        },
+        "committedPlanOperatorApproval": {
+          "const": "not-issued"
+        },
+        "evidenceManifestDigest": {
+          "const": "772db7997acf3baf989304534259b290be34cc881af5787032d22c23ddc5a9b0"
+        },
+        "evidenceSetDigest": {
+          "const": "0f4d521ad1f159559a9750be99a41a8d6f8f1729ebc03fda0ad943fe4a56608d"
+        },
+        "identityDigest": {
+          "const": "b59e1acea23fef632a873ad9bfc5e878830c8da9cc175865acbd6f8504e6835b"
+        },
+        "inventoryDigest": {
+          "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+        },
+        "payloadManifestDigest": {
+          "const": "82bfcbbd039195f8e92980c55233c7a34033eb300ea1703c44972f34b6c794cd"
+        },
+        "planDigest": {
+          "const": "a521a1342f7325f51a0547e3b0ff6f93dd779544cf0301be984750ce816dc91e"
+        },
+        "singleUse": {
+          "const": true
+        },
+        "sourceAuthorityDigest": {
+          "const": "4fc336e6466ca4abb3bcbb4b4032d85a4598ccc36ba503aedb6c292feb816bc8"
+        }
+      },
+      "required": [
+        "approvalTime",
+        "binding",
+        "checkpointDigest",
+        "checkpointRewritten",
+        "committedPlanOperatorApproval",
+        "evidenceManifestDigest",
+        "evidenceSetDigest",
+        "identityDigest",
+        "inventoryDigest",
+        "payloadManifestDigest",
+        "planDigest",
+        "singleUse",
+        "sourceAuthorityDigest"
+      ],
+      "type": "object"
+    },
+    "archiveEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "archiveBytes": {
+          "const": 11413655
+        },
+        "archiveName": {
+          "const": "onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "bytesAccepted": {
+          "const": 11413655
+        },
+        "classification": {
+          "const": "verified-digest-match"
+        },
+        "corrupt": {
+          "const": false
+        },
+        "incompatible": {
+          "const": false
+        },
+        "sha256": {
+          "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "sha256Status": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "archiveBytes",
+        "archiveName",
+        "bytesAccepted",
+        "classification",
+        "corrupt",
+        "incompatible",
+        "sha256",
+        "sha256Status"
+      ],
+      "type": "object"
+    },
+    "attemptConsumed": {
+      "const": true
+    },
+    "attemptId": {
+      "const": "fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064"
+    },
+    "attemptResumable": {
+      "const": false
+    },
+    "attemptState": {
+      "const": "transfer-rejected"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records that the Track 12L runtime acquisition failed. The failure code is provider-unresolved. The approved attempt is consumed and is not resumable. The runtime archive and extracted library match their sealed SHA-256 identities. An independent read of the preserved library matches the sealed dependency closure. The executor stopped before that closure check because OrtApi has no member named SessionOptionsAppendExecutionProvider_CPU. The library exports OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1. That symbol does not prove a safe provider invocation, and the absent table member does not classify CPUExecutionProvider as unavailable. The archive is not classified as corrupt or incompatible. This acceptance does not modify the executor provider binding, bypass the failed check, authorize another transfer, load a graph, create a session, call Run, select a candidate, or mark production ready."
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateAcquisition": {
+      "additionalProperties": false,
+      "properties": {
+        "bytesTransferred": {
+          "const": 0
+        },
+        "quarantine": {
+          "const": "empty"
+        },
+        "started": {
+          "const": false
+        }
+      },
+      "required": [
+        "bytesTransferred",
+        "quarantine",
+        "started"
+      ],
+      "type": "object"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateVerificationSeal": {
+      "const": "not-issued"
+    },
+    "closeoutDigest": {
+      "const": "not-issued"
+    },
+    "committedPlanDisposition": {
+      "const": "replacement-acquisition-plan-sealed-awaiting-operator-approval"
+    },
+    "committedPlanOperatorApproval": {
+      "const": "not-issued"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "corrections": {
+      "items": false,
+      "maxItems": 7,
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "inspect-c-api-header"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Inspect the exact ONNX Runtime v1.31.1 C API header before any corrected binding is adopted."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "establish-registration-mechanism"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Establish whether CPU provider registration is supported through a directly exported function, a documented OrtApi member, or another official mechanism."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "bind-signature-and-abi"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Bind the exact signature and ABI of the supported mechanism."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "preserve-cpu-only-authority"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Preserve CPUExecutionProvider-only authority."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "exclude-gpu-and-custom-providers"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Verify that no GPU or custom provider becomes available."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "synthetic-binding-test"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Test the corrected binding with synthetic or otherwise non-consequential evidence before another acquisition attempt."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12l": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "fresh-plan-and-checkpoint"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Require a fresh plan and a fresh operator checkpoint before any new transfer."
+            }
+          },
+          "required": [
+            "appliedInTrack12l",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "decidingGate": {
+      "const": "provider-unresolved"
+    },
+    "dependencyClosure": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "independently-matched"
+        },
+        "closureDigest": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "reachedByExecutor": {
+          "const": false
+        },
+        "status": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "classification",
+        "closureDigest",
+        "reachedByExecutor",
+        "status"
+      ],
+      "type": "object"
+    },
+    "distinctions": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "verified-runtime-archive-and-library"
+            },
+            "statement": {
+              "const": "The runtime archive and the extracted library match their sealed SHA-256 identities. That match is a verified digest result. It does not classify the archive as corrupt or incompatible."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "independently-matching-dependency-closure"
+            },
+            "statement": {
+              "const": "An independent read of the preserved library resolved the sealed dependency closure. The executor did not reach its own closure check."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "unresolved-provider-api-binding"
+            },
+            "statement": {
+              "const": "The executor expected OrtApi member SessionOptionsAppendExecutionProvider_CPU. That member is absent from 417 slots. The versioned global symbol is present. Neither fact establishes a safe CPUExecutionProvider invocation."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "failed-acquisition-attempt"
+            },
+            "statement": {
+              "const": "The approved attempt is consumed in state transfer-rejected. It must not be resumed. Candidate bytes, graph inspection, load proof, seals, and promotion did not occur."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executorProviderBindingModified": {
+      "const": false
+    },
+    "failedCheckBypassed": {
+      "const": false
+    },
+    "failureCode": {
+      "const": "provider-unresolved"
+    },
+    "freshOperatorCheckpointRequired": {
+      "const": true
+    },
+    "freshPlanRequired": {
+      "const": true
+    },
+    "graphInspection": {
+      "const": "not-started"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRecordsModified": {
+      "const": false
+    },
+    "libraryEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 29345384
+        },
+        "classification": {
+          "const": "verified-digest-match"
+        },
+        "extractedSharedLibraryCount": {
+          "const": 1
+        },
+        "libraryName": {
+          "const": "libonnxruntime.so.1.31.1"
+        },
+        "sha256": {
+          "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+        },
+        "sha256Status": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "bytes",
+        "classification",
+        "extractedSharedLibraryCount",
+        "libraryName",
+        "sha256",
+        "sha256Status"
+      ],
+      "type": "object"
+    },
+    "loadProof": {
+      "additionalProperties": false,
+      "properties": {
+        "externalDataConfinement": {
+          "const": "not-evaluated"
+        },
+        "result": {
+          "const": "not-started"
+        },
+        "runInvoked": {
+          "const": false
+        },
+        "sessionCreated": {
+          "const": false
+        }
+      },
+      "required": [
+        "externalDataConfinement",
+        "result",
+        "runInvoked",
+        "sessionCreated"
+      ],
+      "type": "object"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "a521a1342f7325f51a0547e3b0ff6f93dd779544cf0301be984750ce816dc91e"
+    },
+    "planRecordRewritten": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promotion": {
+      "const": "not-attempted"
+    },
+    "providerBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "const": "unresolved"
+        },
+        "cpuExecutionProviderAvailability": {
+          "const": "not-determined"
+        },
+        "documentationCommentAdoptedAsInvocationContract": {
+          "const": false
+        },
+        "expectedTableMember": {
+          "const": "SessionOptionsAppendExecutionProvider_CPU"
+        },
+        "expectedTableMemberOccursOnlyInsideGlobalName": {
+          "const": true
+        },
+        "expectedTableMemberPresent": {
+          "const": false
+        },
+        "functionPrototypePresent": {
+          "const": false
+        },
+        "globalNameHeaderOccurrenceCount": {
+          "const": 1
+        },
+        "globalNameOccurrenceKind": {
+          "const": "create-session-options-documentation-comment"
+        },
+        "gpuOrCustomProviderAvailabilityEvaluated": {
+          "const": false
+        },
+        "gpuOrCustomProviderInvoked": {
+          "const": false
+        },
+        "ortApiSlotCount": {
+          "const": 417
+        },
+        "ortApiVersion": {
+          "const": 31
+        },
+        "ortGetApiBasePresent": {
+          "const": true
+        },
+        "provider": {
+          "const": "CPUExecutionProvider"
+        },
+        "versionedGlobalSymbol": {
+          "const": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1"
+        },
+        "versionedGlobalSymbolPresent": {
+          "const": true
+        },
+        "versionedSymbolProvesSafeInvocation": {
+          "const": false
+        }
+      },
+      "required": [
+        "binding",
+        "cpuExecutionProviderAvailability",
+        "documentationCommentAdoptedAsInvocationContract",
+        "expectedTableMember",
+        "expectedTableMemberOccursOnlyInsideGlobalName",
+        "expectedTableMemberPresent",
+        "functionPrototypePresent",
+        "globalNameHeaderOccurrenceCount",
+        "globalNameOccurrenceKind",
+        "gpuOrCustomProviderAvailabilityEvaluated",
+        "gpuOrCustomProviderInvoked",
+        "ortApiSlotCount",
+        "ortApiVersion",
+        "ortGetApiBasePresent",
+        "provider",
+        "versionedGlobalSymbol",
+        "versionedGlobalSymbolPresent",
+        "versionedSymbolProvesSafeInvocation"
+      ],
+      "type": "object"
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-11"
+    },
+    "reviewDigest": {
+      "const": "00491cb7cd1445862c09302da63eaeaf490e3062ba358573bcf6ca1bda27a8d2"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeVerificationSeal": {
+      "const": "not-issued"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12l"
+    },
+    "verdict": {
+      "const": "RUNTIME ACQUISITION FAILED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "acquisitionDisposition",
+    "approvalBinding",
+    "archiveEvidence",
+    "attemptConsumed",
+    "attemptId",
+    "attemptResumable",
+    "attemptState",
+    "authorizedScope",
+    "calibrationStatus",
+    "candidateAcquisition",
+    "candidateExecuted",
+    "candidateVerificationSeal",
+    "closeoutDigest",
+    "committedPlanDisposition",
+    "committedPlanOperatorApproval",
+    "comparisonWinner",
+    "corrections",
+    "decidingGate",
+    "dependencyClosure",
+    "distinctions",
+    "empiricalScreenPassed",
+    "executorProviderBindingModified",
+    "failedCheckBypassed",
+    "failureCode",
+    "freshOperatorCheckpointRequired",
+    "freshPlanRequired",
+    "graphInspection",
+    "graphLoaded",
+    "historicalRecordsModified",
+    "libraryEvidence",
+    "loadProof",
+    "modelSessionCreated",
+    "planDigest",
+    "planRecordRewritten",
+    "productionReady",
+    "promotion",
+    "providerBinding",
+    "replacementPlanDigest",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "runInvoked",
+    "runtimeVerificationSeal",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12L implementation review",
+  "type": "object"
+}
