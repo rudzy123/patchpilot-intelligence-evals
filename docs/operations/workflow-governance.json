@@ -144,7 +144,7 @@
         {
           "id": "repository-contracts",
           "name": "Repository Contracts",
-          "timeoutMinutes": 30
+          "timeoutMinutes": 60
         }
       ],
       "requiredStatus": "required"
