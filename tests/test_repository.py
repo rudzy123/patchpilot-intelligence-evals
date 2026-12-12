@@ -261,6 +261,10 @@ _DOCUMENTS = (
     "docs/operations/track12l-controlled-acquisition.md",
     "docs/operations/track12l-failure-recovery.md",
     "docs/provenance/track12l-acquisition-evidence.md",
+    "docs/specs/intelligence-track-12m.md",
+    "docs/execution-records/intelligence-track-12m.md",
+    "docs/architecture/cpu-provider-abi-contract.md",
+    "docs/provenance/track12m-implementation-review.md",
 )
 
 
@@ -552,6 +556,8 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals restored-source-acquisition-plan-validation",
         "uv run patchpilot-evals restored-source-preflight-validation",
         "uv run patchpilot-evals track12l-implementation-review-validation",
+        "uv run patchpilot-evals cpu-provider-abi-validation",
+        "uv run patchpilot-evals track12m-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -651,6 +657,8 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals restored-source-acquisition-plan-validation",
         "uv run patchpilot-evals restored-source-preflight-validation",
         "uv run patchpilot-evals track12l-implementation-review-validation",
+        "uv run patchpilot-evals cpu-provider-abi-validation",
+        "uv run patchpilot-evals track12m-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -913,6 +921,8 @@ def test_help_lists_commands() -> None:
     assert "restored-source-acquisition-plan-validation" in text
     assert "restored-source-preflight-validation" in text
     assert "track12l-implementation-review-validation" in text
+    assert "cpu-provider-abi-validation" in text
+    assert "track12m-implementation-review-validation" in text
     assert "restored-source-host-preflight" in text
     assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text

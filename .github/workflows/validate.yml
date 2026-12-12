@@ -460,6 +460,11 @@ jobs:
           uv run patchpilot-evals restored-source-preflight-validation
           uv run patchpilot-evals track12l-implementation-review-validation
 
+      - name: Validate the ONNX Runtime CPU provider ABI contract
+        run: |
+          uv run patchpilot-evals cpu-provider-abi-validation
+          uv run patchpilot-evals track12m-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

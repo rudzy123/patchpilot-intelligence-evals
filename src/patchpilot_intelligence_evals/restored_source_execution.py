@@ -49,6 +49,13 @@ from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
 from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
     recompute_authority as recompute_legacy_authority,
 )
+from patchpilot_intelligence_evals.cpu_provider_abi import (
+    CONTRACT_USE_ARENA,
+    CPU_TABLE_MEMBER,
+    PROOF_ARGUMENT_NAMES,
+    CpuProviderAbiError,
+    require_cpu_provider_abi,
+)
 from patchpilot_intelligence_evals.filesystem_identity import fsync_directory
 from patchpilot_intelligence_evals.filesystem_policy import Mount
 from patchpilot_intelligence_evals.hardened_execution import (
@@ -132,7 +139,6 @@ _VERDICTS = {
     "runtime-acquisition-failed": "RUNTIME ACQUISITION FAILED",
 }
 _CHILD = Path(__file__).with_name("restored_source_load_main.py")
-_CPU_API = "SessionOptionsAppendExecutionProvider_CPU"
 
 
 class ExecutionError(ValueError):
@@ -639,7 +645,7 @@ def _verify_runtime(
 ) -> list[dict[str, Any]]:
     if digest != ARCHIVE_SHA256:
         raise ExecutionError("local-digest-mismatch")
-    _extract(archive, payload)
+    factory_header = _extract(archive, payload)
     library = payload / LIBRARY_NAME
     if library.is_symlink() or not library.is_file():
         raise ExecutionError("unexpected-file")
@@ -657,12 +663,14 @@ def _verify_runtime(
     header_path = payload / "include" / "onnxruntime_c_api.h"
     header = header_path.read_text(encoding="utf-8")
     try:
-        indexes = ort_api_indices(header)
+        require_cpu_provider_abi(
+            c_api_header=header,
+            factory_header=factory_header,
+            symbol_text=_dynamic_symbols(library),
+        )
         version = ort_api_version(header)
-    except RuntimeStagingError as exc:
+    except (CpuProviderAbiError, RuntimeStagingError) as exc:
         raise ExecutionError("provider-unresolved") from exc
-    if _CPU_API not in indexes or "OrtGetApiBase" not in _dynamic_symbols(library):
-        raise ExecutionError("provider-unresolved")
     try:
         resolved = resolve_runtime_dependencies(library)
     except ClosureError as exc:
@@ -908,24 +916,28 @@ def _launch_hardened(
 def _proof_arguments(header: str) -> tuple[str, ...]:
     try:
         indexes = ort_api_indices(header)
+        if CPU_TABLE_MEMBER in indexes:
+            raise ExecutionError("provider-unresolved")
         mapping = {
             "api_version": ort_api_version(header),
-            "append_cpu": indexes[_CPU_API],
             "create_env": indexes["CreateEnv"],
             "create_session": indexes["CreateSession"],
             "create_session_options": indexes["CreateSessionOptions"],
             "disable_telemetry": indexes["DisableTelemetryEvents"],
+            "get_error_code": indexes["GetErrorCode"],
+            "get_error_message": indexes["GetErrorMessage"],
             "input_count": indexes["SessionGetInputCount"],
             "logging_level": logging_level_error(header),
             "output_count": indexes["SessionGetOutputCount"],
             "release_env": indexes["ReleaseEnv"],
             "release_session": indexes["ReleaseSession"],
             "release_session_options": indexes["ReleaseSessionOptions"],
-            "use_arena": 1,
+            "release_status": indexes["ReleaseStatus"],
+            "use_arena": CONTRACT_USE_ARENA,
         }
     except (KeyError, RuntimeStagingError) as exc:
         raise ExecutionError("provider-unresolved") from exc
-    if "Run" in mapping:
+    if set(mapping) != PROOF_ARGUMENT_NAMES or "Run" in mapping:
         raise ExecutionError("load-proof")
     return tuple(f"{name}={value}" for name, value in sorted(mapping.items()))
 
@@ -986,16 +998,18 @@ def _reverify(root: Path, rows: Sequence[Mapping[str, Any]]) -> None:
             raise ExecutionError("seal")
 
 
-def _extract(archive: Path, payload: Path) -> None:
-    seen = {"library": 0, "license": 0, "notice": 0, "header": 0}
+def _extract(archive: Path, payload: Path) -> str:
+    seen = {"factory": 0, "header": 0, "library": 0, "license": 0, "notice": 0}
+    factory: list[str] = []
     try:
         with tarfile.open(archive, "r:gz") as tar:
             for member in tar.getmembers():
-                _extract_member(tar, member, payload, seen)
+                _extract_member(tar, member, payload, seen, factory)
     except (tarfile.TarError, OSError) as exc:
         raise ExecutionError("unexpected-file") from exc
-    if seen != {"library": 1, "license": 1, "notice": 1, "header": 1}:
+    if seen != {"factory": 1, "header": 1, "library": 1, "license": 1, "notice": 1}:
         raise ExecutionError("unexpected-file")
+    return factory[0]
 
 
 def _extract_member(
@@ -1003,6 +1017,7 @@ def _extract_member(
     member: tarfile.TarInfo,
     payload: Path,
     seen: dict[str, int],
+    factory: list[str],
 ) -> None:
     kind = (
         "symlink"
@@ -1021,16 +1036,18 @@ def _extract_member(
     if kind != "regular":
         return
     base = member.name.rsplit("/", 1)[-1]
+    if base == "cpu_provider_factory.h":
+        if not member.name.endswith("/include/cpu_provider_factory.h"):
+            raise ExecutionError("unexpected-file")
+        try:
+            factory.append(_member_bytes(tar, member).decode("utf-8"))
+        except UnicodeError as exc:
+            raise ExecutionError("provider-unresolved") from exc
+        seen["factory"] += 1
+        return
     if "provider" in base or "custom" in base:
         return
-    if member.size < 0 or member.size > 134_217_728:
-        raise ExecutionError("size-mismatch")
-    extracted = tar.extractfile(member)
-    if extracted is None:
-        raise ExecutionError("unexpected-file")
-    data = extracted.read()
-    if len(data) != member.size:
-        raise ExecutionError("size-mismatch")
+    data = _member_bytes(tar, member)
     if base == LIBRARY_NAME:
         _write_bytes(payload / LIBRARY_NAME, data)
         seen["library"] += 1
@@ -1044,6 +1061,18 @@ def _extract_member(
         _mkdir(payload / "include")
         _write_bytes(payload / "include" / base, data)
         seen["header"] += 1
+
+
+def _member_bytes(tar: tarfile.TarFile, member: tarfile.TarInfo) -> bytes:
+    if member.size < 0 or member.size > 134_217_728:
+        raise ExecutionError("size-mismatch")
+    extracted = tar.extractfile(member)
+    if extracted is None:
+        raise ExecutionError("unexpected-file")
+    data = extracted.read()
+    if len(data) != member.size:
+        raise ExecutionError("size-mismatch")
+    return data
 
 
 def _write_exact(

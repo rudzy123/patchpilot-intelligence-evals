@@ -1,0 +1,529 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:cpu-provider-abi-contract:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "arguments": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "OrtSessionOptions*"
+        },
+        {
+          "const": "int"
+        }
+      ],
+      "type": "array"
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "attemptMayResume": {
+      "const": false
+    },
+    "authorizedScope": {
+      "const": "This contract corrects the reusable CPU provider binding for ONNX Runtime v1.31.1. The archive member include/cpu_provider_factory.h declares OrtSessionOptionsAppendExecutionProvider_CPU as an exported C function. That function is not an OrtApi table member. The pinned library exports OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1. This contract does not authorize payload transfer, an attempt, operator approval, a library load, session creation, Run, candidate selection, or production use. The consumed Track 12L attempt stays consumed."
+    },
+    "cApiHeaderMember": {
+      "const": "include/onnxruntime_c_api.h"
+    },
+    "cApiHeaderSha256": {
+      "const": "43d584f596ef66820421317df32a79a95fc1d39ee46cb3971a870c08d8ba4baa"
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "callingConvention": {
+      "const": "system-v-amd64"
+    },
+    "callingConventionMacro": {
+      "const": "ORT_API_CALL"
+    },
+    "callingConventionMacroExpansion": {
+      "const": "empty"
+    },
+    "candidateBytesTransferred": {
+      "const": 0
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "consumedAttemptId": {
+      "const": "fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064"
+    },
+    "consumedAttemptReusable": {
+      "const": false
+    },
+    "contractDigest": {
+      "const": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66"
+    },
+    "contractUseArena": {
+      "const": 1
+    },
+    "cpuOnly": {
+      "const": true
+    },
+    "cpuTableMemberPresent": {
+      "const": false
+    },
+    "disposition": {
+      "const": "cpu-provider-abi-contract-corrected"
+    },
+    "dynamicVerificationPerformed": {
+      "const": false
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "errorMessageFreedByCaller": {
+      "const": false
+    },
+    "errorMessageOwner": {
+      "const": "status"
+    },
+    "factoryHeaderMember": {
+      "const": "include/cpu_provider_factory.h"
+    },
+    "factoryHeaderSha256": {
+      "const": "0de52d129c718c07ee71a16b4953d8d483df019746a11caad77a0650a2f4ed47"
+    },
+    "futureProofPrerequisites": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "fresh-plan-and-checkpoint"
+            },
+            "statement": {
+              "const": "A later transfer requires a fresh plan and a fresh operator checkpoint."
+            }
+          },
+          "required": [
+            "id",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "revalidate-identities"
+            },
+            "statement": {
+              "const": "Revalidate runtime source authority and the archive, library, and dependency-closure digests."
+            }
+          },
+          "required": [
+            "id",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "revalidate-headers-and-symbols"
+            },
+            "statement": {
+              "const": "Revalidate both header digests, the versioned CPU symbol, and the absence of every other ExecutionProvider export."
+            }
+          },
+          "required": [
+            "id",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "bind-recorded-prototype"
+            },
+            "statement": {
+              "const": "Bind the global symbol with the recorded System V prototype and release a non-null OrtStatus without freeing its message pointer."
+            }
+          },
+          "required": [
+            "id",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "cpu-only-no-run-proof"
+            },
+            "statement": {
+              "const": "The future no-Run proof must show the session provider list is only CPUExecutionProvider, must not call Run, and must not load a provider plugin."
+            }
+          },
+          "required": [
+            "id",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "consumed-attempt-stays-consumed"
+            },
+            "statement": {
+              "const": "Do not resume attempt fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064."
+            }
+          },
+          "required": [
+            "id",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "getApiBaseSymbol": {
+      "const": "OrtGetApiBase@@VERS_1.31.1"
+    },
+    "headerCommentIsInvocationContract": {
+      "const": false
+    },
+    "implementationExecuted": {
+      "const": false
+    },
+    "implementationPath": {
+      "const": "onnxruntime/core/providers/cpu/cpu_provider_factory.cc"
+    },
+    "implementationReturnsNull": {
+      "const": true
+    },
+    "implementationSummary": {
+      "const": "At source commit 6af1a932e2286d5c58166085d24c68783033edee the function pushes CPUProviderFactoryCreator::Create(use_arena) onto options->provider_factories and returns nullptr. That source was read. It was not executed."
+    },
+    "libraryLoadedByThisContract": {
+      "const": false
+    },
+    "linkage": {
+      "const": "extern-c"
+    },
+    "mechanism": {
+      "const": "global-c-export"
+    },
+    "neededLibraries": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "const": "ld-linux-x86-64.so.2"
+        },
+        {
+          "const": "libc.so.6"
+        },
+        {
+          "const": "libdl.so.2"
+        },
+        {
+          "const": "libgcc_s.so.1"
+        },
+        {
+          "const": "libm.so.6"
+        },
+        {
+          "const": "libpthread.so.0"
+        },
+        {
+          "const": "librt.so.1"
+        },
+        {
+          "const": "libstdc++.so.6"
+        }
+      ],
+      "type": "array"
+    },
+    "newAcquisitionPlanCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "optionsOwner": {
+      "const": "caller"
+    },
+    "ortApiSlotCount": {
+      "const": 417
+    },
+    "ortApiVersion": {
+      "const": 31
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "pointerArgumentsNonnull": {
+      "const": true
+    },
+    "productionReady": {
+      "const": false
+    },
+    "providersSharedExtracted": {
+      "const": false
+    },
+    "providersSharedNeeded": {
+      "const": false
+    },
+    "rejectedAlternatives": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "ort-api-table-slot"
+            },
+            "reason": {
+              "const": "The pinned C API header defines 417 OrtApi slots and has no member named SessionOptionsAppendExecutionProvider_CPU."
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "generic-append-api"
+            },
+            "reason": {
+              "const": "OrtApi::SessionOptionsAppendExecutionProvider lists other provider names and says a dedicated function is used when one exists. CPUExecutionProvider is not in that list."
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "version-two-device-append"
+            },
+            "reason": {
+              "const": "OrtApi::SessionOptionsAppendExecutionProvider_V2 binds caller-selected OrtEpDevice values and is not a CPU-only registration."
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "cpu-default-without-registration"
+            },
+            "reason": {
+              "const": "The CreateSessionOptions comment says the internal CPU provider is used when no provider function is called. That comment is not the invocation contract for the exported function."
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "cxx-wrapper-as-table-slot"
+            },
+            "reason": {
+              "const": "The pinned C++ wrapper calls OrtSessionOptionsAppendExecutionProvider_CPU directly. A C++ wrapper is not an OrtApi slot."
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "symbol-without-declaration"
+            },
+            "reason": {
+              "const": "The exported symbol alone does not prove argument types, calling convention, or ownership. The archive header supplies the declaration."
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "returnType": {
+      "const": "OrtStatusPtr"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runProhibited": {
+      "const": true
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionCreated": {
+      "const": false
+    },
+    "sessionId": {
+      "const": "intelligence-track-12m"
+    },
+    "sourceCommit": {
+      "const": "6af1a932e2286d5c58166085d24c68783033edee"
+    },
+    "statusOwner": {
+      "const": "caller-when-non-null"
+    },
+    "statusSuccessValue": {
+      "const": "null"
+    },
+    "symbolBinding": {
+      "const": "GLOBAL"
+    },
+    "symbolName": {
+      "const": "OrtSessionOptionsAppendExecutionProvider_CPU"
+    },
+    "symbolType": {
+      "const": "FUNC"
+    },
+    "symbolVersion": {
+      "const": "VERS_1.31.1"
+    },
+    "useArenaNonzeroMeansArena": {
+      "const": true
+    },
+    "useArenaZeroMeansArena": {
+      "const": false
+    },
+    "versionedSymbol": {
+      "const": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1"
+    },
+    "visibility": {
+      "const": "default"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "arguments",
+    "attemptId",
+    "attemptMayResume",
+    "authorizedScope",
+    "cApiHeaderMember",
+    "cApiHeaderSha256",
+    "calibrationStatus",
+    "callingConvention",
+    "callingConventionMacro",
+    "callingConventionMacroExpansion",
+    "candidateBytesTransferred",
+    "candidateExecuted",
+    "comparisonWinner",
+    "consumedAttemptId",
+    "consumedAttemptReusable",
+    "contractDigest",
+    "contractUseArena",
+    "cpuOnly",
+    "cpuTableMemberPresent",
+    "disposition",
+    "dynamicVerificationPerformed",
+    "empiricalScreenPassed",
+    "errorMessageFreedByCaller",
+    "errorMessageOwner",
+    "factoryHeaderMember",
+    "factoryHeaderSha256",
+    "futureProofPrerequisites",
+    "getApiBaseSymbol",
+    "headerCommentIsInvocationContract",
+    "implementationExecuted",
+    "implementationPath",
+    "implementationReturnsNull",
+    "implementationSummary",
+    "libraryLoadedByThisContract",
+    "linkage",
+    "mechanism",
+    "neededLibraries",
+    "newAcquisitionPlanCreated",
+    "operatorApproval",
+    "optionsOwner",
+    "ortApiSlotCount",
+    "ortApiVersion",
+    "payloadTransferAuthorized",
+    "pointerArgumentsNonnull",
+    "productionReady",
+    "providersSharedExtracted",
+    "providersSharedNeeded",
+    "rejectedAlternatives",
+    "returnType",
+    "reviewStatus",
+    "runInvoked",
+    "runProhibited",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionCreated",
+    "sessionId",
+    "sourceCommit",
+    "statusOwner",
+    "statusSuccessValue",
+    "symbolBinding",
+    "symbolName",
+    "symbolType",
+    "symbolVersion",
+    "useArenaNonzeroMeansArena",
+    "useArenaZeroMeansArena",
+    "versionedSymbol",
+    "visibility",
+    "weightedScore"
+  ],
+  "title": "ONNX Runtime v1.31.1 CPU provider ABI contract",
+  "type": "object"
+}
