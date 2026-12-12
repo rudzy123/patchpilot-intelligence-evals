@@ -350,6 +350,12 @@ TRACK12L_SCHEMA_NAMES: tuple[str, ...] = (
     "track12l-implementation-review",
 )
 
+# Track 12M CPU provider ABI. Validators do not load a library or call Run.
+TRACK12M_SCHEMA_NAMES: tuple[str, ...] = (
+    "cpu-provider-abi-contract",
+    "track12m-implementation-review",
+)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -434,6 +440,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12J_SCHEMA_NAMES
     + TRACK12K_SCHEMA_NAMES
     + TRACK12L_SCHEMA_NAMES
+    + TRACK12M_SCHEMA_NAMES
 )
 
 

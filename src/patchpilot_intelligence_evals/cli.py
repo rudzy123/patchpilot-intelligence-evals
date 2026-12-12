@@ -81,6 +81,12 @@ from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
 from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
     register as register_track12g,
 )
+from patchpilot_intelligence_evals.cpu_provider_abi import CpuProviderAbiError
+from patchpilot_intelligence_evals.cpu_provider_abi_cli import (
+    VALIDATION as TRACK12M_VALIDATION,
+)
+from patchpilot_intelligence_evals.cpu_provider_abi_cli import handle as handle_track12m
+from patchpilot_intelligence_evals.cpu_provider_abi_cli import register as register_track12m
 from patchpilot_intelligence_evals.dependency_architecture_policy import (
     DependencyPolicyError,
     validate_dependency_policy,
@@ -396,6 +402,14 @@ from patchpilot_intelligence_evals.track12l_review_cli import (
 )
 from patchpilot_intelligence_evals.track12l_review_cli import handle as handle_track12l_review
 from patchpilot_intelligence_evals.track12l_review_cli import register as register_track12l_review
+from patchpilot_intelligence_evals.track12m_implementation_review import (
+    ReviewError as Track12MReviewError,
+)
+from patchpilot_intelligence_evals.track12m_review_cli import (
+    VALIDATION as TRACK12M_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12m_review_cli import handle as handle_track12m_review
+from patchpilot_intelligence_evals.track12m_review_cli import register as register_track12m_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -546,6 +560,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12l(commands)
     register_track12l_acquire(commands)
     register_track12l_review(commands)
+    register_track12m(commands)
+    register_track12m_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -687,6 +703,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12l(args.command, args))
             if args.command in TRACK12L_REVIEW_VALIDATION:
                 return _summary(handle_track12l_review(args.command, args))
+            if args.command in TRACK12M_VALIDATION:
+                return _summary(handle_track12m(args.command, args))
+            if args.command in TRACK12M_REVIEW_VALIDATION:
+                return _summary(handle_track12m_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1567,6 +1587,8 @@ def main(argv: list[str] | None = None) -> int:
         TagTargetError,
         Track12KReviewError,
         Track12LReviewError,
+        CpuProviderAbiError,
+        Track12MReviewError,
         CorrectedPreflightError,
         RestoredPlanError,
         RestoredPreflightError,

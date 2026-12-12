@@ -74,7 +74,7 @@ jobs:
   repository-contracts:
     name: Repository Contracts
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -459,6 +459,11 @@ jobs:
           uv run patchpilot-evals restored-source-acquisition-plan-validation
           uv run patchpilot-evals restored-source-preflight-validation
           uv run patchpilot-evals track12l-implementation-review-validation
+
+      - name: Validate the ONNX Runtime CPU provider ABI contract
+        run: |
+          uv run patchpilot-evals cpu-provider-abi-validation
+          uv run patchpilot-evals track12m-implementation-review-validation
 
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation

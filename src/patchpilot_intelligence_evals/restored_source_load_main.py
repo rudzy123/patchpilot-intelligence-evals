@@ -14,17 +14,19 @@ from typing import Any
 
 _ALLOWED = {
     "api_version",
-    "append_cpu",
     "create_env",
     "create_session",
     "create_session_options",
     "disable_telemetry",
+    "get_error_code",
+    "get_error_message",
     "input_count",
     "logging_level",
     "output_count",
     "release_env",
     "release_session",
     "release_session_options",
+    "release_status",
     "use_arena",
 }
 _MODEL = b"/verified-model/onnx/model_q4.onnx"
@@ -69,6 +71,8 @@ def _indexes(argv: list[str]) -> dict[str, int] | None:
         indexes[name] = int(raw)
     if any(name not in indexes for name in _ALLOWED):
         return None
+    if indexes["use_arena"] != 1:
+        return None
     return indexes
 
 
@@ -93,24 +97,29 @@ def _load(indexes: dict[str, int], report: dict[str, object]) -> None:
         return
     slots = ctypes.cast(api, ctypes.POINTER(ctypes.c_void_p))
     env = ctypes.c_void_p()
-    if _failed(slots, indexes["create_env"], _create_env(indexes["logging_level"], env)):
+    if _failed(slots, indexes, "create_env", _create_env(indexes["logging_level"], env)):
         return
-    if _failed(slots, indexes["disable_telemetry"], _call_env(env)):
+    if _failed(slots, indexes, "disable_telemetry", _call_env(env)):
         return
     options = ctypes.c_void_p()
-    if _failed(slots, indexes["create_session_options"], _call_out(options)):
+    if _failed(slots, indexes, "create_session_options", _call_out(options)):
         return
-    if _failed(slots, indexes["append_cpu"], _append_cpu(options, indexes["use_arena"])):
+    try:
+        status = _append_cpu_export(library, options, indexes["use_arena"])
+    except AttributeError:
+        return
+    if status is not None:
+        _release_status(slots, indexes, status)
         return
     session = ctypes.c_void_p()
-    if _failed(slots, indexes["create_session"], _create_session(env, options, session)):
+    if _failed(slots, indexes, "create_session", _create_session(env, options, session)):
         return
     report["sessionCreated"] = True
     inputs = ctypes.c_size_t()
     outputs = ctypes.c_size_t()
-    if _failed(slots, indexes["input_count"], _call_count(session, inputs)):
+    if _failed(slots, indexes, "input_count", _call_count(session, inputs)):
         return
-    if _failed(slots, indexes["output_count"], _call_count(session, outputs)):
+    if _failed(slots, indexes, "output_count", _call_count(session, outputs)):
         return
     report["inputCount"] = int(inputs.value)
     report["outputCount"] = int(outputs.value)
@@ -141,9 +150,19 @@ def _call_out(target: ctypes.c_void_p) -> object:
     return lambda function: kind(function)(ctypes.byref(target))
 
 
-def _append_cpu(options: ctypes.c_void_p, use_arena: int) -> object:
-    kind = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int)
-    return lambda function: kind(function)(options, use_arena)
+def _append_cpu_export(
+    library: ctypes.CDLL, options: ctypes.c_void_p, use_arena: int
+) -> int | None:
+    """Call the exported C function. OrtApi has no CPU provider slot."""
+    function = library.OrtSessionOptionsAppendExecutionProvider_CPU
+    function.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    function.restype = ctypes.c_void_p
+    status = function(options, use_arena)
+    if status is None:
+        return None
+    if isinstance(status, int):
+        return status
+    raise OSError
 
 
 def _create_session(
@@ -164,9 +183,25 @@ def _call_count(session: ctypes.c_void_p, count: ctypes.c_size_t) -> object:
     return lambda function: kind(function)(session, ctypes.byref(count))
 
 
-def _failed(slots: Any, index: int, caller: Any) -> bool:
-    status = caller(slots[index])
-    return bool(status)
+def _failed(slots: Any, indexes: dict[str, int], name: str, caller: Any) -> bool:
+    status = caller(slots[indexes[name]])
+    if not status:
+        return False
+    if isinstance(status, int):
+        _release_status(slots, indexes, status)
+    return True
+
+
+def _release_status(slots: Any, indexes: dict[str, int], status: int) -> None:
+    """Read the status and release it. The message pointer is not freed."""
+    code_type = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p)
+    message_type = ctypes.CFUNCTYPE(ctypes.c_char_p, ctypes.c_void_p)
+    release_type = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+    _ = code_type(slots[indexes["get_error_code"]])(status)
+    message = message_type(slots[indexes["get_error_message"]])(status)
+    if isinstance(message, bytes):
+        _ = len(message)
+    release_type(slots[indexes["release_status"]])(status)
 
 
 def _release(slots: Any, index: int, target: ctypes.c_void_p) -> None:

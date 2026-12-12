@@ -1,0 +1,133 @@
+{
+  "acquisitionAuthorized": false,
+  "arguments": [
+    "OrtSessionOptions*",
+    "int"
+  ],
+  "attemptId": "not-issued",
+  "attemptMayResume": false,
+  "authorizedScope": "This contract corrects the reusable CPU provider binding for ONNX Runtime v1.31.1. The archive member include/cpu_provider_factory.h declares OrtSessionOptionsAppendExecutionProvider_CPU as an exported C function. That function is not an OrtApi table member. The pinned library exports OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1. This contract does not authorize payload transfer, an attempt, operator approval, a library load, session creation, Run, candidate selection, or production use. The consumed Track 12L attempt stays consumed.",
+  "cApiHeaderMember": "include/onnxruntime_c_api.h",
+  "cApiHeaderSha256": "43d584f596ef66820421317df32a79a95fc1d39ee46cb3971a870c08d8ba4baa",
+  "calibrationStatus": "not-approved",
+  "callingConvention": "system-v-amd64",
+  "callingConventionMacro": "ORT_API_CALL",
+  "callingConventionMacroExpansion": "empty",
+  "candidateBytesTransferred": 0,
+  "candidateExecuted": false,
+  "comparisonWinner": null,
+  "consumedAttemptId": "fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064",
+  "consumedAttemptReusable": false,
+  "contractDigest": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66",
+  "contractUseArena": 1,
+  "cpuOnly": true,
+  "cpuTableMemberPresent": false,
+  "disposition": "cpu-provider-abi-contract-corrected",
+  "dynamicVerificationPerformed": false,
+  "empiricalScreenPassed": false,
+  "errorMessageFreedByCaller": false,
+  "errorMessageOwner": "status",
+  "factoryHeaderMember": "include/cpu_provider_factory.h",
+  "factoryHeaderSha256": "0de52d129c718c07ee71a16b4953d8d483df019746a11caad77a0650a2f4ed47",
+  "futureProofPrerequisites": [
+    {
+      "id": "fresh-plan-and-checkpoint",
+      "statement": "A later transfer requires a fresh plan and a fresh operator checkpoint."
+    },
+    {
+      "id": "revalidate-identities",
+      "statement": "Revalidate runtime source authority and the archive, library, and dependency-closure digests."
+    },
+    {
+      "id": "revalidate-headers-and-symbols",
+      "statement": "Revalidate both header digests, the versioned CPU symbol, and the absence of every other ExecutionProvider export."
+    },
+    {
+      "id": "bind-recorded-prototype",
+      "statement": "Bind the global symbol with the recorded System V prototype and release a non-null OrtStatus without freeing its message pointer."
+    },
+    {
+      "id": "cpu-only-no-run-proof",
+      "statement": "The future no-Run proof must show the session provider list is only CPUExecutionProvider, must not call Run, and must not load a provider plugin."
+    },
+    {
+      "id": "consumed-attempt-stays-consumed",
+      "statement": "Do not resume attempt fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064."
+    }
+  ],
+  "getApiBaseSymbol": "OrtGetApiBase@@VERS_1.31.1",
+  "headerCommentIsInvocationContract": false,
+  "implementationExecuted": false,
+  "implementationPath": "onnxruntime/core/providers/cpu/cpu_provider_factory.cc",
+  "implementationReturnsNull": true,
+  "implementationSummary": "At source commit 6af1a932e2286d5c58166085d24c68783033edee the function pushes CPUProviderFactoryCreator::Create(use_arena) onto options->provider_factories and returns nullptr. That source was read. It was not executed.",
+  "libraryLoadedByThisContract": false,
+  "linkage": "extern-c",
+  "mechanism": "global-c-export",
+  "neededLibraries": [
+    "ld-linux-x86-64.so.2",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libpthread.so.0",
+    "librt.so.1",
+    "libstdc++.so.6"
+  ],
+  "newAcquisitionPlanCreated": false,
+  "operatorApproval": "not-issued",
+  "optionsOwner": "caller",
+  "ortApiSlotCount": 417,
+  "ortApiVersion": 31,
+  "payloadTransferAuthorized": false,
+  "pointerArgumentsNonnull": true,
+  "productionReady": false,
+  "providersSharedExtracted": false,
+  "providersSharedNeeded": false,
+  "rejectedAlternatives": [
+    {
+      "id": "ort-api-table-slot",
+      "reason": "The pinned C API header defines 417 OrtApi slots and has no member named SessionOptionsAppendExecutionProvider_CPU."
+    },
+    {
+      "id": "generic-append-api",
+      "reason": "OrtApi::SessionOptionsAppendExecutionProvider lists other provider names and says a dedicated function is used when one exists. CPUExecutionProvider is not in that list."
+    },
+    {
+      "id": "version-two-device-append",
+      "reason": "OrtApi::SessionOptionsAppendExecutionProvider_V2 binds caller-selected OrtEpDevice values and is not a CPU-only registration."
+    },
+    {
+      "id": "cpu-default-without-registration",
+      "reason": "The CreateSessionOptions comment says the internal CPU provider is used when no provider function is called. That comment is not the invocation contract for the exported function."
+    },
+    {
+      "id": "cxx-wrapper-as-table-slot",
+      "reason": "The pinned C++ wrapper calls OrtSessionOptionsAppendExecutionProvider_CPU directly. A C++ wrapper is not an OrtApi slot."
+    },
+    {
+      "id": "symbol-without-declaration",
+      "reason": "The exported symbol alone does not prove argument types, calling convention, or ownership. The archive header supplies the declaration."
+    }
+  ],
+  "returnType": "OrtStatusPtr",
+  "reviewStatus": "pending-principal-architect-review",
+  "runInvoked": false,
+  "runProhibited": true,
+  "schemaVersion": "1.0.0",
+  "selectionOutcome": "no-selection",
+  "sessionCreated": false,
+  "sessionId": "intelligence-track-12m",
+  "sourceCommit": "6af1a932e2286d5c58166085d24c68783033edee",
+  "statusOwner": "caller-when-non-null",
+  "statusSuccessValue": "null",
+  "symbolBinding": "GLOBAL",
+  "symbolName": "OrtSessionOptionsAppendExecutionProvider_CPU",
+  "symbolType": "FUNC",
+  "symbolVersion": "VERS_1.31.1",
+  "useArenaNonzeroMeansArena": true,
+  "useArenaZeroMeansArena": false,
+  "versionedSymbol": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1",
+  "visibility": "default",
+  "weightedScore": null
+}

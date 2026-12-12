@@ -9,9 +9,6 @@ from io import StringIO
 from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.restored_source_controlled_acquisition import load_plan
-from patchpilot_intelligence_evals.restored_source_execution import (
-    _CPU_API,
-)
 from patchpilot_intelligence_evals.runtime_source_authority import (
     ARCHIVE_SHA256,
     CLOSURE_DIGEST,
@@ -174,13 +171,18 @@ def test_accepted_review_seals_the_failed_attempt() -> None:
     assert "?" not in serialized
 
 
-def test_executor_provider_check_remains_the_table_member() -> None:
+def test_historical_review_records_the_absent_table_member() -> None:
+    document = load_track12l_implementation_review()
+    provider = document["providerBinding"]
+    assert isinstance(provider, dict)
+    assert provider["expectedTableMember"] == EXPECTED_TABLE_MEMBER
+    assert provider["expectedTableMemberPresent"] is False
+    assert document["executorProviderBindingModified"] is False
     source = (
         repo_root() / "src/patchpilot_intelligence_evals/restored_source_execution.py"
     ).read_text(encoding="utf-8")
-    assert _CPU_API == EXPECTED_TABLE_MEMBER
-    assert '_CPU_API = "SessionOptionsAppendExecutionProvider_CPU"' in source
-    assert "if _CPU_API not in indexes" in source
+    assert "require_cpu_provider_abi" in source
+    assert "if _CPU_API not in indexes" not in source
 
 
 def test_review_validator_does_not_resume_the_attempt() -> None:

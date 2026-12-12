@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12m-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "abiContract": {
+      "additionalProperties": false,
+      "properties": {
+        "callingConvention": {
+          "const": "System V AMD64 C ABI"
+        },
+        "cpuProviderTableMember": {
+          "const": "absent"
+        },
+        "function": {
+          "const": "OrtSessionOptionsAppendExecutionProvider_CPU"
+        },
+        "location": {
+          "const": "global-c-export"
+        },
+        "nonNullStatus": {
+          "const": "caller-owned-error"
+        },
+        "nullStatus": {
+          "const": "success"
+        },
+        "optionsOwner": {
+          "const": "caller"
+        },
+        "ortApiSlotCount": {
+          "const": 417
+        },
+        "ortApiVersion": {
+          "const": 31
+        },
+        "requiredGlobalSymbol": {
+          "const": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1"
+        },
+        "signature": {
+          "const": "OrtStatus* (OrtSessionOptions*, int)"
+        },
+        "statusMessageOwner": {
+          "const": "OrtStatus"
+        },
+        "statusRelease": {
+          "const": "ReleaseStatus"
+        },
+        "useArena": {
+          "const": 1
+        }
+      },
+      "required": [
+        "callingConvention",
+        "cpuProviderTableMember",
+        "function",
+        "location",
+        "nonNullStatus",
+        "nullStatus",
+        "optionsOwner",
+        "ortApiSlotCount",
+        "ortApiVersion",
+        "requiredGlobalSymbol",
+        "signature",
+        "statusMessageOwner",
+        "statusRelease",
+        "useArena"
+      ],
+      "type": "object"
+    },
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records that the Track 12M CPU provider ABI contract is corrected. The mechanism is the global C export OrtSessionOptionsAppendExecutionProvider_CPU. The signature is OrtStatus* (OrtSessionOptions*, int) under the System V AMD64 C ABI. use_arena is 1. A null OrtStatus is success. A non-null OrtStatus is a caller-owned error. Its message stays owned by the status, and ReleaseStatus releases the status. The caller owns OrtSessionOptions. OrtApi version 31 has 417 slots and no CPU provider table member. The required symbol is OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1. Provider binding was not dynamically verified. Runtime source authority stays sealed. This acceptance does not authorize an acquisition plan, operator approval, an attempt, payload transfer, a library load, a graph load, a session, Run, inference, or candidate transfer. The consumed Track 12L attempt stays consumed. selectionOutcome stays no-selection and productionReady stays false."
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "contractDigest": {
+      "const": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66"
+    },
+    "contractReviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "disposition": {
+      "const": "cpu-provider-abi-contract-corrected"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "headerIdentities": {
+      "additionalProperties": false,
+      "properties": {
+        "cpuProviderFactory": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 397
+            },
+            "member": {
+              "const": "include/cpu_provider_factory.h"
+            },
+            "sha256": {
+              "const": "0de52d129c718c07ee71a16b4953d8d483df019746a11caad77a0650a2f4ed47"
+            }
+          },
+          "required": [
+            "bytes",
+            "member",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "onnxruntimeCApi": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 422790
+            },
+            "member": {
+              "const": "include/onnxruntime_c_api.h"
+            },
+            "sha256": {
+              "const": "43d584f596ef66820421317df32a79a95fc1d39ee46cb3971a870c08d8ba4baa"
+            }
+          },
+          "required": [
+            "bytes",
+            "member",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "onnxruntimeCxxInline": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 164869
+            },
+            "member": {
+              "const": "include/onnxruntime_cxx_inline.h"
+            },
+            "sha256": {
+              "const": "908a50414c3f67f32fd556cd16f7779fa78380e12e9d08e44f5e6f66b965a7be"
+            }
+          },
+          "required": [
+            "bytes",
+            "member",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "cpuProviderFactory",
+        "onnxruntimeCApi",
+        "onnxruntimeCxxInline"
+      ],
+      "type": "object"
+    },
+    "historicalPreservation": {
+      "additionalProperties": false,
+      "properties": {
+        "archiveSha256": {
+          "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "candidateQuarantine": {
+          "const": "empty"
+        },
+        "consumedAttemptId": {
+          "const": "fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064"
+        },
+        "dependencyClosure": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "historicalMutation": {
+          "const": false
+        },
+        "historicalReviewDigest": {
+          "const": "00491cb7cd1445862c09302da63eaeaf490e3062ba358573bcf6ca1bda27a8d2"
+        },
+        "librarySha256": {
+          "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+        }
+      },
+      "required": [
+        "archiveSha256",
+        "candidateQuarantine",
+        "consumedAttemptId",
+        "dependencyClosure",
+        "historicalMutation",
+        "historicalReviewDigest",
+        "librarySha256"
+      ],
+      "type": "object"
+    },
+    "mechanism": {
+      "const": "global-c-export"
+    },
+    "newAcquisitionPlanCreated": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "providerBindingDynamicallyVerified": {
+      "const": false
+    },
+    "rejectedAlternatives": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternativeId": {
+              "const": "nonexistent-ortapi-cpu-member"
+            },
+            "statement": {
+              "const": "The nonexistent OrtApi member SessionOptionsAppendExecutionProvider_CPU is not the registration mechanism. The 417-slot table does not contain it."
+            }
+          },
+          "required": [
+            "alternativeId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternativeId": {
+              "const": "generic-provider-append-without-pinned-authority"
+            },
+            "statement": {
+              "const": "Generic provider append without the exact pinned CPU declaration is rejected."
+            }
+          },
+          "required": [
+            "alternativeId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternativeId": {
+              "const": "cuda-provider-registration"
+            },
+            "statement": {
+              "const": "CUDA provider registration is rejected. The binding calls only the CPU export."
+            }
+          },
+          "required": [
+            "alternativeId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternativeId": {
+              "const": "session-options-append-execution-provider-v2"
+            },
+            "statement": {
+              "const": "SessionOptionsAppendExecutionProvider_V2 is a device-selection mechanism and is not this CPU registration."
+            }
+          },
+          "required": [
+            "alternativeId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternativeId": {
+              "const": "silent-fallback-to-another-provider"
+            },
+            "statement": {
+              "const": "Silent fallback to another provider is rejected. Any other ExecutionProvider export fails the contract."
+            }
+          },
+          "required": [
+            "alternativeId",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-12"
+    },
+    "reviewDigest": {
+      "const": "7b3793665e7812a2ed4cd5c8a53b3bc4b827495b62ca7604cd603730cb3f5412"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runtimeSourceAuthoritySealed": {
+      "const": true
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "securityBoundaries": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateTransfer": {
+          "const": false
+        },
+        "cpuExecutionProviderOnly": {
+          "const": true
+        },
+        "customOpLibraries": {
+          "const": false
+        },
+        "gpuProvider": {
+          "const": false
+        },
+        "graphLoaded": {
+          "const": false
+        },
+        "inference": {
+          "const": false
+        },
+        "operatorApprovalIssued": {
+          "const": false
+        },
+        "providerPlugins": {
+          "const": false
+        },
+        "runInvoked": {
+          "const": false
+        },
+        "runtimeLibraryLoaded": {
+          "const": false
+        },
+        "sessionCreated": {
+          "const": false
+        }
+      },
+      "required": [
+        "candidateTransfer",
+        "cpuExecutionProviderOnly",
+        "customOpLibraries",
+        "gpuProvider",
+        "graphLoaded",
+        "inference",
+        "operatorApprovalIssued",
+        "providerPlugins",
+        "runInvoked",
+        "runtimeLibraryLoaded",
+        "sessionCreated"
+      ],
+      "type": "object"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12m"
+    },
+    "sourceImplementation": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "compiled": {
+          "const": false
+        },
+        "creates": {
+          "const": "CPUProviderFactoryCreator::Create(use_arena)"
+        },
+        "executed": {
+          "const": false
+        },
+        "path": {
+          "const": "onnxruntime/core/providers/cpu/cpu_provider_factory.cc"
+        },
+        "returnsNullptr": {
+          "const": true
+        }
+      },
+      "required": [
+        "commit",
+        "compiled",
+        "creates",
+        "executed",
+        "path",
+        "returnsNullptr"
+      ],
+      "type": "object"
+    },
+    "verdict": {
+      "const": "CPU PROVIDER ABI CONTRACT CORRECTED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "abiContract",
+    "acquisitionAuthorized",
+    "attemptId",
+    "authorizedScope",
+    "calibrationStatus",
+    "candidateExecuted",
+    "comparisonWinner",
+    "contractDigest",
+    "contractReviewStatus",
+    "disposition",
+    "empiricalScreenPassed",
+    "headerIdentities",
+    "historicalPreservation",
+    "mechanism",
+    "newAcquisitionPlanCreated",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "providerBindingDynamicallyVerified",
+    "rejectedAlternatives",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "runtimeSourceAuthoritySealed",
+    "schemaVersion",
+    "securityBoundaries",
+    "selectionOutcome",
+    "sessionId",
+    "sourceImplementation",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12M implementation review",
+  "type": "object"
+}
