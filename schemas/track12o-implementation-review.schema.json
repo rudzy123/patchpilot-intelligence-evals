@@ -1,0 +1,1195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12o-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "authorizedScope": {
+      "const": "This acceptance records that the Track 12O candidate inventory canonicalization contract is corrected. Inventory equality is equality of normalized relative-path sets and their bound file attributes. Duplicate paths are rejected before mapping. Missing, unexpected, and substituted paths are rejected. Exact regular files are required. Symlink, hardlink, FIFO, socket, device, traversal, and unsafe path objects are rejected. File size comes from fstat. SHA-256 is streamed. The canonical-template digest is verified where required. Files without an upstream digest keep mandatory local SHA-256 evidence. Filesystem order, plan order, and transfer order are not identity. Canonical serialization stays deterministic. A failed inventory check blocks graph inspection, sealing, and promotion. A case-collision diagnostic is the deterministically sorted pair of conflicting paths. The failure code stays case-collision. Both acquisition executors call the shared verifier verify_transferred_inventory. The consumed Track 12N attempt stays consumed and its inventory gate stays failed. This acceptance does not authorize a new plan, a new attempt, operator approval, payload transfer, graph inspection, a session, Run, a verification seal, or promotion. selectionOutcome stays no-selection and productionReady stays false."
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "caseCollisionDiagnostic": {
+      "const": "deterministically-sorted-pair"
+    },
+    "caseCollisionFailureCode": {
+      "const": "case-collision"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "contractDigest": {
+      "const": "dfeeadd3731afd99363b4407213d24064057cbde150b037756e178800f07504f"
+    },
+    "contractReviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "contractVersion": {
+      "const": "candidate-inventory-canonicalization-1.0.0"
+    },
+    "disposition": {
+      "const": "inventory-canonicalization-contract-corrected"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executorIntegration": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "definesVerifier": {
+              "const": false
+            },
+            "module": {
+              "const": "corrected_abi_execution.py"
+            },
+            "sharedVerifier": {
+              "const": "verify_transferred_inventory"
+            }
+          },
+          "required": [
+            "definesVerifier",
+            "module",
+            "sharedVerifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "definesVerifier": {
+              "const": false
+            },
+            "module": {
+              "const": "restored_source_execution.py"
+            },
+            "sharedVerifier": {
+              "const": "verify_transferred_inventory"
+            }
+          },
+          "required": [
+            "definesVerifier",
+            "module",
+            "sharedVerifier"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "historicalInventoryGate": {
+      "const": "failed"
+    },
+    "historicalPreservation": {
+      "additionalProperties": false,
+      "properties": {
+        "candidatePayloadTransferred": {
+          "const": false
+        },
+        "checkpointDigest": {
+          "const": "082f721cd2b9a147f6fcd25a6fef3a6b29b2d4968b53a4a478d560fd5932be39"
+        },
+        "checkpointDigestUnchanged": {
+          "const": true
+        },
+        "historicalCheckpointChanged": {
+          "const": false
+        },
+        "historicalInventoryGate": {
+          "const": "failed"
+        },
+        "historicalPlanChanged": {
+          "const": false
+        },
+        "historicalProvenanceChanged": {
+          "const": false
+        },
+        "historicalReviewChanged": {
+          "const": false
+        },
+        "historicalReviewDigest": {
+          "const": "92d553cd71875ed3ebe408822c631e3e42ac80ab0f9f82a345a8c5bd9ce31b35"
+        },
+        "localAttemptRecordChanged": {
+          "const": false
+        },
+        "planDigest": {
+          "const": "bc018bce723e58adf1f417c2dc61e241717e6ac10c5b732a734dbb9386e0e0f1"
+        },
+        "planDigestUnchanged": {
+          "const": true
+        },
+        "preservedPayloadsChmodded": {
+          "const": false
+        },
+        "preservedPayloadsCleaned": {
+          "const": false
+        },
+        "preservedPayloadsHashed": {
+          "const": false
+        },
+        "preservedPayloadsModified": {
+          "const": false
+        },
+        "preservedPayloadsMoved": {
+          "const": false
+        },
+        "preservedPayloadsOpened": {
+          "const": false
+        },
+        "runtimePayloadTransferred": {
+          "const": false
+        },
+        "track12nAttemptConsumed": {
+          "const": true
+        },
+        "track12nAttemptId": {
+          "const": "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
+        }
+      },
+      "required": [
+        "candidatePayloadTransferred",
+        "checkpointDigest",
+        "checkpointDigestUnchanged",
+        "historicalCheckpointChanged",
+        "historicalInventoryGate",
+        "historicalPlanChanged",
+        "historicalProvenanceChanged",
+        "historicalReviewChanged",
+        "historicalReviewDigest",
+        "localAttemptRecordChanged",
+        "planDigest",
+        "planDigestUnchanged",
+        "preservedPayloadsChmodded",
+        "preservedPayloadsCleaned",
+        "preservedPayloadsHashed",
+        "preservedPayloadsModified",
+        "preservedPayloadsMoved",
+        "preservedPayloadsOpened",
+        "runtimePayloadTransferred",
+        "track12nAttemptConsumed",
+        "track12nAttemptId"
+      ],
+      "type": "object"
+    },
+    "inventoryInvariant": {
+      "items": false,
+      "maxItems": 12,
+      "minItems": 12,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "path-set-equality"
+            },
+            "statement": {
+              "const": "Expected and observed normalized relative-path sets must match."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "duplicate-rejection"
+            },
+            "statement": {
+              "const": "Duplicate expected and observed paths are rejected before mapping."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "missing-unexpected-substituted"
+            },
+            "statement": {
+              "const": "Missing, unexpected, and substituted paths are rejected."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "regular-file"
+            },
+            "statement": {
+              "const": "Exact regular-file type is mandatory."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "unsafe-objects"
+            },
+            "statement": {
+              "const": "Symlink, hardlink, FIFO, socket, device, traversal, and unsafe path objects are rejected."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "fstat-size"
+            },
+            "statement": {
+              "const": "File size is verified through fstat."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "streamed-sha256"
+            },
+            "statement": {
+              "const": "SHA-256 is streamed."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "template-digest"
+            },
+            "statement": {
+              "const": "The canonical-template digest is verified where required."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "local-sha256-evidence"
+            },
+            "statement": {
+              "const": "Files without an upstream digest retain mandatory local SHA-256 evidence."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "order-is-not-identity"
+            },
+            "statement": {
+              "const": "Filesystem order, plan order, and transfer order do not determine identity."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "deterministic-serialization"
+            },
+            "statement": {
+              "const": "Canonical serialization remains deterministic."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "invariantId": {
+              "const": "fail-closed-downstream"
+            },
+            "statement": {
+              "const": "A failed inventory check blocks graph inspection, sealing, and promotion."
+            }
+          },
+          "required": [
+            "invariantId",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "newAcquisitionPlanCreated": {
+      "const": false
+    },
+    "newAttemptIssued": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "pathNormalizationPolicy": {
+      "const": "verification-seal.check_relative_name"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "providerBindingDynamicallyVerified": {
+      "const": false
+    },
+    "regressionMatrix": {
+      "items": false,
+      "maxItems": 25,
+      "minItems": 25,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "pass"
+            },
+            "observed": {
+              "const": "inventory-membership-passed and complete-inventory-verification-passed"
+            },
+            "scenarioId": {
+              "const": "original-plan-order"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "pass"
+            },
+            "observed": {
+              "const": "same-canonical-evidence"
+            },
+            "scenarioId": {
+              "const": "reverse-order"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": "seed 20261218"
+            },
+            "expected": {
+              "const": "pass"
+            },
+            "observed": {
+              "const": "same-canonical-evidence"
+            },
+            "scenarioId": {
+              "const": "shuffled-order"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "pass"
+            },
+            "observed": {
+              "const": "canonical names are the sorted path list"
+            },
+            "scenarioId": {
+              "const": "reverse-directory-creation-order"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "identical"
+            },
+            "observed": {
+              "const": "one SHA-256 across those orders"
+            },
+            "scenarioId": {
+              "const": "stable-canonical-digest"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "duplicate-expected-path and duplicate-observed-path"
+            },
+            "scenarioId": {
+              "const": "duplicate-paths"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "missing-path and unexpected-path"
+            },
+            "scenarioId": {
+              "const": "missing-and-unexpected-files"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "inventory-mismatch"
+            },
+            "scenarioId": {
+              "const": "same-count-substitution"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "size-mismatch"
+            },
+            "scenarioId": {
+              "const": "wrong-size"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "upstream-identity-mismatch, template-mismatch, and local-digest-mismatch"
+            },
+            "scenarioId": {
+              "const": "wrong-sha256"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "symlink and dangling-symlink"
+            },
+            "scenarioId": {
+              "const": "live-and-dangling-symlinks"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "symlink"
+            },
+            "scenarioId": {
+              "const": "directory-symlink-escape"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "directory"
+            },
+            "scenarioId": {
+              "const": "unexpected-directory"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "fifo"
+            },
+            "scenarioId": {
+              "const": "fifo"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "socket"
+            },
+            "scenarioId": {
+              "const": "socket"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "hard-link-uniqueness"
+            },
+            "scenarioId": {
+              "const": "hardlink"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "path-traversal"
+            },
+            "scenarioId": {
+              "const": "traversal"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "path-traversal"
+            },
+            "scenarioId": {
+              "const": "duplicate-separators"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "path-traversal"
+            },
+            "scenarioId": {
+              "const": "dot-segments"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "absolute-path"
+            },
+            "scenarioId": {
+              "const": "absolute-paths"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "path-traversal"
+            },
+            "scenarioId": {
+              "const": "backslashes"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "path-traversal"
+            },
+            "scenarioId": {
+              "const": "nul"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": "deterministically-sorted-pair"
+            },
+            "expected": {
+              "const": "reject"
+            },
+            "observed": {
+              "const": "case-collision"
+            },
+            "scenarioId": {
+              "const": "case-folded-collisions"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": ""
+            },
+            "expected": {
+              "const": "blocked"
+            },
+            "observed": {
+              "const": "graph, seal, and promotion not reached"
+            },
+            "scenarioId": {
+              "const": "downstream-fail-closed"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "const": "errno 1 Operation not permitted"
+            },
+            "expected": {
+              "const": "reject-when-the-platform-permits-a-node"
+            },
+            "observed": {
+              "const": "skipped"
+            },
+            "scenarioId": {
+              "const": "device-node"
+            },
+            "status": {
+              "const": "skipped"
+            }
+          },
+          "required": [
+            "detail",
+            "expected",
+            "observed",
+            "scenarioId",
+            "status"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-18"
+    },
+    "reviewDigest": {
+      "const": "dac02afeba7635bae91d55e5e0aae9cabe15a194322485b0e6118cf1950167e6"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12o"
+    },
+    "sharedVerifier": {
+      "const": "verify_transferred_inventory"
+    },
+    "track12nAttemptConsumed": {
+      "const": true
+    },
+    "track12nAttemptId": {
+      "const": "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
+    },
+    "track12nReviewDigest": {
+      "const": "92d553cd71875ed3ebe408822c631e3e42ac80ab0f9f82a345a8c5bd9ce31b35"
+    },
+    "verdict": {
+      "const": "INVENTORY CANONICALIZATION CONTRACT CORRECTED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "authorizedScope",
+    "calibrationStatus",
+    "candidateExecuted",
+    "caseCollisionDiagnostic",
+    "caseCollisionFailureCode",
+    "comparisonWinner",
+    "contractDigest",
+    "contractReviewStatus",
+    "contractVersion",
+    "disposition",
+    "empiricalScreenPassed",
+    "executorIntegration",
+    "historicalInventoryGate",
+    "historicalPreservation",
+    "inventoryInvariant",
+    "newAcquisitionPlanCreated",
+    "newAttemptIssued",
+    "operatorApproval",
+    "pathNormalizationPolicy",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "providerBindingDynamicallyVerified",
+    "regressionMatrix",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "sharedVerifier",
+    "track12nAttemptConsumed",
+    "track12nAttemptId",
+    "track12nReviewDigest",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12O implementation review",
+  "type": "object"
+}

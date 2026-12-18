@@ -584,6 +584,8 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "corrected-abi-acquisition-plan-validation",
         "corrected-abi-preflight-validation",
         "track12n-implementation-review-validation",
+        "candidate-inventory-canonicalization-validation",
+        "track12o-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -839,6 +841,12 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "track12n-implementation-review-validation"
     )
     assert contracts.index("track12n-implementation-review-validation") < contracts.index(
+        "candidate-inventory-canonicalization-validation"
+    )
+    assert contracts.index("candidate-inventory-canonicalization-validation") < contracts.index(
+        "track12o-implementation-review-validation"
+    )
+    assert contracts.index("track12o-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(
