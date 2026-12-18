@@ -465,6 +465,12 @@ jobs:
           uv run patchpilot-evals cpu-provider-abi-validation
           uv run patchpilot-evals track12m-implementation-review-validation
 
+      - name: Validate the corrected-ABI acquisition records
+        run: |
+          uv run patchpilot-evals corrected-abi-acquisition-plan-validation
+          uv run patchpilot-evals corrected-abi-preflight-validation
+          uv run patchpilot-evals track12n-implementation-review-validation
+
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
 

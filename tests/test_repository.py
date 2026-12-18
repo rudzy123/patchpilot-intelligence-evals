@@ -265,6 +265,11 @@ _DOCUMENTS = (
     "docs/execution-records/intelligence-track-12m.md",
     "docs/architecture/cpu-provider-abi-contract.md",
     "docs/provenance/track12m-implementation-review.md",
+    "docs/specs/intelligence-track-12n.md",
+    "docs/execution-records/intelligence-track-12n.md",
+    "docs/architecture/corrected-abi-controlled-acquisition.md",
+    "docs/operations/track12n-controlled-acquisition.md",
+    "docs/provenance/track12n-implementation-review.md",
 )
 
 
@@ -558,6 +563,9 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals track12l-implementation-review-validation",
         "uv run patchpilot-evals cpu-provider-abi-validation",
         "uv run patchpilot-evals track12m-implementation-review-validation",
+        "uv run patchpilot-evals corrected-abi-acquisition-plan-validation",
+        "uv run patchpilot-evals corrected-abi-preflight-validation",
+        "uv run patchpilot-evals track12n-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -659,6 +667,9 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals track12l-implementation-review-validation",
         "uv run patchpilot-evals cpu-provider-abi-validation",
         "uv run patchpilot-evals track12m-implementation-review-validation",
+        "uv run patchpilot-evals corrected-abi-acquisition-plan-validation",
+        "uv run patchpilot-evals corrected-abi-preflight-validation",
+        "uv run patchpilot-evals track12n-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -923,6 +934,11 @@ def test_help_lists_commands() -> None:
     assert "track12l-implementation-review-validation" in text
     assert "cpu-provider-abi-validation" in text
     assert "track12m-implementation-review-validation" in text
+    assert "corrected-abi-acquisition-plan-validation" in text
+    assert "corrected-abi-preflight-validation" in text
+    assert "track12n-implementation-review-validation" in text
+    assert "corrected-abi-host-preflight" in text
+    assert "corrected-abi-acquire" in text
     assert "restored-source-host-preflight" in text
     assert "corrected-acquisition-host-preflight" in text
     assert "track12e-host-preflight" in text
