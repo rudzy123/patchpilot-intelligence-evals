@@ -36,6 +36,11 @@ from patchpilot_intelligence_evals.acquisition_route_policy import (
     is_revisit,
     remember,
 )
+from patchpilot_intelligence_evals.candidate_inventory_verification import (
+    InventoryVerificationError,
+    executor_failure_code,
+    verify_transferred_inventory,
+)
 from patchpilot_intelligence_evals.cgroup_memory import ScopeSampler
 from patchpilot_intelligence_evals.corpus import canonical_dumps, sha256_text
 from patchpilot_intelligence_evals.corrected_acquisition_preflight import (
@@ -754,13 +759,15 @@ def _transfer_candidate(
         if destination.suffix == ".json":
             _parse_json(destination)
         records.append(_file_record(destination, quarantine, digest))
-    names = [str(item["path"]) for item in plan["files"]]
-    if [row["path"] for row in records] != names:
-        raise ExecutionError("inventory-mismatch")
-    if sum(int(row["bytes"]) for row in records) != int(plan["logicalBytes"]):
-        raise ExecutionError("inventory-mismatch")
-    if _regular_files(quarantine) != names:
-        raise ExecutionError("inventory-mismatch")
+    try:
+        verify_transferred_inventory(
+            quarantine,
+            plan["files"],
+            records,
+            int(plan["logicalBytes"]),
+        )
+    except InventoryVerificationError as exc:
+        raise ExecutionError(executor_failure_code(exc.code)) from exc
     _ = classes
     return records
 
@@ -1290,25 +1297,6 @@ def _rehash(rows: Sequence[Mapping[str, Any]], root: Path) -> None:
         path = root.joinpath(*str(row["path"]).split("/"))
         if _hash_file(path) != row["sha256"] or path.stat().st_size != int(row["bytes"]):
             raise ExecutionError("local-digest-mismatch")
-
-
-def _regular_files(root: Path) -> list[str]:
-    found: list[str] = []
-    for path in sorted(root.rglob("*")):
-        if path.is_symlink() or path.is_dir():
-            if path.is_symlink():
-                raise ExecutionError("unexpected-file")
-            continue
-        if (
-            not path.is_file()
-            or stat.S_ISCHR(path.stat().st_mode)
-            or stat.S_ISBLK(path.stat().st_mode)
-        ):
-            raise ExecutionError("unexpected-file")
-        if stat.S_ISFIFO(path.stat().st_mode) or stat.S_ISSOCK(path.stat().st_mode):
-            raise ExecutionError("unexpected-file")
-        found.append(path.relative_to(root).as_posix())
-    return found
 
 
 def _file_projection(row: Mapping[str, Any]) -> dict[str, Any]:

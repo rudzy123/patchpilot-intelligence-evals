@@ -199,16 +199,18 @@ def test_accepted_review_seals_the_inventory_failure() -> None:
     assert "?" not in serialized
 
 
-def test_inventory_comparator_remains_order_sensitive() -> None:
+def test_historical_review_keeps_the_failed_inventory_gate() -> None:
     document = load_track12n_implementation_review()
     assert document["executorInventoryComparatorModified"] is False
     assert document["failedCheckBypassed"] is False
     assert document["inventoryDefect"]["inventoryVerificationGate"] == "failed"
+    assert document["inventoryDefect"]["inventoryOrderingComparison"] == "failed"
     source = (
         repo_root() / "src/patchpilot_intelligence_evals/corrected_abi_execution.py"
     ).read_text(encoding="utf-8")
-    assert "if _regular_files(quarantine) != names:" in source
-    assert 'for path in sorted(root.rglob("*")):' in source
+    assert "verify_transferred_inventory(" in source
+    assert "if _regular_files(quarantine) != names:" not in source
+    assert 'for path in sorted(root.rglob("*")):' not in source
     review = (
         repo_root() / "src/patchpilot_intelligence_evals/track12n_implementation_review.py"
     ).read_text(encoding="utf-8")

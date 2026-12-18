@@ -363,6 +363,9 @@ TRACK12N_SCHEMA_NAMES: tuple[str, ...] = (
     "track12n-implementation-review",
 )
 
+# Track 12O inventory canonicalization. Validators do not transfer a payload or call Run.
+TRACK12O_SCHEMA_NAMES: tuple[str, ...] = ("track12o-implementation-review",)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -449,6 +452,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12L_SCHEMA_NAMES
     + TRACK12M_SCHEMA_NAMES
     + TRACK12N_SCHEMA_NAMES
+    + TRACK12O_SCHEMA_NAMES
 )
 
 

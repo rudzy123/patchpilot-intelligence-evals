@@ -43,6 +43,18 @@ from patchpilot_intelligence_evals.candidate_format_resolution import (
     FormatResolutionError,
     load_format_resolution,
 )
+from patchpilot_intelligence_evals.candidate_inventory_cli import (
+    VALIDATION as INVENTORY_CANONICALIZATION_VALIDATION,
+)
+from patchpilot_intelligence_evals.candidate_inventory_cli import (
+    handle as handle_inventory_canonicalization,
+)
+from patchpilot_intelligence_evals.candidate_inventory_cli import (
+    register as register_inventory_canonicalization,
+)
+from patchpilot_intelligence_evals.candidate_inventory_verification import (
+    InventoryVerificationError,
+)
 from patchpilot_intelligence_evals.candidate_manifest import ManifestError, load_manifest
 from patchpilot_intelligence_evals.candidate_staging import CandidateStagingError
 from patchpilot_intelligence_evals.comparison import compare_results
@@ -449,6 +461,14 @@ from patchpilot_intelligence_evals.track12n_review_cli import (
 )
 from patchpilot_intelligence_evals.track12n_review_cli import handle as handle_track12n_review
 from patchpilot_intelligence_evals.track12n_review_cli import register as register_track12n_review
+from patchpilot_intelligence_evals.track12o_implementation_review import (
+    ReviewError as Track12OReviewError,
+)
+from patchpilot_intelligence_evals.track12o_review_cli import (
+    VALIDATION as TRACK12O_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12o_review_cli import handle as handle_track12o_review
+from patchpilot_intelligence_evals.track12o_review_cli import register as register_track12o_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -605,6 +625,8 @@ def _parser() -> argparse.ArgumentParser:
     register_track12n(commands)
     register_track12n_acquire(commands)
     register_track12n_review(commands)
+    register_inventory_canonicalization(commands)
+    register_track12o_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -764,6 +786,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_track12n(args.command, args))
             if args.command in TRACK12N_REVIEW_VALIDATION:
                 return _summary(handle_track12n_review(args.command, args))
+            if args.command in INVENTORY_CANONICALIZATION_VALIDATION:
+                return _summary(handle_inventory_canonicalization(args.command, args))
+            if args.command in TRACK12O_REVIEW_VALIDATION:
+                return _summary(handle_track12o_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1647,6 +1673,8 @@ def main(argv: list[str] | None = None) -> int:
         CpuProviderAbiError,
         Track12MReviewError,
         Track12NReviewError,
+        Track12OReviewError,
+        InventoryVerificationError,
         CorrectedPreflightError,
         RestoredPlanError,
         RestoredPreflightError,
