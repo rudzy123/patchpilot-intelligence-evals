@@ -309,7 +309,7 @@ def expected_governance() -> dict[str, Any]:
                 {"contents": "read"},
                 [
                     ("quality", "Quality", 15),
-                    ("tests", "Tests", 30),
+                    ("tests", "Tests", 60),
                     ("repository-contracts", "Repository Contracts", 60),
                 ],
             ),

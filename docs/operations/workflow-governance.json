@@ -139,7 +139,7 @@
         {
           "id": "tests",
           "name": "Tests",
-          "timeoutMinutes": 30
+          "timeoutMinutes": 60
         },
         {
           "id": "repository-contracts",

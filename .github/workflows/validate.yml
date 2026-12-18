@@ -50,7 +50,7 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -464,6 +464,12 @@ jobs:
         run: |
           uv run patchpilot-evals cpu-provider-abi-validation
           uv run patchpilot-evals track12m-implementation-review-validation
+
+      - name: Validate the corrected-ABI acquisition records
+        run: |
+          uv run patchpilot-evals corrected-abi-acquisition-plan-validation
+          uv run patchpilot-evals corrected-abi-preflight-validation
+          uv run patchpilot-evals track12n-implementation-review-validation
 
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation

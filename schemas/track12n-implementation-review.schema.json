@@ -1,0 +1,1388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:track12n-implementation-review:v1",
+  "additionalProperties": false,
+  "properties": {
+    "abiContractDigest": {
+      "const": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66"
+    },
+    "acceptedBodyBytes": {
+      "const": 2865853878
+    },
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "acquisitionDisposition": {
+      "const": "candidate-acquisition-failed"
+    },
+    "approvalBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "abiContractDigest": {
+          "const": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66"
+        },
+        "approvalTime": {
+          "const": "2026-12-18T11:37:00Z"
+        },
+        "approver": {
+          "const": "Rudolf Musika"
+        },
+        "binding": {
+          "const": "valid"
+        },
+        "checkpointDigest": {
+          "const": "082f721cd2b9a147f6fcd25a6fef3a6b29b2d4968b53a4a478d560fd5932be39"
+        },
+        "checkpointRewritten": {
+          "const": false
+        },
+        "committedPlanOperatorApproval": {
+          "const": "not-issued"
+        },
+        "evidenceManifestDigest": {
+          "const": "772db7997acf3baf989304534259b290be34cc881af5787032d22c23ddc5a9b0"
+        },
+        "evidenceSetDigest": {
+          "const": "0f4d521ad1f159559a9750be99a41a8d6f8f1729ebc03fda0ad943fe4a56608d"
+        },
+        "identityDigest": {
+          "const": "e28fad238542ab0204b7faac0db44b64235f5a492170f4cd7662d90c95886500"
+        },
+        "inventoryDigest": {
+          "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+        },
+        "payloadManifestDigest": {
+          "const": "82bfcbbd039195f8e92980c55233c7a34033eb300ea1703c44972f34b6c794cd"
+        },
+        "planDigest": {
+          "const": "bc018bce723e58adf1f417c2dc61e241717e6ac10c5b732a734dbb9386e0e0f1"
+        },
+        "principalArchitectCheckpointReview": {
+          "const": "approved"
+        },
+        "routeObservationDigest": {
+          "const": "095bf36fc25f0f6e4a34eb01b2a88c5c214bcc70a75a0d5db23e1375008a8deb"
+        },
+        "singleUse": {
+          "const": true
+        },
+        "sourceAuthorityDigest": {
+          "const": "4fc336e6466ca4abb3bcbb4b4032d85a4598ccc36ba503aedb6c292feb816bc8"
+        }
+      },
+      "required": [
+        "abiContractDigest",
+        "approvalTime",
+        "approver",
+        "binding",
+        "checkpointDigest",
+        "checkpointRewritten",
+        "committedPlanOperatorApproval",
+        "evidenceManifestDigest",
+        "evidenceSetDigest",
+        "identityDigest",
+        "inventoryDigest",
+        "payloadManifestDigest",
+        "planDigest",
+        "principalArchitectCheckpointReview",
+        "routeObservationDigest",
+        "singleUse",
+        "sourceAuthorityDigest"
+      ],
+      "type": "object"
+    },
+    "archiveEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "archiveBytes": {
+          "const": 11413655
+        },
+        "archiveName": {
+          "const": "onnxruntime-linux-x64-1.31.1.tgz"
+        },
+        "bytesAccepted": {
+          "const": 11413655
+        },
+        "classification": {
+          "const": "verified-digest-match"
+        },
+        "corrupt": {
+          "const": false
+        },
+        "incompatible": {
+          "const": false
+        },
+        "sha256": {
+          "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+        },
+        "sha256Status": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "archiveBytes",
+        "archiveName",
+        "bytesAccepted",
+        "classification",
+        "corrupt",
+        "incompatible",
+        "sha256",
+        "sha256Status"
+      ],
+      "type": "object"
+    },
+    "artifactCorruption": {
+      "const": false
+    },
+    "attemptConsumed": {
+      "const": true
+    },
+    "attemptId": {
+      "const": "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
+    },
+    "attemptPhase": {
+      "const": "candidate"
+    },
+    "attemptResumable": {
+      "const": false
+    },
+    "attemptReuseAuthorized": {
+      "const": false
+    },
+    "attemptState": {
+      "const": "transfer-rejected"
+    },
+    "authorizedScope": {
+      "const": "This acceptance records that the Track 12N candidate acquisition failed. The failure code is inventory-mismatch. The approved attempt is consumed and is not resumable. The runtime archive, runtime library, and dependency closure match their sealed identities. The corrected CPU ABI static check passed. Dynamic provider binding was not verified. All eight candidate files match their expected sizes and SHA-256 identities. Inventory membership is consistent with the expected paths. The executor compared a sorted filesystem directory walk with the plan file order and rejected that comparison. The sorted walk equals the sorted plan paths. No unexpected file or symlink was reported. This is an inventory-ordering implementation defect. It is not evidence of artifact corruption. This acceptance does not mark the inventory verification gate passed, does not modify the inventory comparator, does not bypass the failed check, does not resume the consumed attempt, does not authorize another transfer, does not load a graph, does not create a session, does not call Run, does not issue a verification seal, does not promote either artifact, does not select a candidate, and does not mark production ready."
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "candidateFiles": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 300023
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx"
+            },
+            "sha256": {
+              "const": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2842501120
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            "sha256": {
+              "const": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 11574059
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer.json"
+            },
+            "sha256": {
+              "const": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "sha256"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 56919
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "tokenizer_config.json"
+            },
+            "sha256": {
+              "const": "0f0673f9fa75dec75a5a4355187a9b5da6a07416cfd9f2b3b39e2a7f0d8d59d6"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 5575
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "chat_template.jinja"
+            },
+            "sha256": {
+              "const": "6f8839eb2d251bfcd822dd9381cab97607e488ba4d18fbbb40560bf506e2a9ec"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "canonical-template-digest"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2056
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "config.json"
+            },
+            "sha256": {
+              "const": "785178cae2140c0fe64dd7cf1f8ddb12c79f180661643ed6f08900960f261745"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 289
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "special_tokens_map.json"
+            },
+            "sha256": {
+              "const": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 182
+            },
+            "localDigestRecorded": {
+              "const": true
+            },
+            "path": {
+              "const": "generation_config.json"
+            },
+            "sha256": {
+              "const": "3458d62b3f9654f4bbe285223b0f4e5a1e67cae61c92bb6aeaadf04468bf9e01"
+            },
+            "sha256Status": {
+              "const": "matched"
+            },
+            "sizeStatus": {
+              "const": "matched"
+            },
+            "upstreamIdentity": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "bytes",
+            "localDigestRecorded",
+            "path",
+            "sha256",
+            "sha256Status",
+            "sizeStatus",
+            "upstreamIdentity"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "candidateLogicalBytes": {
+      "const": 2854440223
+    },
+    "candidateVerificationSeal": {
+      "const": "not-issued"
+    },
+    "checkpointDigest": {
+      "const": "082f721cd2b9a147f6fcd25a6fef3a6b29b2d4968b53a4a478d560fd5932be39"
+    },
+    "checkpointReview": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewDate": {
+          "const": "2026-12-18"
+        },
+        "status": {
+          "const": "approved"
+        },
+        "verdict": {
+          "const": "APPROVED FOR EXPLICIT OPERATOR AUTHORIZATION"
+        }
+      },
+      "required": [
+        "reviewDate",
+        "status",
+        "verdict"
+      ],
+      "type": "object"
+    },
+    "closeoutDigest": {
+      "const": "not-issued"
+    },
+    "committedPlanDisposition": {
+      "const": "corrected-abi-acquisition-plan-sealed-awaiting-operator-approval"
+    },
+    "committedPlanOperatorApproval": {
+      "const": "not-issued"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "consumedAttemptReusable": {
+      "const": false
+    },
+    "corrections": {
+      "items": false,
+      "maxItems": 12,
+      "minItems": 12,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "compare-membership-independent-of-order"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Compare inventory membership independently of enumeration order."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "reject-duplicate-relative-paths"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Reject duplicate relative paths."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "reject-unexpected-paths"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Reject unexpected paths."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "reject-missing-paths"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Reject missing paths."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "validate-exact-file-types"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Validate exact file types."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "validate-exact-sizes"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Validate exact sizes."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "validate-exact-sha256"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Validate exact SHA-256 values."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "reject-symlink-and-path-traversal"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Reject symlink and path traversal."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "canonical-ordering-for-serialization-only"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Use deterministic canonical ordering only for serialization."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "preserve-sealed-plan-identity"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Preserve the sealed acquisition-plan identity."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "synthetic-shuffled-order-regression-tests"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Provide synthetic shuffled-order regression tests."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedInTrack12n": {
+              "const": false
+            },
+            "authorizesAttemptReuse": {
+              "const": false
+            },
+            "correctionId": {
+              "const": "fresh-plan-and-checkpoint"
+            },
+            "performed": {
+              "const": false
+            },
+            "statement": {
+              "const": "Require a fresh plan and a fresh operator checkpoint before any new transfer. The correction does not authorize reuse of the consumed attempt."
+            }
+          },
+          "required": [
+            "appliedInTrack12n",
+            "authorizesAttemptReuse",
+            "correctionId",
+            "performed",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "cpuAbiStaticCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "cApiHeaderSha256": {
+          "const": "43d584f596ef66820421317df32a79a95fc1d39ee46cb3971a870c08d8ba4baa"
+        },
+        "cApiHeaderStatus": {
+          "const": "matched"
+        },
+        "contractDigest": {
+          "const": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66"
+        },
+        "cxxInlineHeaderExecutorGate": {
+          "const": false
+        },
+        "cxxInlineHeaderSha256": {
+          "const": "908a50414c3f67f32fd556cd16f7779fa78380e12e9d08e44f5e6f66b965a7be"
+        },
+        "cxxInlineHeaderStatus": {
+          "const": "matched"
+        },
+        "dynamicProviderBindingVerified": {
+          "const": false
+        },
+        "factoryHeaderSha256": {
+          "const": "0de52d129c718c07ee71a16b4953d8d483df019746a11caad77a0650a2f4ed47"
+        },
+        "factoryHeaderStatus": {
+          "const": "matched"
+        },
+        "result": {
+          "const": "passed"
+        },
+        "sandboxLaunched": {
+          "const": false
+        },
+        "symbol": {
+          "const": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1"
+        },
+        "symbolStatus": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "cApiHeaderSha256",
+        "cApiHeaderStatus",
+        "contractDigest",
+        "cxxInlineHeaderExecutorGate",
+        "cxxInlineHeaderSha256",
+        "cxxInlineHeaderStatus",
+        "dynamicProviderBindingVerified",
+        "factoryHeaderSha256",
+        "factoryHeaderStatus",
+        "result",
+        "sandboxLaunched",
+        "symbol",
+        "symbolStatus"
+      ],
+      "type": "object"
+    },
+    "decidingGate": {
+      "const": "inventory-mismatch"
+    },
+    "dependencyClosure": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "matched"
+        },
+        "closureDigest": {
+          "const": "7e86fd24935ac651811ab4ae7d00e471369109843fb947a2dfa9f5a5905b82dd"
+        },
+        "reachedByExecutor": {
+          "const": true
+        },
+        "status": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "classification",
+        "closureDigest",
+        "reachedByExecutor",
+        "status"
+      ],
+      "type": "object"
+    },
+    "distinctions": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "verified-runtime-bytes"
+            },
+            "statement": {
+              "const": "The runtime archive, the extracted library, and the dependency closure match their sealed identities. The corrected CPU ABI static check passed. Dynamic provider binding was not verified."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "verified-candidate-byte-identities"
+            },
+            "statement": {
+              "const": "The quarantine contains the eight expected regular files. Every expected size matches. Every expected SHA-256 matches. No unexpected file or symlink was reported."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "inventory-ordering-implementation-defect"
+            },
+            "statement": {
+              "const": "The directory walk was sorted and the plan inventory retained its original order. Comparing those sequences produced inventory-mismatch. The observed sorted paths equal the sorted expected paths. The inventory verification gate stays failed."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distinctionId": {
+              "const": "failed-acquisition-attempt"
+            },
+            "statement": {
+              "const": "The approved attempt is consumed in state transfer-rejected. It must not be resumed. Graph inspection, external-data confinement, session creation, Run, seals, and promotion did not occur."
+            }
+          },
+          "required": [
+            "distinctionId",
+            "statement"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "dynamicProviderBindingVerified": {
+      "const": false
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "executorInventoryComparatorModified": {
+      "const": false
+    },
+    "failedCheckBypassed": {
+      "const": false
+    },
+    "failureCode": {
+      "const": "inventory-mismatch"
+    },
+    "freshOperatorCheckpointRequired": {
+      "const": true
+    },
+    "freshPlanRequired": {
+      "const": true
+    },
+    "graphInspection": {
+      "const": "not-started"
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalRecordsModified": {
+      "const": false
+    },
+    "inventoryDefect": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactCorruption": {
+          "const": false
+        },
+        "classification": {
+          "const": "inventory-ordering-implementation-defect"
+        },
+        "comparedSequences": {
+          "const": "sorted-directory-walk-against-plan-order"
+        },
+        "directoryCount": {
+          "const": 1
+        },
+        "directoryWalkSorted": {
+          "const": true
+        },
+        "expectedFileCount": {
+          "const": 8
+        },
+        "expectedPlanOrder": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "const": "onnx/model_q4.onnx"
+            },
+            {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            {
+              "const": "tokenizer.json"
+            },
+            {
+              "const": "tokenizer_config.json"
+            },
+            {
+              "const": "chat_template.jinja"
+            },
+            {
+              "const": "config.json"
+            },
+            {
+              "const": "special_tokens_map.json"
+            },
+            {
+              "const": "generation_config.json"
+            }
+          ],
+          "type": "array"
+        },
+        "inventoryMembership": {
+          "const": "consistent-with-expected-paths"
+        },
+        "inventoryOrderingComparison": {
+          "const": "failed"
+        },
+        "inventoryVerificationGate": {
+          "const": "failed"
+        },
+        "missingPathCount": {
+          "const": 0
+        },
+        "observedRegularFileCount": {
+          "const": 8
+        },
+        "observedSortedOrder": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "const": "chat_template.jinja"
+            },
+            {
+              "const": "config.json"
+            },
+            {
+              "const": "generation_config.json"
+            },
+            {
+              "const": "onnx/model_q4.onnx"
+            },
+            {
+              "const": "onnx/model_q4.onnx_data"
+            },
+            {
+              "const": "special_tokens_map.json"
+            },
+            {
+              "const": "tokenizer.json"
+            },
+            {
+              "const": "tokenizer_config.json"
+            }
+          ],
+          "type": "array"
+        },
+        "planOrderRetained": {
+          "const": true
+        },
+        "sha256IdentitiesMatched": {
+          "const": true
+        },
+        "sizesMatched": {
+          "const": true
+        },
+        "sortedPathsEqual": {
+          "const": true
+        },
+        "symlinkReported": {
+          "const": false
+        },
+        "unexpectedFileReported": {
+          "const": false
+        },
+        "unexpectedPathCount": {
+          "const": 0
+        }
+      },
+      "required": [
+        "artifactCorruption",
+        "classification",
+        "comparedSequences",
+        "directoryCount",
+        "directoryWalkSorted",
+        "expectedFileCount",
+        "expectedPlanOrder",
+        "inventoryMembership",
+        "inventoryOrderingComparison",
+        "inventoryVerificationGate",
+        "missingPathCount",
+        "observedRegularFileCount",
+        "observedSortedOrder",
+        "planOrderRetained",
+        "sha256IdentitiesMatched",
+        "sizesMatched",
+        "sortedPathsEqual",
+        "symlinkReported",
+        "unexpectedFileReported",
+        "unexpectedPathCount"
+      ],
+      "type": "object"
+    },
+    "libraryEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 29345384
+        },
+        "classification": {
+          "const": "verified-digest-match"
+        },
+        "extractedSharedLibraryCount": {
+          "const": 1
+        },
+        "libraryName": {
+          "const": "libonnxruntime.so.1.31.1"
+        },
+        "sha256": {
+          "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+        },
+        "sha256Status": {
+          "const": "matched"
+        },
+        "symbol": {
+          "const": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1"
+        },
+        "symbolCount": {
+          "const": 1
+        },
+        "symbolStatus": {
+          "const": "matched"
+        }
+      },
+      "required": [
+        "bytes",
+        "classification",
+        "extractedSharedLibraryCount",
+        "libraryName",
+        "sha256",
+        "sha256Status",
+        "symbol",
+        "symbolCount",
+        "symbolStatus"
+      ],
+      "type": "object"
+    },
+    "loadProof": {
+      "additionalProperties": false,
+      "properties": {
+        "externalDataConfinement": {
+          "const": "not-evaluated"
+        },
+        "graphInspection": {
+          "const": "not-started"
+        },
+        "qualificationResult": {
+          "const": "withheld"
+        },
+        "result": {
+          "const": "not-started"
+        },
+        "runInvoked": {
+          "const": false
+        },
+        "sandboxLaunched": {
+          "const": false
+        },
+        "sessionCreated": {
+          "const": false
+        }
+      },
+      "required": [
+        "externalDataConfinement",
+        "graphInspection",
+        "qualificationResult",
+        "result",
+        "runInvoked",
+        "sandboxLaunched",
+        "sessionCreated"
+      ],
+      "type": "object"
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "bc018bce723e58adf1f417c2dc61e241717e6ac10c5b732a734dbb9386e0e0f1"
+    },
+    "planRecordRewritten": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "promotion": {
+      "const": "not-attempted"
+    },
+    "replacementPlanDigest": {
+      "const": "not-issued"
+    },
+    "reviewAuthority": {
+      "const": "PatchPilot Principal Systems Architect"
+    },
+    "reviewDate": {
+      "const": "2026-12-18"
+    },
+    "reviewDigest": {
+      "const": "92d553cd71875ed3ebe408822c631e3e42ac80ab0f9f82a345a8c5bd9ce31b35"
+    },
+    "reviewStatus": {
+      "const": "accepted-by-principal-systems-architect"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeSourceDigest": {
+      "const": "4fc336e6466ca4abb3bcbb4b4032d85a4598ccc36ba503aedb6c292feb816bc8"
+    },
+    "runtimeVerificationSeal": {
+      "const": "not-issued"
+    },
+    "sandboxLaunched": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12n"
+    },
+    "verdict": {
+      "const": "CANDIDATE ACQUISITION FAILED"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "abiContractDigest",
+    "acceptedBodyBytes",
+    "acquisitionAuthorized",
+    "acquisitionDisposition",
+    "approvalBinding",
+    "archiveEvidence",
+    "artifactCorruption",
+    "attemptConsumed",
+    "attemptId",
+    "attemptPhase",
+    "attemptResumable",
+    "attemptReuseAuthorized",
+    "attemptState",
+    "authorizedScope",
+    "calibrationStatus",
+    "candidateExecuted",
+    "candidateFiles",
+    "candidateLogicalBytes",
+    "candidateVerificationSeal",
+    "checkpointDigest",
+    "checkpointReview",
+    "closeoutDigest",
+    "committedPlanDisposition",
+    "committedPlanOperatorApproval",
+    "comparisonWinner",
+    "consumedAttemptReusable",
+    "corrections",
+    "cpuAbiStaticCheck",
+    "decidingGate",
+    "dependencyClosure",
+    "distinctions",
+    "dynamicProviderBindingVerified",
+    "empiricalScreenPassed",
+    "executorInventoryComparatorModified",
+    "failedCheckBypassed",
+    "failureCode",
+    "freshOperatorCheckpointRequired",
+    "freshPlanRequired",
+    "graphInspection",
+    "graphLoaded",
+    "historicalRecordsModified",
+    "inventoryDefect",
+    "libraryEvidence",
+    "loadProof",
+    "modelSessionCreated",
+    "planDigest",
+    "planRecordRewritten",
+    "productionReady",
+    "promotion",
+    "replacementPlanDigest",
+    "reviewAuthority",
+    "reviewDate",
+    "reviewDigest",
+    "reviewStatus",
+    "runInvoked",
+    "runtimeSourceDigest",
+    "runtimeVerificationSeal",
+    "sandboxLaunched",
+    "schemaVersion",
+    "selectionOutcome",
+    "sessionId",
+    "verdict",
+    "weightedScore"
+  ],
+  "title": "Track 12N implementation review",
+  "type": "object"
+}

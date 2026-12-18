@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patchpilot-intelligence-evals:schema:corrected-abi-preflight:v1",
+  "additionalProperties": false,
+  "properties": {
+    "abiContractDigest": {
+      "const": "28109a7b6e0df9f6b7184b7fce05d75391164331a89586d517fb2015bd1ccf66"
+    },
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "attemptConsumed": {
+      "const": false
+    },
+    "attemptId": {
+      "const": "not-issued"
+    },
+    "authorityVersion": {
+      "const": "sealed-runtime-source-authority-1.0.0"
+    },
+    "binaryBodyBytesAccepted": {
+      "const": 0
+    },
+    "bodyByteOneAuthorized": {
+      "const": false
+    },
+    "calibrationStatus": {
+      "const": "not-approved"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "cleanupScope": {
+      "const": "attempt-root-only"
+    },
+    "comparisonWinner": {
+      "const": null
+    },
+    "consumedAttemptId": {
+      "const": "fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064"
+    },
+    "consumedAttemptReusable": {
+      "const": false
+    },
+    "cpuRegistration": {
+      "const": "global-c-export"
+    },
+    "disposition": {
+      "const": "corrected-abi-acquisition-plan-sealed-awaiting-operator-approval"
+    },
+    "dynamicVerificationPerformed": {
+      "const": false
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "evidenceSetDigest": {
+      "const": "0f4d521ad1f159559a9750be99a41a8d6f8f1729ebc03fda0ad943fe4a56608d"
+    },
+    "externalRootCreated": {
+      "const": false
+    },
+    "freeSpaceFloorBytes": {
+      "const": 7614409548
+    },
+    "freshRuntimeRequired": {
+      "const": true
+    },
+    "freshRuntimeStagingBytes": {
+      "const": 41098300
+    },
+    "graphLoaded": {
+      "const": false
+    },
+    "historicalCandidateMounted": {
+      "const": false
+    },
+    "historicalPlanDigest": {
+      "const": "a521a1342f7325f51a0547e3b0ff6f93dd779544cf0301be984750ce816dc91e"
+    },
+    "historicalPlanReusable": {
+      "const": false
+    },
+    "hostEvidenceCommitted": {
+      "const": false
+    },
+    "identityDigest": {
+      "const": "e28fad238542ab0204b7faac0db44b64235f5a492170f4cd7662d90c95886500"
+    },
+    "inventoryDigest": {
+      "const": "b6876ab72b9faa17bd89a8d7a7615b8cc519101cf4764381d640f1470eee512f"
+    },
+    "inventoryFileCount": {
+      "const": 8
+    },
+    "logicalBytes": {
+      "const": 2854440223
+    },
+    "modelSessionCreated": {
+      "const": false
+    },
+    "octetStreamAcceptSent": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadBodyBytesAccepted": {
+      "const": 0
+    },
+    "payloadBytesTransferred": {
+      "const": 0
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "planDigest": {
+      "const": "bc018bce723e58adf1f417c2dc61e241717e6ac10c5b732a734dbb9386e0e0f1"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "protocolDigest": {
+      "const": "0e85cce73d944374958a93aac30b75f392e8fe628be74bdaf2c5660d89c5d4cd"
+    },
+    "providerBindingDynamicallyVerified": {
+      "const": false
+    },
+    "recordKind": {
+      "const": "corrected-abi-preflight-authority"
+    },
+    "repository": {
+      "const": "HuggingFaceTB/SmolLM3-3B-ONNX"
+    },
+    "requiredFreeBytes": {
+      "const": 7655573384
+    },
+    "reserveBytes": {
+      "const": 65536
+    },
+    "revalidationContractDigest": {
+      "const": "ebba3bf3edc66e84fdefb52f21373919ee5dd56c92bcb788f69acf136aa4d1bd"
+    },
+    "revision": {
+      "const": "583cadea149c60c0a737786f61ace5775e165d99"
+    },
+    "rootsCreated": {
+      "const": false
+    },
+    "routeClassCount": {
+      "additionalProperties": false,
+      "properties": {
+        "git-metadata": {
+          "const": 5
+        },
+        "lfs-payload": {
+          "const": 3
+        }
+      },
+      "required": [
+        "git-metadata",
+        "lfs-payload"
+      ],
+      "type": "object"
+    },
+    "routeEvidenceDigest": {
+      "const": "6a530229aac48fba9ad0dccca566194ea914c1d8ad4f9596863d2e0468981204"
+    },
+    "runInvoked": {
+      "const": false
+    },
+    "runtimeArchiveBytes": {
+      "const": 11413655
+    },
+    "runtimeArchiveSha256": {
+      "const": "c849e36a1ef3e22d4ff217b9d1ce4a3cf5b9467b975610913ae959ad5b16bdc9"
+    },
+    "runtimeLibrary": {
+      "const": "libonnxruntime.so.1.31.1"
+    },
+    "runtimeLibrarySha256": {
+      "const": "a96f132e5eb5ca04e23a7d2fc1078fb95aa591e8d71d0f237702ece3a1e0f4ea"
+    },
+    "sandboxLaunched": {
+      "const": false
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "seccompClaimed": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12n"
+    },
+    "signedQueryPersisted": {
+      "const": false
+    },
+    "sourceAuthorityDigest": {
+      "const": "4fc336e6466ca4abb3bcbb4b4032d85a4598ccc36ba503aedb6c292feb816bc8"
+    },
+    "versionedSymbol": {
+      "const": "OrtSessionOptionsAppendExecutionProvider_CPU@@VERS_1.31.1"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "abiContractDigest",
+    "acquisitionAuthorized",
+    "attemptConsumed",
+    "attemptId",
+    "authorityVersion",
+    "binaryBodyBytesAccepted",
+    "bodyByteOneAuthorized",
+    "calibrationStatus",
+    "candidateExecuted",
+    "cleanupScope",
+    "comparisonWinner",
+    "consumedAttemptId",
+    "consumedAttemptReusable",
+    "cpuRegistration",
+    "disposition",
+    "dynamicVerificationPerformed",
+    "empiricalScreenPassed",
+    "evidenceSetDigest",
+    "externalRootCreated",
+    "freeSpaceFloorBytes",
+    "freshRuntimeRequired",
+    "freshRuntimeStagingBytes",
+    "graphLoaded",
+    "historicalCandidateMounted",
+    "historicalPlanDigest",
+    "historicalPlanReusable",
+    "hostEvidenceCommitted",
+    "identityDigest",
+    "inventoryDigest",
+    "inventoryFileCount",
+    "logicalBytes",
+    "modelSessionCreated",
+    "octetStreamAcceptSent",
+    "operatorApproval",
+    "payloadBodyBytesAccepted",
+    "payloadBytesTransferred",
+    "payloadTransferAuthorized",
+    "planDigest",
+    "productionReady",
+    "protocolDigest",
+    "providerBindingDynamicallyVerified",
+    "recordKind",
+    "repository",
+    "requiredFreeBytes",
+    "reserveBytes",
+    "revalidationContractDigest",
+    "revision",
+    "rootsCreated",
+    "routeClassCount",
+    "routeEvidenceDigest",
+    "runInvoked",
+    "runtimeArchiveBytes",
+    "runtimeArchiveSha256",
+    "runtimeLibrary",
+    "runtimeLibrarySha256",
+    "sandboxLaunched",
+    "schemaVersion",
+    "seccompClaimed",
+    "selectionOutcome",
+    "sessionId",
+    "signedQueryPersisted",
+    "sourceAuthorityDigest",
+    "versionedSymbol",
+    "weightedScore"
+  ],
+  "title": "Track 12N corrected-ABI preflight authority",
+  "type": "object"
+}
