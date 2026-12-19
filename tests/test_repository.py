@@ -275,6 +275,14 @@ _DOCUMENTS = (
     "docs/architecture/candidate-inventory-canonicalization.md",
     "docs/operations/track12o-inventory-canonicalization.md",
     "docs/provenance/track12o-implementation-review.md",
+    "docs/specs/intelligence-track-12p0.md",
+    "docs/execution-records/intelligence-track-12p0.md",
+    "docs/architecture/acquisition-executor-rehearsal.md",
+    "docs/architecture/proposed-graph-operator-allowlist.md",
+    "docs/architecture/durable-acquisition-root-and-approval.md",
+    "docs/operations/track12p0-acquisition-rehearsal.md",
+    "docs/provenance/track12p0-acquisition-rehearsal.md",
+    "docs/provenance/track12p0-implementation-review.md",
 )
 
 
@@ -573,6 +581,7 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals track12n-implementation-review-validation",
         "uv run patchpilot-evals candidate-inventory-canonicalization-validation",
         "uv run patchpilot-evals track12o-implementation-review-validation",
+        "uv run patchpilot-evals acquisition-executor-rehearsal-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -679,6 +688,7 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals track12n-implementation-review-validation",
         "uv run patchpilot-evals candidate-inventory-canonicalization-validation",
         "uv run patchpilot-evals track12o-implementation-review-validation",
+        "uv run patchpilot-evals acquisition-executor-rehearsal-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -948,6 +958,7 @@ def test_help_lists_commands() -> None:
     assert "track12n-implementation-review-validation" in text
     assert "candidate-inventory-canonicalization-validation" in text
     assert "track12o-implementation-review-validation" in text
+    assert "acquisition-executor-rehearsal-validation" in text
     assert "corrected-abi-host-preflight" in text
     assert "corrected-abi-acquire" in text
     assert "restored-source-host-preflight" in text
