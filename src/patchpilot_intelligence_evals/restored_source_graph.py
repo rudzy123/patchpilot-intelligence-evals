@@ -49,7 +49,13 @@ class GraphInspectionError(ValueError):
         self.code = code
 
 
-def inspect_graph(graph_path: Path, candidate_root: Path, *, external_bytes: int) -> dict[str, Any]:
+def inspect_graph(
+    graph_path: Path,
+    candidate_root: Path,
+    *,
+    external_bytes: int,
+    operator_allowlist: frozenset[tuple[str, str, int]] | None = None,
+) -> dict[str, Any]:
     """Inspect one ONNX file and return a report the sealed judge can accept."""
     if graph_path.is_symlink() or not graph_path.is_file():
         raise GraphInspectionError("inspection-failed")
@@ -57,14 +63,21 @@ def inspect_graph(graph_path: Path, candidate_root: Path, *, external_bytes: int
     if len(payload) > _MAX_GRAPH_BYTES:
         raise GraphInspectionError("inspection-failed")
     try:
-        report = _report(payload, graph_path, candidate_root, external_bytes)
+        report = _report(
+            payload,
+            graph_path,
+            candidate_root,
+            external_bytes,
+            operator_allowlist=operator_allowlist,
+        )
     except GraphInspectionError:
         raise
     except (UnicodeError, ValueError, IndexError) as exc:
         raise GraphInspectionError("inspection-failed") from exc
-    decision = judge_inspection(report)
-    if decision != "pass":
-        raise GraphInspectionError(decision)
+    if operator_allowlist is None:
+        decision = judge_inspection(report)
+        if decision != "pass":
+            raise GraphInspectionError(decision)
     return report
 
 
@@ -73,6 +86,8 @@ def _report(
     graph_path: Path,
     candidate_root: Path,
     external_bytes: int,
+    *,
+    operator_allowlist: frozenset[tuple[str, str, int]] | None = None,
 ) -> dict[str, Any]:
     model = _messages(payload)
     if 20 in model:
@@ -99,12 +114,32 @@ def _report(
     location = locations[0] if len(locations) == 1 else ""
     confined = bool(location) and external_data_confined(location)
     linked = confined and _linked(graph_path, candidate_root, location, external_bytes)
-    domains = sorted({row["domain"] for row in nodes if row["domain"] not in _STANDARD_DOMAINS})
-    custom = sorted(
-        f"{row['domain'] or 'ai.onnx'}:{row['opType']}"
-        for row in nodes
-        if row["domain"] not in _STANDARD_DOMAINS or not row["opType"]
-    )
+    versions = {str(row["domain"]): int(row["version"]) for row in opsets}
+    qualified = [{"domain": row["domain"], "opType": row["opType"]} for row in nodes]
+    if operator_allowlist is None:
+        domains = sorted({row["domain"] for row in nodes if row["domain"] not in _STANDARD_DOMAINS})
+        custom = sorted(
+            f"{row['domain'] or 'ai.onnx'}:{row['opType']}"
+            for row in nodes
+            if row["domain"] not in _STANDARD_DOMAINS or not row["opType"]
+        )
+    else:
+        domains = []
+        custom = []
+        for row in nodes:
+            domain = row["domain"]
+            op_type = row["opType"]
+            if domain in _STANDARD_DOMAINS and op_type:
+                continue
+            normalized = domain or "ai.onnx"
+            version = versions.get(normalized, versions.get(domain, -1))
+            if (normalized, op_type, version) in operator_allowlist:
+                continue
+            if domain and domain not in domains:
+                domains.append(domain)
+            custom.append(f"{normalized}:{op_type}")
+        domains = sorted(set(domains))
+        custom = sorted(set(custom))
     quant = sorted({row["opType"] for row in nodes if row["opType"] in _QUANTIZATION})
     dynamic = [
         {"name": row["name"], "parameter": dim["param"]}
@@ -115,7 +150,7 @@ def _report(
     kv = [row["name"] for row in [*inputs, *outputs] if _cache_name(row["name"])]
     logits = any(row["name"] == "logits" or row["name"].endswith("/logits") for row in outputs)
     resolved = not domains and not custom
-    return {
+    report = {
         "customDomains": domains,
         "customOperators": custom,
         "customOperatorsResolved": resolved,
@@ -139,6 +174,9 @@ def _report(
         "providers": ["CPUExecutionProvider"] if resolved else [],
         "quantizationOperators": quant,
     }
+    if operator_allowlist is not None:
+        report["domainQualifiedOperators"] = qualified
+    return report
 
 
 def _locations(initializers: list[dict[str, Any]]) -> list[str]:

@@ -1,0 +1,374 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:acquisition-executor-rehearsal-contract:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "agentWritableApprovalIsIndependent": {
+      "const": false
+    },
+    "approvalBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "agentWritableFileIsIndependentApproval": {
+          "const": false
+        },
+        "bindsAttempt": {
+          "const": true
+        },
+        "bindsCheckpoint": {
+          "const": true
+        },
+        "bindsEnvironment": {
+          "const": true
+        },
+        "bindsExactMergedGreenCiExecutorSha": {
+          "const": true
+        },
+        "bindsPlan": {
+          "const": true
+        },
+        "bindsRoots": {
+          "const": true
+        },
+        "bindsRoutes": {
+          "const": true
+        },
+        "independentApprovalMechanism": {
+          "const": "not-yet-feasible"
+        },
+        "liveExecutionBlockedUntilIndependentApproval": {
+          "const": true
+        },
+        "operatorOnlyConfirmationRequired": {
+          "const": true
+        },
+        "rulesetApplicationClaimed": {
+          "const": false
+        }
+      },
+      "required": [
+        "agentWritableFileIsIndependentApproval",
+        "bindsAttempt",
+        "bindsCheckpoint",
+        "bindsEnvironment",
+        "bindsExactMergedGreenCiExecutorSha",
+        "bindsPlan",
+        "bindsRoots",
+        "bindsRoutes",
+        "independentApprovalMechanism",
+        "liveExecutionBlockedUntilIndependentApproval",
+        "operatorOnlyConfirmationRequired",
+        "rulesetApplicationClaimed"
+      ],
+      "type": "object"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "consumedAttempts": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "fb55e95a7b4aeaa6717ee2c3bfa6035f76e001fded24dc123eca0a7aa140b064"
+        },
+        {
+          "const": "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
+        }
+      ],
+      "type": "array"
+    },
+    "contractDigest": {
+      "const": "8d3c18c6a448eeac2fe21b35a665640482d78e40784806bb0a864ac42fd735f8"
+    },
+    "contractVersion": {
+      "const": "acquisition-executor-rehearsal-1.0.0"
+    },
+    "disposition": {
+      "const": "acquisition-executor-rehearsed-and-hardened"
+    },
+    "durableRootPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "ageManagedTemporaryRootRejected": {
+          "const": true
+        },
+        "approvedFilesystems": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "ext4"
+            },
+            {
+              "const": "xfs"
+            }
+          ],
+          "type": "array"
+        },
+        "cleanupAgeOutFailsPreflight": {
+          "const": true
+        },
+        "createdInThisSession": {
+          "const": false
+        },
+        "mode": {
+          "const": "0700"
+        },
+        "operatorOwned": {
+          "const": true
+        },
+        "sameDevicePromotionPairs": {
+          "const": true
+        },
+        "symlinkFree": {
+          "const": true
+        }
+      },
+      "required": [
+        "ageManagedTemporaryRootRejected",
+        "approvedFilesystems",
+        "cleanupAgeOutFailsPreflight",
+        "createdInThisSession",
+        "mode",
+        "operatorOwned",
+        "sameDevicePromotionPairs",
+        "symlinkFree"
+      ],
+      "type": "object"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "entrypoint": {
+      "const": "execute_acquisition"
+    },
+    "graphPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "actualGraphOperators": {
+          "const": "unobserved"
+        },
+        "blanketComMicrosoftExemption": {
+          "const": false
+        },
+        "historicalJudgeRejectsNonstandardDomains": {
+          "const": true
+        },
+        "liveGraphPolicyAdopted": {
+          "const": false
+        },
+        "liveUseBlocked": {
+          "const": true
+        },
+        "pinnedRuntimeCommit": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "pinnedRuntimeVersion": {
+          "const": "1.31.1"
+        },
+        "policyVersion": {
+          "const": "proposed-graph-operator-allowlist-1.0.0"
+        },
+        "proposedAllowlist": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cpuKernelVersion": {
+                  "const": 1
+                },
+                "cpuProvider": {
+                  "const": "CPUExecutionProvider"
+                },
+                "cpuTypes": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "MLFloat16"
+                    },
+                    {
+                      "const": "float"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "domain": {
+                  "const": "com.microsoft"
+                },
+                "graphUse": {
+                  "const": "unobserved"
+                },
+                "opType": {
+                  "const": "MatMulNBits"
+                },
+                "operatorSetVersion": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "cpuKernelVersion",
+                "cpuProvider",
+                "cpuTypes",
+                "domain",
+                "graphUse",
+                "opType",
+                "operatorSetVersion"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "standardDomainsUnchanged": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": ""
+            },
+            {
+              "const": "ai.onnx"
+            },
+            {
+              "const": "ai.onnx.ml"
+            }
+          ],
+          "type": "array"
+        },
+        "status": {
+          "const": "proposed-allowlist-established-live-use-blocked"
+        }
+      },
+      "required": [
+        "actualGraphOperators",
+        "blanketComMicrosoftExemption",
+        "historicalJudgeRejectsNonstandardDomains",
+        "liveGraphPolicyAdopted",
+        "liveUseBlocked",
+        "pinnedRuntimeCommit",
+        "pinnedRuntimeVersion",
+        "policyVersion",
+        "proposedAllowlist",
+        "standardDomainsUnchanged",
+        "status"
+      ],
+      "type": "object"
+    },
+    "graphPolicyDigest": {
+      "const": "0d6a4bdd092ac8f283fc9d897647e62757668673791a59cc46dc5f9eaf3dccf8"
+    },
+    "historicalExecutorsPreserved": {
+      "const": true
+    },
+    "liveExecutionAuthorized": {
+      "const": false
+    },
+    "newAcquisitionPlanCreated": {
+      "const": false
+    },
+    "newAttemptIssued": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "requiredChecks": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "const": "Validation / Quality"
+        },
+        {
+          "const": "Validation / Tests"
+        },
+        {
+          "const": "Validation / Repository Contracts"
+        },
+        {
+          "const": "CodeQL / Analyze"
+        },
+        {
+          "const": "Dependency Review / Dependency Review"
+        }
+      ],
+      "type": "array"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "rulesetApplicationClaimed": {
+      "const": false
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12p0"
+    },
+    "syntheticEndToEndRequired": {
+      "const": true
+    },
+    "track12oContractDigest": {
+      "const": "dfeeadd3731afd99363b4407213d24064057cbde150b037756e178800f07504f"
+    },
+    "track12oReviewDigest": {
+      "const": "dac02afeba7635bae91d55e5e0aae9cabe15a194322485b0e6118cf1950167e6"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "agentWritableApprovalIsIndependent",
+    "approvalBinding",
+    "candidateExecuted",
+    "consumedAttempts",
+    "contractDigest",
+    "contractVersion",
+    "disposition",
+    "durableRootPolicy",
+    "empiricalScreenPassed",
+    "entrypoint",
+    "graphPolicy",
+    "graphPolicyDigest",
+    "historicalExecutorsPreserved",
+    "liveExecutionAuthorized",
+    "newAcquisitionPlanCreated",
+    "newAttemptIssued",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "requiredChecks",
+    "reviewStatus",
+    "rulesetApplicationClaimed",
+    "selectionOutcome",
+    "sessionId",
+    "syntheticEndToEndRequired",
+    "track12oContractDigest",
+    "track12oReviewDigest",
+    "weightedScore"
+  ],
+  "title": "Acquisition executor rehearsal contract",
+  "type": "object"
+}

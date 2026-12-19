@@ -13,6 +13,16 @@ from patchpilot_intelligence_evals.acquisition_authorization import (
     load_track6_authorization,
 )
 from patchpilot_intelligence_evals.acquisition_closeout import CloseoutError
+from patchpilot_intelligence_evals.acquisition_executor_cli import (
+    VALIDATION as EXECUTOR_REHEARSAL_VALIDATION,
+)
+from patchpilot_intelligence_evals.acquisition_executor_cli import (
+    handle as handle_executor_rehearsal,
+)
+from patchpilot_intelligence_evals.acquisition_executor_cli import (
+    register as register_executor_rehearsal,
+)
+from patchpilot_intelligence_evals.acquisition_executor_contract import ContractError
 from patchpilot_intelligence_evals.acquisition_plan import PlanError
 from patchpilot_intelligence_evals.acquisition_preflight import PreflightError
 from patchpilot_intelligence_evals.acquisition_runner import TransferError
@@ -627,6 +637,7 @@ def _parser() -> argparse.ArgumentParser:
     register_track12n_review(commands)
     register_inventory_canonicalization(commands)
     register_track12o_review(commands)
+    register_executor_rehearsal(commands)
     register_diagnostic(commands)
     return parser
 
@@ -790,6 +801,8 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_inventory_canonicalization(args.command, args))
             if args.command in TRACK12O_REVIEW_VALIDATION:
                 return _summary(handle_track12o_review(args.command, args))
+            if args.command in EXECUTOR_REHEARSAL_VALIDATION:
+                return _summary(handle_executor_rehearsal(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1674,6 +1687,7 @@ def main(argv: list[str] | None = None) -> int:
         Track12MReviewError,
         Track12NReviewError,
         Track12OReviewError,
+        ContractError,
         InventoryVerificationError,
         CorrectedPreflightError,
         RestoredPlanError,

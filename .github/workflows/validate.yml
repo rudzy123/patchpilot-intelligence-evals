@@ -472,6 +472,7 @@ jobs:
           uv run patchpilot-evals track12n-implementation-review-validation
           uv run patchpilot-evals candidate-inventory-canonicalization-validation
           uv run patchpilot-evals track12o-implementation-review-validation
+          uv run patchpilot-evals acquisition-executor-rehearsal-validation
 
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation
