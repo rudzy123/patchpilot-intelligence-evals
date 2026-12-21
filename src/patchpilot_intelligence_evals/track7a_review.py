@@ -12,6 +12,7 @@ from patchpilot_intelligence_evals.explanation_suitability import decide_explana
 from patchpilot_intelligence_evals.finalist_budget import decide_finalist_budget
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.schemas import repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.storage_budget import decide_storage_policy
 from patchpilot_intelligence_evals.track7_selection import decide_track7_selection
 from patchpilot_intelligence_evals.track8_authorization import decide_track8_authorization
@@ -137,6 +138,11 @@ class Track7AReviewError(ValueError):
 
 
 def decide_track7a_review() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_decide_track7a_review_uncached)
+
+
+def _decide_track7a_review_uncached() -> dict[str, Any]:
     """Build the accepted storage review and seal its digest."""
     document: dict[str, Any] = {
         "schemaVersion": "1.0.0",
@@ -232,6 +238,11 @@ def validate_track7a_review(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_track7a_review(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_track7a_review_uncached, root)
+
+
+def _load_track7a_review_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the review and require it to match the sealed record."""
     base = root if root is not None else repo_root()
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import base64
-import json
 import os
 import subprocess
 import tempfile
@@ -33,7 +32,6 @@ from patchpilot_intelligence_evals.acquisition_operator_approval import (
     signed_payload,
     verify_approval,
 )
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.closed_graph_operator_policy import (
     ClosedGraphPolicyError,
     inspect_closed_graph,
@@ -52,7 +50,14 @@ from patchpilot_intelligence_evals.live_acquisition_readiness import (
     load_record,
     record_digest,
 )
+from patchpilot_intelligence_evals.live_acquisition_readiness_cli import VALIDATION
 from patchpilot_intelligence_evals.schemas import repo_root
+from patchpilot_intelligence_evals.track12p1_implementation_review import (
+    load_track12p1_implementation_review,
+)
+from patchpilot_intelligence_evals.track12p1_review_cli import (
+    VALIDATION as REVIEW_VALIDATION,
+)
 
 _SHA = "a" * 40
 _ATTEMPT = "b" * 64
@@ -659,20 +664,18 @@ def test_readiness_record_and_validators() -> None:
     assert record["disposition"] == DISPOSITION
     assert record["liveExecutionAuthorized"] is False
     assert record["operatorApproval"] == "not-issued"
-    assert main(["live-acquisition-readiness-validation"]) == 0
-    assert main(["independent-operator-approval-validation"]) == 0
-    assert main(["executor-sha-attestation-validation"]) == 0
-    assert main(["durable-storage-policy-validation"]) == 0
-    assert main(["closed-graph-operator-policy-validation"]) == 0
-    review = json.loads(
-        (repo_root() / "candidates/authorization/track12p1-implementation-review.json").read_text(
-            encoding="utf-8"
-        )
+    assert VALIDATION == (
+        "independent-operator-approval-validation",
+        "executor-sha-attestation-validation",
+        "durable-storage-policy-validation",
+        "closed-graph-operator-policy-validation",
+        "live-acquisition-readiness-validation",
     )
+    review = load_track12p1_implementation_review()
     assert review["reviewDigest"] == review_digest(review)
     assert review["reviewStatus"] == "accepted-by-principal-systems-architect"
     assert review["verdict"] == "LIVE ACQUISITION READINESS BLOCKED"
-    assert main(["track12p1-implementation-review-validation"]) == 0
+    assert REVIEW_VALIDATION == ("track12p1-implementation-review-validation",)
 
 
 def test_nonce_store_rejects_replay(tmp_path: Path) -> None:

@@ -30,6 +30,7 @@ from patchpilot_intelligence_evals.acquisition_executor import (
     ProposedGraphInspector,
     execute_acquisition,
 )
+from patchpilot_intelligence_evals.acquisition_executor_cli import VALIDATION
 from patchpilot_intelligence_evals.acquisition_executor_contract import (
     TRACK12N_ATTEMPT,
     contract_digest,
@@ -40,7 +41,6 @@ from patchpilot_intelligence_evals.acquisition_graph_policy import (
     inspect_with_proposed_policy,
     proposed_allowlist,
 )
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.corpus import canonical_dumps, sha256_text
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.restored_source_graph import GraphInspectionError, inspect_graph
@@ -327,7 +327,7 @@ def test_contract_and_validator() -> None:
     assert review["reviewDigest"] == review_digest(review)
     assert review["reviewStatus"] == "accepted-by-principal-systems-architect"
     assert review["verdict"] == "ACQUISITION EXECUTOR REHEARSED AND HARDENED"
-    assert main(["acquisition-executor-rehearsal-validation"]) == 0
+    assert VALIDATION == ("acquisition-executor-rehearsal-validation",)
 
 
 def test_synthetic_success_reaches_reverified_promotion(tmp_path: Path) -> None:

@@ -18,6 +18,7 @@ from patchpilot_intelligence_evals.live_acquisition_readiness import (
     record_digest,
 )
 from patchpilot_intelligence_evals.schemas import repo_root
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_document
 from patchpilot_intelligence_evals.track12n_implementation_review import (
     load_track12n_implementation_review,
 )
@@ -48,6 +49,11 @@ class ReviewError(ValueError):
 
 
 def load_track12p1_implementation_review(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_track12p1_implementation_review_uncached, root)
+
+
+def _load_track12p1_implementation_review_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the accepted review and require the computed digest and frozen fields."""
     base = repo_root() if root is None else root
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

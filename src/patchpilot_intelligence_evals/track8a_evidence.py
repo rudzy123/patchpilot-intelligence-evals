@@ -25,6 +25,7 @@ from patchpilot_intelligence_evals.finalist_budget import (
 from patchpilot_intelligence_evals.hardened_load_proof import load_attestation_template
 from patchpilot_intelligence_evals.runtime_staging import load_runtime_manifest_template
 from patchpilot_intelligence_evals.schemas import repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.track8_authorization import load_track8_authorization
 from patchpilot_intelligence_evals.track8a_readiness import load_track8a_readiness
 from patchpilot_intelligence_evals.track8b_readiness import load_track8b_readiness
@@ -228,6 +229,11 @@ def digest_document(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_acquisition_evidence() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_build_acquisition_evidence_uncached)
+
+
+def _build_acquisition_evidence_uncached() -> dict[str, Any]:
     """Build the redacted observed-acquisition record and seal its digest."""
     _require_boundaries()
     attempts = [dict(item) for item in _ATTEMPTS]
@@ -286,6 +292,11 @@ def build_acquisition_evidence() -> dict[str, Any]:
 
 
 def load_acquisition_evidence(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_acquisition_evidence_uncached, root)
+
+
+def _load_acquisition_evidence_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed evidence and require it to match the builder."""
     base = root if root is not None else repo_root()
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

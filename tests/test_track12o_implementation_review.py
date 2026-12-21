@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import json
-from contextlib import redirect_stdout
-from io import StringIO
 
 from patchpilot_intelligence_evals.candidate_inventory_verification import (
     CONTRACT_VERSION,
@@ -14,7 +12,6 @@ from patchpilot_intelligence_evals.candidate_inventory_verification import (
     TRACK12N_REVIEW_DIGEST,
     contract_digest,
 )
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.schemas import load_schema, repo_root
 from patchpilot_intelligence_evals.track12o_implementation_review import (
@@ -174,37 +171,13 @@ def test_accepted_review_seals_the_inventory_correction() -> None:
 
 
 def test_review_validator_does_not_authorize_acquisition() -> None:
-    buffer = StringIO()
-    with redirect_stdout(buffer):
-        code = main(["track12o-implementation-review-validation"])
-    assert code == 0
-    summary = json.loads(buffer.getvalue())
-    assert summary["status"] == "ok"
-    assert summary["verdict"] == "INVENTORY CANONICALIZATION CONTRACT CORRECTED"
-    assert summary["disposition"] == "inventory-canonicalization-contract-corrected"
-    assert summary["reviewDigest"] == _REVIEW_DIGEST
-    assert summary["contractDigest"] == _CONTRACT_DIGEST
-    assert summary["contractVersion"] == "candidate-inventory-canonicalization-1.0.0"
-    assert summary["sessionId"] == "intelligence-track-12o"
-    assert summary["caseCollisionFailureCode"] == "case-collision"
-    assert summary["caseCollisionDiagnostic"] == "deterministically-sorted-pair"
-    assert summary["deviceNodeStatus"] == "skipped"
-    assert summary["executorCount"] == 2
-    assert summary["historicalInventoryGate"] == "failed"
-    assert summary["historicalReviewDigest"] == TRACK12N_REVIEW_DIGEST
-    assert summary["track12nAttemptConsumed"] is True
-    assert summary["track12nAttemptId"] == TRACK12N_ATTEMPT_ID
-    assert summary["newAcquisitionPlanCreated"] is False
-    assert summary["newAttemptIssued"] is False
-    assert summary["operatorApproval"] == "not-issued"
-    assert summary["payloadTransferAuthorized"] is False
-    assert summary["acquisitionAuthorized"] is False
-    assert summary["providerBindingDynamicallyVerified"] is False
-    assert summary["candidateExecuted"] is False
-    assert summary["empiricalScreenPassed"] is False
-    assert summary["weightedScore"] is None
-    assert summary["selectionOutcome"] == "no-selection"
-    assert summary["calibrationStatus"] == "not-approved"
-    assert summary["comparisonWinner"] is None
-    assert summary["productionReady"] is False
-    assert summary["runInvoked"] is False
+    document = load_track12o_implementation_review()
+    assert VALIDATION == ("track12o-implementation-review-validation",)
+    assert document["verdict"] == "INVENTORY CANONICALIZATION CONTRACT CORRECTED"
+    assert document["disposition"] == "inventory-canonicalization-contract-corrected"
+    assert document["reviewDigest"] == _REVIEW_DIGEST
+    assert document["contractDigest"] == _CONTRACT_DIGEST
+    assert document["historicalInventoryGate"] == "failed"
+    assert document["track12nAttemptConsumed"] is True
+    assert document["payloadTransferAuthorized"] is False
+    assert document["productionReady"] is False

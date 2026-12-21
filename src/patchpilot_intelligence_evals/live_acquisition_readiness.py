@@ -38,6 +38,7 @@ from patchpilot_intelligence_evals.durable_storage_readiness import (
     policy_document as storage_policy,
 )
 from patchpilot_intelligence_evals.schemas import SchemaValidationError, repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.smollm3_acquisition_plan import (
     closed_const_schema,
     reject_sensitive,
@@ -134,6 +135,11 @@ def assemble_record() -> dict[str, Any]:
 
 
 def record_document() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_record_document_uncached)
+
+
+def _record_document_uncached() -> dict[str, Any]:
     """Seal the readiness record."""
     document = assemble_record()
     sealed = dict(document)
@@ -159,6 +165,11 @@ def record_schema() -> dict[str, Any]:
 
 
 def load_record(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_record_uncached, root)
+
+
+def _load_record_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed record and refuse drift."""
     base = repo_root() if root is None else root
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

@@ -9,6 +9,7 @@ from typing import Any
 from patchpilot_intelligence_evals.candidate_discovery import contains_private_marker
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.schemas import repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.track8a_evidence import (
     EvidenceError,
     build_acquisition_evidence,
@@ -116,6 +117,11 @@ class Track8AReviewError(ValueError):
 
 
 def decide_track8a_review() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_decide_track8a_review_uncached)
+
+
+def _decide_track8a_review_uncached() -> dict[str, Any]:
     """Build the accepted acquisition review and seal its digest."""
     try:
         evidence = build_acquisition_evidence()
@@ -211,6 +217,11 @@ def validate_track8a_review(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_track8a_review(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_track8a_review_uncached, root)
+
+
+def _load_track8a_review_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed review and require it to match the sealed record."""
     base = root if root is not None else repo_root()
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

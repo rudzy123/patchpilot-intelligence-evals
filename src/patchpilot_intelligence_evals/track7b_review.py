@@ -27,6 +27,7 @@ from patchpilot_intelligence_evals.memory_model import (
     decide_memory_model,
 )
 from patchpilot_intelligence_evals.schemas import repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.suitability_contract import SAFETY_CRITICAL
 from patchpilot_intelligence_evals.suitability_evidence import decide_suitability_evidence
 from patchpilot_intelligence_evals.track7_selection import decide_track7_selection
@@ -184,6 +185,11 @@ class Track7BReviewError(ValueError):
 
 
 def decide_track7b_review() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_decide_track7b_review_uncached)
+
+
+def _decide_track7b_review_uncached() -> dict[str, Any]:
     """Build the accepted evidence review and seal its digest."""
     document: dict[str, Any] = {
         "schemaVersion": "1.0.0",
@@ -300,6 +306,11 @@ def validate_track7b_review(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_track7b_review(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_track7b_review_uncached, root)
+
+
+def _load_track7b_review_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the review and require it to match the sealed record."""
     base = root if root is not None else repo_root()
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))
