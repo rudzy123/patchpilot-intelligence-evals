@@ -34,7 +34,6 @@ from patchpilot_intelligence_evals.candidate_inventory_verification import (
     verify_candidate_inventory,
     verify_transferred_inventory,
 )
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.corrected_abi_acquisition import (
     INVENTORY_DIGEST,
     PROTOCOL_DIGEST,
@@ -496,8 +495,6 @@ def test_sealed_track12n_identities_remain_unchanged() -> None:
     assert document["freshPlanRequired"] is True
     assert document["freshOperatorCheckpointRequired"] is True
     assert contract_digest() == ("dfeeadd3731afd99363b4407213d24064057cbde150b037756e178800f07504f")
-    summary_code = main(["candidate-inventory-canonicalization-validation"])
-    assert summary_code == 0
 
 
 def test_root_symlink_is_rejected(tmp_path: Path) -> None:

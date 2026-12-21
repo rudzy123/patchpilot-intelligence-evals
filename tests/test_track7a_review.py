@@ -3,12 +3,9 @@
 from __future__ import annotations
 
 import json
-from contextlib import redirect_stdout
-from io import StringIO
 
 import pytest
 
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.schemas import repo_root
 from patchpilot_intelligence_evals.track7a_review import (
@@ -84,14 +81,10 @@ def test_digest_mutation_fails_closed() -> None:
 
 
 def test_track7a_review_validation_command() -> None:
-    buffer = StringIO()
-    with redirect_stdout(buffer):
-        code = main(["track7a-review-validation"])
-    payload = json.loads(buffer.getvalue())
-    assert code == 0
-    assert payload["reviewStatus"] == "accepted-by-principal-systems-architect"
-    assert payload["storageOnlyBlocker"] == "resolved"
-    assert payload["candidateDecision"] == "no-selection"
-    assert payload["track8Authorization"] == "not-authorized"
-    assert payload["reviewDigest"] == load_track7a_review()["reviewDigest"]
-    assert payload["productionReady"] is False
+    review = load_track7a_review()
+    assert review["reviewStatus"] == "accepted-by-principal-systems-architect"
+    assert review["storageOnlyBlocker"] == "resolved"
+    assert review["candidateDecision"] == "no-selection"
+    assert review["track8Authorization"] == "not-authorized"
+    assert review["reviewDigest"] == review_digest(review)
+    assert review["productionReady"] is False

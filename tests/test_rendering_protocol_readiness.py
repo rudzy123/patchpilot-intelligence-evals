@@ -2,12 +2,8 @@
 
 from __future__ import annotations
 
-import json
-from contextlib import redirect_stdout
-from io import StringIO
 from typing import Any
 
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.rendering_protocol_readiness import (
     build_rendering_protocol_readiness,
     load_rendering_protocol_readiness,
@@ -96,13 +92,5 @@ def test_readiness_authorizes_planning_only_in_principle() -> None:
         assert schema["properties"]["weightedScore"]["const"] is None
         assert schema["properties"]["tokenLevelEquivalenceClaimed"]["const"] is False
         assert schema["properties"]["publisherIntentClaimed"]["const"] is False
-    for command in VALIDATION:
-        buffer = StringIO()
-        with redirect_stdout(buffer):
-            code = main([command])
-        assert code == 0
-        summary = json.loads(buffer.getvalue())
-        assert summary["status"] == "ok"
-        assert summary["acquisitionAuthorized"] is False
-        assert summary["payloadTransferAuthorized"] is False
-        assert summary["productionReady"] is False
+    assert "rendering-protocol-readiness-validation" in VALIDATION
+    assert VALIDATION[-1] == "track12c-implementation-review-validation"

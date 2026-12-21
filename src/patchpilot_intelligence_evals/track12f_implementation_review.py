@@ -43,6 +43,7 @@ from patchpilot_intelligence_evals.official_source_evidence import (
 from patchpilot_intelligence_evals.patchpilot_protocol_rendering_identity import protocol_digest
 from patchpilot_intelligence_evals.runtime_dependency_closure import closure_digest
 from patchpilot_intelligence_evals.schemas import SchemaValidationError, repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_document
 from patchpilot_intelligence_evals.smollm3_acquisition_plan import (
     closed_const_schema,
     frozen_authority,
@@ -283,6 +284,11 @@ def seal_track12f_implementation_review() -> dict[str, Any]:
 
 
 def load_track12f_implementation_review(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_track12f_implementation_review_uncached, root)
+
+
+def _load_track12f_implementation_review_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed review and refuse drift from the builder."""
     base = repo_root() if root is None else root
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

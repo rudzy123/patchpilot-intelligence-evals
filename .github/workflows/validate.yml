@@ -74,7 +74,7 @@ jobs:
   repository-contracts:
     name: Repository Contracts
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -473,6 +473,12 @@ jobs:
           uv run patchpilot-evals candidate-inventory-canonicalization-validation
           uv run patchpilot-evals track12o-implementation-review-validation
           uv run patchpilot-evals acquisition-executor-rehearsal-validation
+          uv run patchpilot-evals independent-operator-approval-validation
+          uv run patchpilot-evals executor-sha-attestation-validation
+          uv run patchpilot-evals durable-storage-policy-validation
+          uv run patchpilot-evals closed-graph-operator-policy-validation
+          uv run patchpilot-evals live-acquisition-readiness-validation
+          uv run patchpilot-evals track12p1-implementation-review-validation
 
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation

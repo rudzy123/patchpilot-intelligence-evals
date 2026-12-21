@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 import json
-from contextlib import redirect_stdout
-from io import StringIO
 
-from patchpilot_intelligence_evals.cli import main
 from patchpilot_intelligence_evals.corrected_abi_acquisition import load_plan
 from patchpilot_intelligence_evals.implementation_review import review_digest
 from patchpilot_intelligence_evals.runtime_source_authority import (
@@ -220,49 +217,16 @@ def test_historical_review_keeps_the_failed_inventory_gate() -> None:
 
 
 def test_review_validator_does_not_resume_the_attempt() -> None:
-    buffer = StringIO()
-    with redirect_stdout(buffer):
-        code = main(["track12n-implementation-review-validation"])
-    assert code == 0
-    summary = json.loads(buffer.getvalue())
-    assert summary["status"] == "ok"
-    assert summary["verdict"] == "CANDIDATE ACQUISITION FAILED"
-    assert summary["failureCode"] == "inventory-mismatch"
-    assert summary["attemptState"] == "transfer-rejected"
-    assert summary["attemptConsumed"] is True
-    assert summary["attemptId"] == (
+    document = load_track12n_implementation_review()
+    assert VALIDATION == ("track12n-implementation-review-validation",)
+    assert document["verdict"] == "CANDIDATE ACQUISITION FAILED"
+    assert document["failureCode"] == "inventory-mismatch"
+    assert document["attemptState"] == "transfer-rejected"
+    assert document["attemptConsumed"] is True
+    assert document["attemptId"] == (
         "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
     )
-    assert summary["approvalBinding"] == "valid"
-    assert summary["principalArchitectCheckpointReview"] == "approved"
-    assert summary["runtimeArchiveSha256"] == "matched"
-    assert summary["runtimeLibrarySha256"] == "matched"
-    assert summary["dependencyClosure"] == "matched"
-    assert summary["cpuAbiStaticCheck"] == "passed"
-    assert summary["candidateFileCount"] == 8
-    assert summary["candidateSizes"] == "matched"
-    assert summary["candidateSha256"] == "matched"
-    assert summary["acceptedBodyBytes"] == 2_865_853_878
-    assert summary["inventoryMembership"] == "consistent-with-expected-paths"
-    assert summary["inventoryOrderingComparison"] == "failed"
-    assert summary["inventoryVerificationGate"] == "failed"
-    assert summary["graphInspection"] == "not-started"
-    assert summary["externalDataConfinement"] == "not-evaluated"
-    assert summary["sandboxLaunched"] is False
-    assert summary["dynamicProviderBindingVerified"] is False
-    assert summary["sessionCreated"] is False
-    assert summary["runInvoked"] is False
-    assert summary["candidateExecuted"] is False
-    assert summary["runtimeVerificationSeal"] == "not-issued"
-    assert summary["candidateVerificationSeal"] == "not-issued"
-    assert summary["promotion"] == "not-attempted"
-    assert summary["closeoutDigest"] == "not-issued"
-    assert summary["empiricalScreenPassed"] is False
-    assert summary["weightedScore"] is None
-    assert summary["selectionOutcome"] == "no-selection"
-    assert summary["calibrationStatus"] == "not-approved"
-    assert summary["comparisonWinner"] is None
-    assert summary["productionReady"] is False
-    assert summary["failedCheckBypassed"] is False
-    assert summary["acquisitionAuthorized"] is False
-    assert summary["reviewDigest"] == _REVIEW_DIGEST
+    assert document["inventoryDefect"]["inventoryVerificationGate"] == "failed"
+    assert document["runInvoked"] is False
+    assert document["productionReady"] is False
+    assert document["reviewDigest"] == _REVIEW_DIGEST

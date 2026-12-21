@@ -1,0 +1,869 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:live-acquisition-readiness:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "approvalPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "agentOwnedTtyPromptIsIndependent": {
+          "const": false
+        },
+        "agentWritableApprovalFileIsIndependent": {
+          "const": false
+        },
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "algorithmVersion": {
+          "const": "ed25519-approval-1.0.0"
+        },
+        "bindsAttempt": {
+          "const": true
+        },
+        "bindsCandidateIdentity": {
+          "const": true
+        },
+        "bindsCheckpoint": {
+          "const": true
+        },
+        "bindsCleanupScope": {
+          "const": true
+        },
+        "bindsExactMergedExecutorSha": {
+          "const": true
+        },
+        "bindsHistoricalManifests": {
+          "const": true
+        },
+        "bindsPlan": {
+          "const": true
+        },
+        "bindsRoots": {
+          "const": true
+        },
+        "bindsRoutes": {
+          "const": true
+        },
+        "bindsRuntimeIdentity": {
+          "const": true
+        },
+        "bindsSandboxPolicy": {
+          "const": true
+        },
+        "bindsStorageObservation": {
+          "const": true
+        },
+        "envelopeVersion": {
+          "const": "operator-approval-envelope-1.0.0"
+        },
+        "independenceDemonstrated": {
+          "const": false
+        },
+        "isolatedSignerObserved": {
+          "const": false
+        },
+        "nonceReplayProtection": {
+          "const": true
+        },
+        "operatorPublicKeyStatus": {
+          "const": "not-issued"
+        },
+        "privateKeyGeneratedInSession": {
+          "const": false
+        },
+        "realOperatorApprovalIssued": {
+          "const": false
+        },
+        "repository": {
+          "const": "rudzy123/patchpilot-intelligence-evals"
+        },
+        "selectedMechanism": {
+          "const": "operator-held-ed25519"
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "verifier": {
+          "const": "openssl-ed25519"
+        }
+      },
+      "required": [
+        "agentOwnedTtyPromptIsIndependent",
+        "agentWritableApprovalFileIsIndependent",
+        "algorithm",
+        "algorithmVersion",
+        "bindsAttempt",
+        "bindsCandidateIdentity",
+        "bindsCheckpoint",
+        "bindsCleanupScope",
+        "bindsExactMergedExecutorSha",
+        "bindsHistoricalManifests",
+        "bindsPlan",
+        "bindsRoots",
+        "bindsRoutes",
+        "bindsRuntimeIdentity",
+        "bindsSandboxPolicy",
+        "bindsStorageObservation",
+        "envelopeVersion",
+        "independenceDemonstrated",
+        "isolatedSignerObserved",
+        "nonceReplayProtection",
+        "operatorPublicKeyStatus",
+        "privateKeyGeneratedInSession",
+        "realOperatorApprovalIssued",
+        "repository",
+        "selectedMechanism",
+        "status",
+        "verifier"
+      ],
+      "type": "object"
+    },
+    "attestationPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "committedGovernanceRulesetStatus": {
+          "const": "not-applied"
+        },
+        "committedIntendedContextsAreSlashForm": {
+          "const": true
+        },
+        "futureLiveSha": {
+          "const": "merged-track-12p1-outcome"
+        },
+        "githubAuthorityIndependentlyRead": {
+          "const": true
+        },
+        "observedRequiredChecks": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Quality"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Tests"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Repository Contracts"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Analyze"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Dependency Review"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-advanced-security"
+                },
+                "context": {
+                  "const": "CodeQL"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "postMergeReadBackRequired": {
+          "const": true
+        },
+        "repository": {
+          "const": "rudzy123/patchpilot-intelligence-evals"
+        },
+        "rulesetId": {
+          "const": 26864084
+        },
+        "rulesetName": {
+          "const": "Require validation"
+        },
+        "status": {
+          "const": "pending-post-merge"
+        },
+        "track12p0MergeShaInspected": {
+          "const": true
+        }
+      },
+      "required": [
+        "committedGovernanceRulesetStatus",
+        "committedIntendedContextsAreSlashForm",
+        "futureLiveSha",
+        "githubAuthorityIndependentlyRead",
+        "observedRequiredChecks",
+        "postMergeReadBackRequired",
+        "repository",
+        "rulesetId",
+        "rulesetName",
+        "status",
+        "track12p0MergeShaInspected"
+      ],
+      "type": "object"
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "closedGraphPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "actualGraphOperators": {
+          "const": "unobserved"
+        },
+        "blanketComMicrosoftExemption": {
+          "const": false
+        },
+        "cpuBfloat16KernelPresent": {
+          "const": false
+        },
+        "firstPartyEvidence": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "include/onnxruntime/core/graph/constants.h"
+                },
+                "sha256": {
+                  "const": "4838022a46ca0a1fe81874c410ccc1571e620370791bb9aaa1372b37a514433c"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/ContribOperators.md"
+                },
+                "sha256": {
+                  "const": "2d3352f073b12eaef797d23d8a58dfa7d23db3d2a16eec28e9b0ad45375ee44a"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "onnxruntime/core/graph/contrib_ops/contrib_defs.cc"
+                },
+                "sha256": {
+                  "const": "2d5af55c1762e32cc5d6c14dc02b1801f501adc8647a2f4fee20d19be7a61f85"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "onnxruntime/contrib_ops/cpu/cpu_contrib_kernels.cc"
+                },
+                "sha256": {
+                  "const": "19d1b0061b4ea453815b5c22f79e7a42acceccf12b90c19a58683d4ddfeec5da"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "historicalJudgeRejectsNonstandardDomains": {
+          "const": true
+        },
+        "liveGraphInspected": {
+          "const": false
+        },
+        "liveGraphPolicyAdopted": {
+          "const": false
+        },
+        "pinnedRuntimeCommit": {
+          "const": "6af1a932e2286d5c58166085d24c68783033edee"
+        },
+        "pinnedRuntimeVersion": {
+          "const": "1.31.1"
+        },
+        "policyVersion": {
+          "const": "closed-graph-operator-policy-1.0.0"
+        },
+        "proposedAllowlist": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cpuKernelVersion": {
+                  "const": 1
+                },
+                "cpuProvider": {
+                  "const": "CPUExecutionProvider"
+                },
+                "cpuTypes": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "MLFloat16"
+                    },
+                    {
+                      "const": "float"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "domain": {
+                  "const": "com.microsoft"
+                },
+                "graphUse": {
+                  "const": "unobserved"
+                },
+                "onnxActivationTypes": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "float"
+                    },
+                    {
+                      "const": "float16"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "opType": {
+                  "const": "MatMulNBits"
+                },
+                "operatorSetVersion": {
+                  "const": 1
+                },
+                "weightType": {
+                  "const": "uint8"
+                }
+              },
+              "required": [
+                "cpuKernelVersion",
+                "cpuProvider",
+                "cpuTypes",
+                "domain",
+                "graphUse",
+                "onnxActivationTypes",
+                "opType",
+                "operatorSetVersion",
+                "weightType"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "schemaAllowsBfloat16": {
+          "const": true
+        },
+        "sessionCreatedOnRejection": {
+          "const": false
+        },
+        "standardDomainsUnchanged": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": ""
+            },
+            {
+              "const": "ai.onnx"
+            },
+            {
+              "const": "ai.onnx.ml"
+            }
+          ],
+          "type": "array"
+        },
+        "status": {
+          "const": "passed"
+        }
+      },
+      "required": [
+        "actualGraphOperators",
+        "blanketComMicrosoftExemption",
+        "cpuBfloat16KernelPresent",
+        "firstPartyEvidence",
+        "historicalJudgeRejectsNonstandardDomains",
+        "liveGraphInspected",
+        "liveGraphPolicyAdopted",
+        "pinnedRuntimeCommit",
+        "pinnedRuntimeVersion",
+        "policyVersion",
+        "proposedAllowlist",
+        "schemaAllowsBfloat16",
+        "sessionCreatedOnRejection",
+        "standardDomainsUnchanged",
+        "status"
+      ],
+      "type": "object"
+    },
+    "closedGraphPolicyDigest": {
+      "const": "57ed0e5b800e1e3d6d03fca96b2ffe7aa3a502a80c4b095481be9ac4bc6c9b8d"
+    },
+    "contractVersion": {
+      "const": "live-acquisition-readiness-1.0.0"
+    },
+    "disposition": {
+      "const": "live-acquisition-readiness-blocked"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "durableStorage": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "7b39bda7fe0398f4ffc9d05272c19f6c37080b591823a0d2323874f5ecf3cea0"
+            },
+            "residual": {
+              "const": "operator-owned-durable-parent-unobserved"
+            },
+            "status": {
+              "const": "awaiting-operator-evidence"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        },
+        "executorSha": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "5b42e2ee3d09e95df8d99d221235a8aa1a0cf156373894d5eb6c98c651a434bd"
+            },
+            "residual": {
+              "const": "merged-track-12p1-sha-and-post-merge-read-back"
+            },
+            "status": {
+              "const": "pending-post-merge"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        },
+        "graphPolicy": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "57ed0e5b800e1e3d6d03fca96b2ffe7aa3a502a80c4b095481be9ac4bc6c9b8d"
+            },
+            "residual": {
+              "const": "actual-smollm3-graph-unobserved"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        },
+        "operatorApproval": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "945b127272ad6487f0c8d2938ea0ff93a830c5b54a614597c9943dfb9cac9335"
+            },
+            "residual": {
+              "const": "isolated-operator-signer-not-demonstrated"
+            },
+            "status": {
+              "const": "blocked"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "durableStorage",
+        "executorSha",
+        "graphPolicy",
+        "operatorApproval"
+      ],
+      "type": "object"
+    },
+    "liveExecutionAuthorized": {
+      "const": false
+    },
+    "newAcquisitionPlanCreated": {
+      "const": false
+    },
+    "newAttemptIssued": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "readinessDigest": {
+      "const": "85a895f391b429a5e51ea48645d7c38b8f0c7e342ca21c33b677ad8c7deeeac9"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12p1"
+    },
+    "storagePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "ageManagedTemporaryRootRejected": {
+          "const": true
+        },
+        "approvedFilesystems": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "ext4"
+            },
+            {
+              "const": "xfs"
+            }
+          ],
+          "type": "array"
+        },
+        "cleanupCannotCrossAttemptBoundary": {
+          "const": true
+        },
+        "createdInThisSession": {
+          "const": false
+        },
+        "exactAbsentChildPathsRequired": {
+          "const": true
+        },
+        "freeSpaceFloorBytes": {
+          "const": 7614409548
+        },
+        "freshRuntimeStagingBytes": {
+          "const": 41098300
+        },
+        "historicalRootsUntouched": {
+          "const": true
+        },
+        "mode": {
+          "const": "0700"
+        },
+        "operatorOwned": {
+          "const": true
+        },
+        "requiredFreeBytes": {
+          "const": 7655573384
+        },
+        "reserveBytes": {
+          "const": 65536
+        },
+        "rootCreated": {
+          "const": false
+        },
+        "sameDevicePromotionPairs": {
+          "const": true
+        },
+        "status": {
+          "const": "awaiting-operator-evidence"
+        },
+        "symlinkFree": {
+          "const": true
+        }
+      },
+      "required": [
+        "ageManagedTemporaryRootRejected",
+        "approvedFilesystems",
+        "cleanupCannotCrossAttemptBoundary",
+        "createdInThisSession",
+        "exactAbsentChildPathsRequired",
+        "freeSpaceFloorBytes",
+        "freshRuntimeStagingBytes",
+        "historicalRootsUntouched",
+        "mode",
+        "operatorOwned",
+        "requiredFreeBytes",
+        "reserveBytes",
+        "rootCreated",
+        "sameDevicePromotionPairs",
+        "status",
+        "symlinkFree"
+      ],
+      "type": "object"
+    },
+    "track12nAttemptConsumed": {
+      "const": true
+    },
+    "track12nAttemptId": {
+      "const": "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
+    },
+    "track12nReviewDigest": {
+      "const": "92d553cd71875ed3ebe408822c631e3e42ac80ab0f9f82a345a8c5bd9ce31b35"
+    },
+    "track12oContractDigest": {
+      "const": "dfeeadd3731afd99363b4407213d24064057cbde150b037756e178800f07504f"
+    },
+    "track12oReviewDigest": {
+      "const": "dac02afeba7635bae91d55e5e0aae9cabe15a194322485b0e6118cf1950167e6"
+    },
+    "track12p0ContractDigest": {
+      "const": "8d3c18c6a448eeac2fe21b35a665640482d78e40784806bb0a864ac42fd735f8"
+    },
+    "track12p0GraphPolicyDigest": {
+      "const": "0d6a4bdd092ac8f283fc9d897647e62757668673791a59cc46dc5f9eaf3dccf8"
+    },
+    "track12p0ReviewDigest": {
+      "const": "73262ddc5c701295c7f90dc252d707caf1d70fddfff2ad768bb0ea75f008b2f1"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "approvalPolicy",
+    "attestationPolicy",
+    "candidateExecuted",
+    "closedGraphPolicy",
+    "closedGraphPolicyDigest",
+    "contractVersion",
+    "disposition",
+    "empiricalScreenPassed",
+    "gates",
+    "liveExecutionAuthorized",
+    "newAcquisitionPlanCreated",
+    "newAttemptIssued",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "readinessDigest",
+    "reviewStatus",
+    "selectionOutcome",
+    "sessionId",
+    "storagePolicy",
+    "track12nAttemptConsumed",
+    "track12nAttemptId",
+    "track12nReviewDigest",
+    "track12oContractDigest",
+    "track12oReviewDigest",
+    "track12p0ContractDigest",
+    "track12p0GraphPolicyDigest",
+    "track12p0ReviewDigest",
+    "weightedScore"
+  ],
+  "title": "Live acquisition readiness record",
+  "type": "object"
+}

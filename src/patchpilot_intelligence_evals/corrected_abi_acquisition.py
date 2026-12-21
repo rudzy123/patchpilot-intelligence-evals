@@ -39,6 +39,7 @@ from patchpilot_intelligence_evals.restored_source_controlled_acquisition import
     recompute_identities as recompute_restored_identities,
 )
 from patchpilot_intelligence_evals.schemas import SchemaValidationError, repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_document
 from patchpilot_intelligence_evals.smollm3_acquisition_plan import closed_const_schema
 from patchpilot_intelligence_evals.track12k_implementation_review import (
     EVIDENCE_SET_DIGEST as EVIDENCE_SET_DIGEST,
@@ -279,6 +280,11 @@ def plan_schema() -> dict[str, Any]:
 
 
 def load_plan(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_plan_uncached, root)
+
+
+def _load_plan_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the corrected-ABI plan and refuse drift."""
     document = build_plan(root)
     if _read(_PLAN_RECORD, root) != document:

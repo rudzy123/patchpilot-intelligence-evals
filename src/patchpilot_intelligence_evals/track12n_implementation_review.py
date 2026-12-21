@@ -52,6 +52,7 @@ from patchpilot_intelligence_evals.runtime_source_authority import (
     LIBRARY_SHA256,
 )
 from patchpilot_intelligence_evals.schemas import SchemaValidationError, repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.smollm3_acquisition_plan import (
     closed_const_schema,
     reject_sensitive,
@@ -333,6 +334,11 @@ def assemble_track12n_implementation_review() -> dict[str, Any]:
 
 
 def build_track12n_implementation_review() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_build_track12n_implementation_review_uncached)
+
+
+def _build_track12n_implementation_review_uncached() -> dict[str, Any]:
     """Seal the accepted review. The digest is computed, not supplied."""
     document = seal_track12n_implementation_review()
     try:
@@ -353,6 +359,11 @@ def seal_track12n_implementation_review() -> dict[str, Any]:
 
 
 def load_track12n_implementation_review(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_track12n_implementation_review_uncached, root)
+
+
+def _load_track12n_implementation_review_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed review and refuse drift from the builder."""
     base = repo_root() if root is None else root
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

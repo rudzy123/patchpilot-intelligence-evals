@@ -21,6 +21,7 @@ from patchpilot_intelligence_evals.acquisition_executor import ENTRYPOINT
 from patchpilot_intelligence_evals.acquisition_graph_policy import policy_digest, policy_document
 from patchpilot_intelligence_evals.corpus import canonical_dumps, sha256_text
 from patchpilot_intelligence_evals.schemas import SchemaValidationError, repo_root, validate
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.smollm3_acquisition_plan import (
     closed_const_schema,
     reject_sensitive,
@@ -81,6 +82,11 @@ def assemble_contract() -> dict[str, Any]:
 
 
 def contract_document() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_contract_document_uncached)
+
+
+def _contract_document_uncached() -> dict[str, Any]:
     """Seal the contract."""
     document = assemble_contract()
     sealed = dict(document)
@@ -102,6 +108,11 @@ def contract_schema() -> dict[str, Any]:
 
 
 def load_contract(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_contract_uncached, root)
+
+
+def _load_contract_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed contract and refuse drift."""
     base = repo_root() if root is None else root
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))

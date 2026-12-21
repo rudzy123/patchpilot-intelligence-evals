@@ -18,6 +18,7 @@ from patchpilot_intelligence_evals.protocol_rendering_identity import (
     load_protocol_rendering_identity,
 )
 from patchpilot_intelligence_evals.schemas import repo_root
+from patchpilot_intelligence_evals.sealed_load import cached_sealed_builder, cached_sealed_document
 from patchpilot_intelligence_evals.template_readiness_decision import (
     load_template_readiness_decision,
 )
@@ -101,6 +102,11 @@ def assemble_rendering_protocol_readiness() -> dict[str, Any]:
 
 
 def build_rendering_protocol_readiness() -> dict[str, Any]:
+    """Return the sealed document."""
+    return cached_sealed_builder(_build_rendering_protocol_readiness_uncached)
+
+
+def _build_rendering_protocol_readiness_uncached() -> dict[str, Any]:
     """Seal the readiness record."""
     document = assemble_rendering_protocol_readiness()
     require_rendering_protocol_readiness(document, sealed=False)
@@ -108,6 +114,11 @@ def build_rendering_protocol_readiness() -> dict[str, Any]:
 
 
 def load_rendering_protocol_readiness(root: Path | None = None) -> dict[str, Any]:
+    """Load the committed sealed record and refuse drift."""
+    return cached_sealed_document(_load_rendering_protocol_readiness_uncached, root)
+
+
+def _load_rendering_protocol_readiness_uncached(root: Path | None = None) -> dict[str, Any]:
     """Load the committed readiness record and refuse drift."""
     base = repo_root() if root is None else root
     loaded = json.loads((base / _RECORD).read_text(encoding="utf-8"))
