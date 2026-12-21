@@ -310,7 +310,7 @@ def expected_governance() -> dict[str, Any]:
                 [
                     ("quality", "Quality", 15),
                     ("tests", "Tests", 60),
-                    ("repository-contracts", "Repository Contracts", 60),
+                    ("repository-contracts", "Repository Contracts", 90),
                 ],
             ),
             _workflow(
