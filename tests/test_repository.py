@@ -283,6 +283,16 @@ _DOCUMENTS = (
     "docs/operations/track12p0-acquisition-rehearsal.md",
     "docs/provenance/track12p0-acquisition-rehearsal.md",
     "docs/provenance/track12p0-implementation-review.md",
+    "docs/specs/intelligence-track-12p1.md",
+    "docs/execution-records/intelligence-track-12p1.md",
+    "docs/architecture/independent-operator-approval.md",
+    "docs/architecture/executor-sha-attestation.md",
+    "docs/architecture/durable-external-storage-readiness.md",
+    "docs/architecture/closed-graph-operator-policy.md",
+    "docs/architecture/live-acquisition-readiness.md",
+    "docs/operations/track12p1-live-readiness-gate.md",
+    "docs/provenance/track12p1-live-readiness-gate.md",
+    "docs/provenance/track12p1-implementation-review.md",
 )
 
 
@@ -582,6 +592,12 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals candidate-inventory-canonicalization-validation",
         "uv run patchpilot-evals track12o-implementation-review-validation",
         "uv run patchpilot-evals acquisition-executor-rehearsal-validation",
+        "uv run patchpilot-evals independent-operator-approval-validation",
+        "uv run patchpilot-evals executor-sha-attestation-validation",
+        "uv run patchpilot-evals durable-storage-policy-validation",
+        "uv run patchpilot-evals closed-graph-operator-policy-validation",
+        "uv run patchpilot-evals live-acquisition-readiness-validation",
+        "uv run patchpilot-evals track12p1-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -689,6 +705,12 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals candidate-inventory-canonicalization-validation",
         "uv run patchpilot-evals track12o-implementation-review-validation",
         "uv run patchpilot-evals acquisition-executor-rehearsal-validation",
+        "uv run patchpilot-evals independent-operator-approval-validation",
+        "uv run patchpilot-evals executor-sha-attestation-validation",
+        "uv run patchpilot-evals durable-storage-policy-validation",
+        "uv run patchpilot-evals closed-graph-operator-policy-validation",
+        "uv run patchpilot-evals live-acquisition-readiness-validation",
+        "uv run patchpilot-evals track12p1-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -959,6 +981,12 @@ def test_help_lists_commands() -> None:
     assert "candidate-inventory-canonicalization-validation" in text
     assert "track12o-implementation-review-validation" in text
     assert "acquisition-executor-rehearsal-validation" in text
+    assert "independent-operator-approval-validation" in text
+    assert "executor-sha-attestation-validation" in text
+    assert "durable-storage-policy-validation" in text
+    assert "closed-graph-operator-policy-validation" in text
+    assert "live-acquisition-readiness-validation" in text
+    assert "track12p1-implementation-review-validation" in text
     assert "corrected-abi-host-preflight" in text
     assert "corrected-abi-acquire" in text
     assert "restored-source-host-preflight" in text

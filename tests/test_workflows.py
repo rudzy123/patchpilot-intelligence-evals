@@ -587,6 +587,12 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "candidate-inventory-canonicalization-validation",
         "track12o-implementation-review-validation",
         "acquisition-executor-rehearsal-validation",
+        "independent-operator-approval-validation",
+        "executor-sha-attestation-validation",
+        "durable-storage-policy-validation",
+        "closed-graph-operator-policy-validation",
+        "live-acquisition-readiness-validation",
+        "track12p1-implementation-review-validation",
     ):
         assert name in contracts
     assert contracts.index("track8b-r2-review-validation") < contracts.index(
@@ -851,6 +857,24 @@ def test_validation_jobs_keep_existing_coverage() -> None:
         "acquisition-executor-rehearsal-validation"
     )
     assert contracts.index("acquisition-executor-rehearsal-validation") < contracts.index(
+        "independent-operator-approval-validation"
+    )
+    assert contracts.index("independent-operator-approval-validation") < contracts.index(
+        "executor-sha-attestation-validation"
+    )
+    assert contracts.index("executor-sha-attestation-validation") < contracts.index(
+        "durable-storage-policy-validation"
+    )
+    assert contracts.index("durable-storage-policy-validation") < contracts.index(
+        "closed-graph-operator-policy-validation"
+    )
+    assert contracts.index("closed-graph-operator-policy-validation") < contracts.index(
+        "live-acquisition-readiness-validation"
+    )
+    assert contracts.index("live-acquisition-readiness-validation") < contracts.index(
+        "track12p1-implementation-review-validation"
+    )
+    assert contracts.index("track12p1-implementation-review-validation") < contracts.index(
         "workflow-policy-validation"
     )
     assert contracts.index("track11-implementation-review-validation") < contracts.index(
