@@ -218,6 +218,16 @@ from patchpilot_intelligence_evals.network_guard import (
     assert_inside_repository,
     network_guard,
 )
+from patchpilot_intelligence_evals.operator_acquisition_readiness import OperatorReadinessError
+from patchpilot_intelligence_evals.operator_acquisition_readiness_cli import (
+    VALIDATION as OPERATOR_READINESS_VALIDATION,
+)
+from patchpilot_intelligence_evals.operator_acquisition_readiness_cli import (
+    handle as handle_operator_readiness,
+)
+from patchpilot_intelligence_evals.operator_acquisition_readiness_cli import (
+    register as register_operator_readiness,
+)
 from patchpilot_intelligence_evals.protocol import ProtocolError
 from patchpilot_intelligence_evals.real_candidate_manifest import load_offline_manifest
 from patchpilot_intelligence_evals.restored_runtime_source_authority import (
@@ -497,6 +507,14 @@ from patchpilot_intelligence_evals.track12p1_review_cli import (
 )
 from patchpilot_intelligence_evals.track12p1_review_cli import handle as handle_track12p1_review
 from patchpilot_intelligence_evals.track12p1_review_cli import register as register_track12p1_review
+from patchpilot_intelligence_evals.track12p2_implementation_review import (
+    ReviewError as Track12P2ReviewError,
+)
+from patchpilot_intelligence_evals.track12p2_review_cli import (
+    VALIDATION as TRACK12P2_REVIEW_VALIDATION,
+)
+from patchpilot_intelligence_evals.track12p2_review_cli import handle as handle_track12p2_review
+from patchpilot_intelligence_evals.track12p2_review_cli import register as register_track12p2_review
 from patchpilot_intelligence_evals.verification_seal import SealError, load_seal_template
 from patchpilot_intelligence_evals.workflow_policy import (
     WorkflowPolicyError,
@@ -658,6 +676,8 @@ def _parser() -> argparse.ArgumentParser:
     register_executor_rehearsal(commands)
     register_readiness(commands)
     register_track12p1_review(commands)
+    register_operator_readiness(commands)
+    register_track12p2_review(commands)
     register_diagnostic(commands)
     return parser
 
@@ -827,6 +847,10 @@ def main(argv: list[str] | None = None) -> int:
                 return _summary(handle_readiness(args.command, args))
             if args.command in TRACK12P1_REVIEW_VALIDATION:
                 return _summary(handle_track12p1_review(args.command, args))
+            if args.command in OPERATOR_READINESS_VALIDATION:
+                return _summary(handle_operator_readiness(args.command, args))
+            if args.command in TRACK12P2_REVIEW_VALIDATION:
+                return _summary(handle_track12p2_review(args.command, args))
             if args.command in CONTINUATION_VALIDATION:
                 return _summary(handle_continuation(args.command, args))
             if args.command in DIAGNOSTIC_VALIDATION:
@@ -1714,6 +1738,8 @@ def main(argv: list[str] | None = None) -> int:
         ContractError,
         ReadinessError,
         Track12P1ReviewError,
+        OperatorReadinessError,
+        Track12P2ReviewError,
         InventoryVerificationError,
         CorrectedPreflightError,
         RestoredPlanError,

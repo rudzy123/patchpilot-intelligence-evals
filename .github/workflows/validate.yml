@@ -479,6 +479,12 @@ jobs:
           uv run patchpilot-evals closed-graph-operator-policy-validation
           uv run patchpilot-evals live-acquisition-readiness-validation
           uv run patchpilot-evals track12p1-implementation-review-validation
+          uv run patchpilot-evals independent-operator-signing-validation
+          uv run patchpilot-evals github-executor-authority-validation
+          uv run patchpilot-evals durable-storage-proposal-validation
+          uv run patchpilot-evals graph-policy-continuity-validation
+          uv run patchpilot-evals operator-acquisition-readiness-validation
+          uv run patchpilot-evals track12p2-implementation-review-validation
 
       - name: Validate workflow policy
         run: uv run patchpilot-evals workflow-policy-validation

@@ -372,6 +372,9 @@ TRACK12P0_SCHEMA_NAMES: tuple[str, ...] = ("acquisition-executor-rehearsal-contr
 # Track 12P-1 live-acquisition readiness. Validators do not transfer a payload or call Run.
 TRACK12P1_SCHEMA_NAMES: tuple[str, ...] = ("live-acquisition-readiness",)
 
+# Track 12P-2 operator readiness. Validators do not transfer a payload or call Run.
+TRACK12P2_SCHEMA_NAMES: tuple[str, ...] = ("operator-acquisition-readiness",)
+
 # Track 12C rendering-protocol documents. Validators do not call Run.
 TRACK12C_SCHEMA_NAMES: tuple[str, ...] = (
     "rendering-protocol-override",
@@ -461,6 +464,7 @@ _ALL_SCHEMA_NAMES: tuple[str, ...] = (
     + TRACK12O_SCHEMA_NAMES
     + TRACK12P0_SCHEMA_NAMES
     + TRACK12P1_SCHEMA_NAMES
+    + TRACK12P2_SCHEMA_NAMES
 )
 
 

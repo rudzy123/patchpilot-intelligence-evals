@@ -293,6 +293,16 @@ _DOCUMENTS = (
     "docs/operations/track12p1-live-readiness-gate.md",
     "docs/provenance/track12p1-live-readiness-gate.md",
     "docs/provenance/track12p1-implementation-review.md",
+    "docs/specs/intelligence-track-12p2.md",
+    "docs/execution-records/intelligence-track-12p2.md",
+    "docs/architecture/operator-signing-boundary.md",
+    "docs/architecture/github-executor-authority.md",
+    "docs/architecture/durable-storage-proposal.md",
+    "docs/architecture/graph-policy-continuity.md",
+    "docs/architecture/operator-acquisition-readiness.md",
+    "docs/operations/track12p2-operator-readiness.md",
+    "docs/provenance/track12p2-operator-readiness.md",
+    "docs/provenance/track12p2-implementation-review.md",
 )
 
 
@@ -598,6 +608,12 @@ def test_validation_workflow_is_pinned_and_has_no_secrets() -> None:
         "uv run patchpilot-evals closed-graph-operator-policy-validation",
         "uv run patchpilot-evals live-acquisition-readiness-validation",
         "uv run patchpilot-evals track12p1-implementation-review-validation",
+        "uv run patchpilot-evals independent-operator-signing-validation",
+        "uv run patchpilot-evals github-executor-authority-validation",
+        "uv run patchpilot-evals durable-storage-proposal-validation",
+        "uv run patchpilot-evals graph-policy-continuity-validation",
+        "uv run patchpilot-evals operator-acquisition-readiness-validation",
+        "uv run patchpilot-evals track12p2-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
         "uv run patchpilot-evals dependency-architecture-policy-validation",
     ):
@@ -711,6 +727,12 @@ def test_readme_lists_track11_validation_commands() -> None:
         "uv run patchpilot-evals closed-graph-operator-policy-validation",
         "uv run patchpilot-evals live-acquisition-readiness-validation",
         "uv run patchpilot-evals track12p1-implementation-review-validation",
+        "uv run patchpilot-evals independent-operator-signing-validation",
+        "uv run patchpilot-evals github-executor-authority-validation",
+        "uv run patchpilot-evals durable-storage-proposal-validation",
+        "uv run patchpilot-evals graph-policy-continuity-validation",
+        "uv run patchpilot-evals operator-acquisition-readiness-validation",
+        "uv run patchpilot-evals track12p2-implementation-review-validation",
         "uv run patchpilot-evals workflow-policy-validation",
     )
     cursor = -1
@@ -987,6 +1009,12 @@ def test_help_lists_commands() -> None:
     assert "closed-graph-operator-policy-validation" in text
     assert "live-acquisition-readiness-validation" in text
     assert "track12p1-implementation-review-validation" in text
+    assert "independent-operator-signing-validation" in text
+    assert "github-executor-authority-validation" in text
+    assert "durable-storage-proposal-validation" in text
+    assert "graph-policy-continuity-validation" in text
+    assert "operator-acquisition-readiness-validation" in text
+    assert "track12p2-implementation-review-validation" in text
     assert "corrected-abi-host-preflight" in text
     assert "corrected-abi-acquire" in text
     assert "restored-source-host-preflight" in text
