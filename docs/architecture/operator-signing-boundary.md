@@ -1,0 +1,9 @@
+# Independent operator signing boundary
+
+A future live acquisition needs an approval that the Cursor Agent cannot forge. Cursor runs as the Ubuntu development user `rudzy123`. That identity is in the `sudo`, `docker`, and `lxd` groups. Same-user files, the session SSH agent, and the Docker socket are reachable from that identity.
+
+The merged Track 12P-1 Ed25519 envelope and OpenSSL verifier stay unchanged. The signed envelope still binds the repository, exact executor SHA, plan, checkpoint, attempt, nonce, candidate, runtime, routes, roots, storage observation, historical manifests, sandbox policy, cleanup scope, operator identity, timestamps, and algorithm version.
+
+The sealed readiness proposal names a dedicated account or a hardware token with physical user presence. A separate Unix signing account alone is insufficient while `rudzy123` belongs to `sudo`, `docker`, and `lxd`. Ordinary Unix filesystem permissions do not isolate the signer from an Agent with potential host-administration capabilities. Hardware-backed, independently operator-controlled signing is the preferred future direction, subject to compatibility and threat-model validation. No real hardware signer is selected or provisioned. The private key stays outside Cursor-readable files, the repository, logs, shell history, and chat. The public trust anchor is root-owned. Revocation state is required. Only the signed envelope is transferred to the executor. The merged Ed25519 verification contract stays unchanged.
+
+This Session generated no real key and issued no real signature. Tests used synthetic keys only. Isolation was not demonstrated. Passwordless `sudo` remains unresolved because `sudo` was not invoked and `sudoers` is not readable by Cursor. Gate A is `blocked`. `operatorApproval` stays `not-issued`.

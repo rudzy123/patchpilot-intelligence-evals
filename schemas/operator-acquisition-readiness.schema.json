@@ -1,0 +1,1319 @@
+{
+  "$id": "urn:patchpilot-intelligence-evals:schema:operator-acquisition-readiness:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acquisitionAuthorized": {
+      "const": false
+    },
+    "candidateExecuted": {
+      "const": false
+    },
+    "closedGraphPolicyDigest": {
+      "const": "57ed0e5b800e1e3d6d03fca96b2ffe7aa3a502a80c4b095481be9ac4bc6c9b8d"
+    },
+    "contractVersion": {
+      "const": "operator-acquisition-readiness-1.0.0"
+    },
+    "disposition": {
+      "const": "operator-readiness-blocked"
+    },
+    "empiricalScreenPassed": {
+      "const": false
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "durableStorage": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "1285176f558aaa9700fc3d1b6d8a5c67c64a12941bf3d6698c132e665dbcf110"
+            },
+            "residual": {
+              "const": "operator-setup-not-performed"
+            },
+            "status": {
+              "const": "awaiting-operator-action"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        },
+        "executorSha": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "490582fa7cd8be60d7ff6d6d2f9ad3776fba340b8ddb6b86df79fd45064c8c5c"
+            },
+            "residual": {
+              "const": "future-acquisition-session-merged-executor-sha"
+            },
+            "status": {
+              "const": "pending-future-executor-sha"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        },
+        "graphPolicy": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "a8773e04502df3ce916d0542e039dd967076b35c5372faf95c8de34e37961215"
+            },
+            "residual": {
+              "const": "actual-smollm3-graph-unobserved"
+            },
+            "status": {
+              "const": "passed"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        },
+        "operatorSigning": {
+          "additionalProperties": false,
+          "properties": {
+            "evidenceDigest": {
+              "const": "000cdb4b8fe780e6cb70c0c8dc74e20e78e78d938ce701373f080ec79d24a464"
+            },
+            "residual": {
+              "const": "isolated-operator-signer-not-demonstrated"
+            },
+            "status": {
+              "const": "blocked"
+            }
+          },
+          "required": [
+            "evidenceDigest",
+            "residual",
+            "status"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "durableStorage",
+        "executorSha",
+        "graphPolicy",
+        "operatorSigning"
+      ],
+      "type": "object"
+    },
+    "githubAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "bypassActors": {
+          "items": false,
+          "maxItems": 0,
+          "type": "array"
+        },
+        "classicBranchProtection": {
+          "const": "absent"
+        },
+        "codeqlRequiredOnPush": {
+          "const": true
+        },
+        "committedGovernanceRulesetStatus": {
+          "const": "not-applied"
+        },
+        "dependencyReviewRequiredOnPullRequestOnly": {
+          "const": true
+        },
+        "enforcement": {
+          "const": "active"
+        },
+        "futureExecutorShaAttestation": {
+          "additionalProperties": false,
+          "properties": {
+            "cleanCheckoutRequired": {
+              "const": true
+            },
+            "eventSpecificRequiredChecks": {
+              "const": true
+            },
+            "freshReadBackRequired": {
+              "const": true
+            },
+            "missingCheckIsNotPass": {
+              "const": true
+            },
+            "requiredSha": {
+              "const": "subsequent-acquisition-session-merged-executor"
+            },
+            "rulesetId": {
+              "const": 26864084
+            },
+            "thisHistoricalShaIsNotAutomaticLiveExecutor": {
+              "const": true
+            }
+          },
+          "required": [
+            "cleanCheckoutRequired",
+            "eventSpecificRequiredChecks",
+            "freshReadBackRequired",
+            "missingCheckIsNotPass",
+            "requiredSha",
+            "rulesetId",
+            "thisHistoricalShaIsNotAutomaticLiveExecutor"
+          ],
+          "type": "object"
+        },
+        "futureLiveSha": {
+          "const": "subsequent-acquisition-session-merged-executor"
+        },
+        "githubSettingsModified": {
+          "const": false
+        },
+        "mergeCommitChecks": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 157207362389
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Quality"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50926353394/job/157207362389"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 157207362171
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Tests"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50926353394/job/157207362171"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 157207361762
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Repository Contracts"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50926353394/job/157207361762"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 157207361636
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Analyze"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50926353450/job/157207361636"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "mergeCommitMissingRequiredContexts": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "CodeQL"
+            },
+            {
+              "const": "Dependency Review"
+            }
+          ],
+          "type": "array"
+        },
+        "mergeCommitSha": {
+          "const": "d8511e3ce9a1daffb5e8badb122693bb3f500a3c"
+        },
+        "mergedTrack12p1ExecutorSha": {
+          "const": "d8511e3ce9a1daffb5e8badb122693bb3f500a3c"
+        },
+        "observedAt": {
+          "const": "2026-12-22T10:49:23Z"
+        },
+        "observedRequiredChecks": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Quality"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Tests"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Repository Contracts"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Analyze"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "context": {
+                  "const": "Dependency Review"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-advanced-security"
+                },
+                "context": {
+                  "const": "CodeQL"
+                },
+                "events": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "pull_request"
+                    },
+                    {
+                      "const": "push"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "app",
+                "context",
+                "events"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "policyVersion": {
+          "const": "github-executor-authority-1.0.0"
+        },
+        "prHeadChecks": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-advanced-security"
+                },
+                "checkRunId": {
+                  "const": 156775924475
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "CodeQL"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/runs/156775924475"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 156775556491
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Repository Contracts"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50801180398/job/156775556491"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 156775556242
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Tests"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50801180398/job/156775556242"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 156775555744
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Quality"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50801180398/job/156775555744"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 156775407283
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Analyze"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50801180474/job/156775407283"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "const": "github-actions"
+                },
+                "checkRunId": {
+                  "const": 156775406036
+                },
+                "conclusion": {
+                  "const": "success"
+                },
+                "context": {
+                  "const": "Dependency Review"
+                },
+                "htmlUrl": {
+                  "const": "https://github.com/rudzy123/patchpilot-intelligence-evals/actions/runs/50801180453/job/156775406036"
+                }
+              },
+              "required": [
+                "app",
+                "checkRunId",
+                "conclusion",
+                "context",
+                "htmlUrl"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "prHeadSha": {
+          "const": "d307b4bb03e839fe1d8251267fbf668f7def1d96"
+        },
+        "prNumber": {
+          "const": 39
+        },
+        "pullRequestRequiredContexts": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "Quality"
+            },
+            {
+              "const": "Tests"
+            },
+            {
+              "const": "Repository Contracts"
+            },
+            {
+              "const": "Analyze"
+            },
+            {
+              "const": "Dependency Review"
+            },
+            {
+              "const": "CodeQL"
+            }
+          ],
+          "type": "array"
+        },
+        "pushRequiredContexts": {
+          "items": false,
+          "maxItems": 5,
+          "minItems": 5,
+          "prefixItems": [
+            {
+              "const": "Quality"
+            },
+            {
+              "const": "Tests"
+            },
+            {
+              "const": "Repository Contracts"
+            },
+            {
+              "const": "Analyze"
+            },
+            {
+              "const": "CodeQL"
+            }
+          ],
+          "type": "array"
+        },
+        "repository": {
+          "const": "rudzy123/patchpilot-intelligence-evals"
+        },
+        "rulesetId": {
+          "const": 26864084
+        },
+        "rulesetName": {
+          "const": "Require validation"
+        },
+        "status": {
+          "const": "pending-future-executor-sha"
+        },
+        "strictRequiredStatusChecks": {
+          "const": true
+        },
+        "track12p1ImplementationSha": {
+          "const": "a89a16ff56b207964e84aa74d4cae6e1d7ec6789"
+        },
+        "uncommittedExecutorChangeOnMain": {
+          "const": false
+        }
+      },
+      "required": [
+        "bypassActors",
+        "classicBranchProtection",
+        "codeqlRequiredOnPush",
+        "committedGovernanceRulesetStatus",
+        "dependencyReviewRequiredOnPullRequestOnly",
+        "enforcement",
+        "futureExecutorShaAttestation",
+        "futureLiveSha",
+        "githubSettingsModified",
+        "mergeCommitChecks",
+        "mergeCommitMissingRequiredContexts",
+        "mergeCommitSha",
+        "mergedTrack12p1ExecutorSha",
+        "observedAt",
+        "observedRequiredChecks",
+        "policyVersion",
+        "prHeadChecks",
+        "prHeadSha",
+        "prNumber",
+        "pullRequestRequiredContexts",
+        "pushRequiredContexts",
+        "repository",
+        "rulesetId",
+        "rulesetName",
+        "status",
+        "strictRequiredStatusChecks",
+        "track12p1ImplementationSha",
+        "uncommittedExecutorChangeOnMain"
+      ],
+      "type": "object"
+    },
+    "graphPolicyContinuity": {
+      "additionalProperties": false,
+      "properties": {
+        "actualGraphCompatibility": {
+          "const": "unverified"
+        },
+        "actualSmolLM3GraphObserved": {
+          "const": false
+        },
+        "blanketComMicrosoftAuthorization": {
+          "const": false
+        },
+        "closedGraphPolicyDigest": {
+          "const": "57ed0e5b800e1e3d6d03fca96b2ffe7aa3a502a80c4b095481be9ac4bc6c9b8d"
+        },
+        "cpuProvider": {
+          "const": "CPUExecutionProvider"
+        },
+        "domain": {
+          "const": "com.microsoft"
+        },
+        "dynamicCpuRegistration": {
+          "const": "unverified"
+        },
+        "operator": {
+          "const": "MatMulNBits"
+        },
+        "operatorSetVersion": {
+          "const": 1
+        },
+        "policyVersion": {
+          "const": "graph-policy-continuity-1.0.0"
+        },
+        "preservedTrack12nGraphOpened": {
+          "const": false
+        },
+        "rejectedType": {
+          "const": "bfloat16"
+        },
+        "status": {
+          "const": "passed"
+        },
+        "supportedTypes": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "float"
+            },
+            {
+              "const": "MLFloat16"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "actualGraphCompatibility",
+        "actualSmolLM3GraphObserved",
+        "blanketComMicrosoftAuthorization",
+        "closedGraphPolicyDigest",
+        "cpuProvider",
+        "domain",
+        "dynamicCpuRegistration",
+        "operator",
+        "operatorSetVersion",
+        "policyVersion",
+        "preservedTrack12nGraphOpened",
+        "rejectedType",
+        "status",
+        "supportedTypes"
+      ],
+      "type": "object"
+    },
+    "liveExecutionAuthorized": {
+      "const": false
+    },
+    "newAcquisitionPlanCreated": {
+      "const": false
+    },
+    "newAttemptIssued": {
+      "const": false
+    },
+    "operatorApproval": {
+      "const": "not-issued"
+    },
+    "payloadTransferAuthorized": {
+      "const": false
+    },
+    "productionReady": {
+      "const": false
+    },
+    "providerBindingDynamicallyVerified": {
+      "const": false
+    },
+    "readinessDigest": {
+      "const": "83c2cfda1b971ace788cd7c34e4319768618635f8d80759cf672a95bec3c583a"
+    },
+    "reviewStatus": {
+      "const": "pending-principal-architect-review"
+    },
+    "selectionOutcome": {
+      "const": "no-selection"
+    },
+    "sessionId": {
+      "const": "intelligence-track-12p2"
+    },
+    "signingBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "additionalProperties": false,
+          "properties": {
+            "algorithm": {
+              "const": "Ed25519"
+            },
+            "algorithmVersion": {
+              "const": "ed25519-approval-1.0.0"
+            },
+            "ceremony": {
+              "const": "manual-operator-action-outside-cursor"
+            },
+            "envelopeVersion": {
+              "const": "operator-approval-envelope-1.0.0"
+            },
+            "hardwareBackedAlternative": {
+              "const": "physical-user-presence-token"
+            },
+            "privateKeyCustody": {
+              "const": "signer-account-or-hardware-token"
+            },
+            "proposedPrivateKeyPath": {
+              "const": "/opt/patchpilot-evals/signer/ed25519.pem"
+            },
+            "proposedPublicTrustAnchor": {
+              "const": "/etc/patchpilot-evals/operator-approval.pub"
+            },
+            "proposedRevocationList": {
+              "const": "/etc/patchpilot-evals/operator-approval.revoked"
+            },
+            "proposedSignerUser": {
+              "const": "patchpilot-signer"
+            },
+            "publicKeyMode": {
+              "const": "0444"
+            },
+            "publicKeyOwner": {
+              "const": "root"
+            },
+            "repository": {
+              "const": "rudzy123/patchpilot-intelligence-evals"
+            },
+            "signedEnvelopeTransferOnly": {
+              "const": true
+            },
+            "verifier": {
+              "const": "openssl-ed25519"
+            }
+          },
+          "required": [
+            "algorithm",
+            "algorithmVersion",
+            "ceremony",
+            "envelopeVersion",
+            "hardwareBackedAlternative",
+            "privateKeyCustody",
+            "proposedPrivateKeyPath",
+            "proposedPublicTrustAnchor",
+            "proposedRevocationList",
+            "proposedSignerUser",
+            "publicKeyMode",
+            "publicKeyOwner",
+            "repository",
+            "signedEnvelopeTransferOnly",
+            "verifier"
+          ],
+          "type": "object"
+        },
+        "bindsAttempt": {
+          "const": true
+        },
+        "bindsCandidateIdentity": {
+          "const": true
+        },
+        "bindsCheckpoint": {
+          "const": true
+        },
+        "bindsExactMergedExecutorSha": {
+          "const": true
+        },
+        "bindsPlan": {
+          "const": true
+        },
+        "bindsRoots": {
+          "const": true
+        },
+        "bindsRuntimeIdentity": {
+          "const": true
+        },
+        "bindsStorageObservation": {
+          "const": true
+        },
+        "envelopeSemanticsUnchanged": {
+          "const": true
+        },
+        "independenceDemonstrated": {
+          "const": false
+        },
+        "mergedVerifier": {
+          "const": "openssl-ed25519"
+        },
+        "operatorPublicKeyStatus": {
+          "const": "not-issued"
+        },
+        "operatorSetupAuthorization": {
+          "const": "not-issued"
+        },
+        "policyVersion": {
+          "const": "operator-signing-boundary-1.0.0"
+        },
+        "privateKeyGeneratedInSession": {
+          "const": false
+        },
+        "realOperatorApprovalIssued": {
+          "const": false
+        },
+        "revocationStateRequired": {
+          "const": true
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "threatModel": {
+          "additionalProperties": false,
+          "properties": {
+            "cursorEffectiveUid": {
+              "const": 1000
+            },
+            "cursorEffectiveUser": {
+              "const": "rudzy123"
+            },
+            "cursorSharesOperatorUid": {
+              "const": true
+            },
+            "dedicatedSignerUserPresent": {
+              "const": false
+            },
+            "dockerGroupMember": {
+              "const": true
+            },
+            "dockerSocketGroupAccessible": {
+              "const": true
+            },
+            "hardwareSignerObserved": {
+              "const": false
+            },
+            "independenceDemonstrated": {
+              "const": false
+            },
+            "isolatedSignerObserved": {
+              "const": false
+            },
+            "lxdGroupMember": {
+              "const": true
+            },
+            "passwordlessSudo": {
+              "const": "unresolved"
+            },
+            "privateKeyGeneratedInSession": {
+              "const": false
+            },
+            "realSignatureIssued": {
+              "const": false
+            },
+            "sshAgentPresentInCursorEnvironment": {
+              "const": true
+            },
+            "sudoGroupMember": {
+              "const": true
+            },
+            "sudoInvoked": {
+              "const": false
+            },
+            "sudoersReadableByCursor": {
+              "const": false
+            }
+          },
+          "required": [
+            "cursorEffectiveUid",
+            "cursorEffectiveUser",
+            "cursorSharesOperatorUid",
+            "dedicatedSignerUserPresent",
+            "dockerGroupMember",
+            "dockerSocketGroupAccessible",
+            "hardwareSignerObserved",
+            "independenceDemonstrated",
+            "isolatedSignerObserved",
+            "lxdGroupMember",
+            "passwordlessSudo",
+            "privateKeyGeneratedInSession",
+            "realSignatureIssued",
+            "sshAgentPresentInCursorEnvironment",
+            "sudoGroupMember",
+            "sudoInvoked",
+            "sudoersReadableByCursor"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "architecture",
+        "bindsAttempt",
+        "bindsCandidateIdentity",
+        "bindsCheckpoint",
+        "bindsExactMergedExecutorSha",
+        "bindsPlan",
+        "bindsRoots",
+        "bindsRuntimeIdentity",
+        "bindsStorageObservation",
+        "envelopeSemanticsUnchanged",
+        "independenceDemonstrated",
+        "mergedVerifier",
+        "operatorPublicKeyStatus",
+        "operatorSetupAuthorization",
+        "policyVersion",
+        "privateKeyGeneratedInSession",
+        "realOperatorApprovalIssued",
+        "revocationStateRequired",
+        "status",
+        "threatModel"
+      ],
+      "type": "object"
+    },
+    "storageProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "ageManaged": {
+          "const": false
+        },
+        "approvedFilesystems": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "ext4"
+            },
+            {
+              "const": "xfs"
+            }
+          ],
+          "type": "array"
+        },
+        "cleanupCannotCrossAttemptBoundary": {
+          "const": true
+        },
+        "deviceId": {
+          "const": 64513
+        },
+        "filesystemType": {
+          "const": "ext4"
+        },
+        "historicalRootsUntouched": {
+          "const": true
+        },
+        "modeRequired": {
+          "const": "0700"
+        },
+        "mountSource": {
+          "const": "/dev/mapper/ubuntu--vg-ubuntu--lv"
+        },
+        "observedFreeBytes": {
+          "const": 1255345926144
+        },
+        "operatorOwnedRequired": {
+          "const": true
+        },
+        "operatorSetupAuthorization": {
+          "const": "not-issued"
+        },
+        "operatorSetupCommand": {
+          "const": "sudo install -d -o rudzy123 -g rudzy123 -m 0700 /srv/patchpilot-evals-artifacts"
+        },
+        "parentMode": {
+          "const": "0755"
+        },
+        "parentOwner": {
+          "const": "root"
+        },
+        "parentPath": {
+          "const": "/srv"
+        },
+        "parentSymlinkFree": {
+          "const": true
+        },
+        "parentUnrelatedContents": {
+          "const": false
+        },
+        "policyVersion": {
+          "const": "durable-storage-proposal-1.0.0"
+        },
+        "postSetupReadBack": {
+          "const": "awaiting-operator-action"
+        },
+        "proposedPath": {
+          "const": "/srv/patchpilot-evals-artifacts"
+        },
+        "proposedPathApproved": {
+          "const": false
+        },
+        "proposedPathCreated": {
+          "const": false
+        },
+        "proposedPathExists": {
+          "const": false
+        },
+        "requiredFreeBytes": {
+          "const": 7655573384
+        },
+        "rootCreatedOrModified": {
+          "const": false
+        },
+        "sameDevicePromotionPairs": {
+          "const": true
+        },
+        "status": {
+          "const": "awaiting-operator-action"
+        },
+        "symlinkFree": {
+          "const": true
+        },
+        "tmpfilesParentRule": {
+          "const": "q /srv 0755 - - -"
+        }
+      },
+      "required": [
+        "ageManaged",
+        "approvedFilesystems",
+        "cleanupCannotCrossAttemptBoundary",
+        "deviceId",
+        "filesystemType",
+        "historicalRootsUntouched",
+        "modeRequired",
+        "mountSource",
+        "observedFreeBytes",
+        "operatorOwnedRequired",
+        "operatorSetupAuthorization",
+        "operatorSetupCommand",
+        "parentMode",
+        "parentOwner",
+        "parentPath",
+        "parentSymlinkFree",
+        "parentUnrelatedContents",
+        "policyVersion",
+        "postSetupReadBack",
+        "proposedPath",
+        "proposedPathApproved",
+        "proposedPathCreated",
+        "proposedPathExists",
+        "requiredFreeBytes",
+        "rootCreatedOrModified",
+        "sameDevicePromotionPairs",
+        "status",
+        "symlinkFree",
+        "tmpfilesParentRule"
+      ],
+      "type": "object"
+    },
+    "track12nAttemptConsumed": {
+      "const": true
+    },
+    "track12nAttemptId": {
+      "const": "147d1a7f139c986e7b32f5b43bd68b6e3aa03b0ea088cee9b35a3f766f847942"
+    },
+    "track12p1ReadinessDigest": {
+      "const": "85a895f391b429a5e51ea48645d7c38b8f0c7e342ca21c33b677ad8c7deeeac9"
+    },
+    "track12p1ReviewDigest": {
+      "const": "55d7fd204748808e7d261277199a7cc71df25596e7bb25fe90b02c03f52adadf"
+    },
+    "weightedScore": {
+      "const": null
+    }
+  },
+  "required": [
+    "acquisitionAuthorized",
+    "candidateExecuted",
+    "closedGraphPolicyDigest",
+    "contractVersion",
+    "disposition",
+    "empiricalScreenPassed",
+    "gates",
+    "githubAuthority",
+    "graphPolicyContinuity",
+    "liveExecutionAuthorized",
+    "newAcquisitionPlanCreated",
+    "newAttemptIssued",
+    "operatorApproval",
+    "payloadTransferAuthorized",
+    "productionReady",
+    "providerBindingDynamicallyVerified",
+    "readinessDigest",
+    "reviewStatus",
+    "selectionOutcome",
+    "sessionId",
+    "signingBoundary",
+    "storageProposal",
+    "track12nAttemptConsumed",
+    "track12nAttemptId",
+    "track12p1ReadinessDigest",
+    "track12p1ReviewDigest",
+    "weightedScore"
+  ],
+  "title": "Operator acquisition readiness record",
+  "type": "object"
+}
